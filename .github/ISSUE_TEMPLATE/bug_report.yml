@@ -1,0 +1,102 @@
+name: Bug report
+description: Report a reproducible problem in Rosterithm
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not attach real `.rosterithm` documents, employee lists, model files or personal data. Reproduce the problem on a new document with neutral example names.
+
+        Security vulnerabilities must be reported privately according to `SECURITY.md`.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-checks
+      options:
+        - label: I searched existing issues and did not find this problem.
+          required: true
+        - label: This report does not describe a security vulnerability.
+          required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: Rosterithm version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows_version
+    attributes:
+      label: Windows version and architecture
+      placeholder: "Windows 11 24H2 x64"
+    validations:
+      required: true
+  - type: input
+    id: runtime_version
+    attributes:
+      label: .NET Desktop Runtime version
+      placeholder: "10.0.x"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      multiple: true
+      options:
+        - Documents and saving
+        - Employees and periods
+        - Manual schedule grid
+        - Demand and rules
+        - Solver and calculation report
+        - Local model and AI interpretation
+        - Text commands
+        - Recalculation and versions
+        - Full description
+        - Appearance and themes
+        - Installer or packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact actions that trigger the problem.
+      placeholder: |
+        1. Create a new document with example employees.
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: AI backend, if the problem involves the model
+      options:
+        - Not applicable
+        - Auto
+        - Vulkan
+        - CPU
+  - type: input
+    id: context_size
+    attributes:
+      label: Model context size, if applicable
+      placeholder: "4096, 8192 or 16384"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Error text, calculation status, screenshots. Remove personal data first.

@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>Rosterithm.Desktop</RootNamespace>
+    <AssemblyName>Rosterithm.Desktop</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rosterithm.Application\Rosterithm.Application.csproj" />
+    <ProjectReference Include="..\Rosterithm.Domain\Rosterithm.Domain.csproj" />
+    <ProjectReference Include="..\Rosterithm.AI\Rosterithm.AI.csproj" />
+    <ProjectReference Include="..\Rosterithm.Infrastructure\Rosterithm.Infrastructure.csproj" />
+    <ProjectReference Include="..\Rosterithm.Scheduling\Rosterithm.Scheduling.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,129 @@
+﻿<Window x:Class="Rosterithm.Desktop.Views.RegenerationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+        Title="{loc:Loc RegenerationTitle}"
+        Width="620"
+        Height="680"
+        MinWidth="420"
+        MinHeight="360"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc RegenerationTitle}" />
+            <TextBlock Margin="0,6,0,0"
+                       Style="{StaticResource HintTextStyle}"
+                       Text="{loc:Loc RegenerationHint}" />
+            <TextBlock Margin="{StaticResource FieldSpacing}"
+                       FontSize="{StaticResource FontSizeEmphasis}"
+                       FontWeight="SemiBold"
+                       Text="{Binding PeriodTitle}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="{StaticResource FieldSpacing}"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <CheckBox Margin="0,0,0,10"
+                          Content="{loc:Loc RegenerationFullMonth}"
+                          IsChecked="{Binding IsFullMonth}" />
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Margin="{StaticResource DensePadding}">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc RegenerationContextLabel}" />
+                        <TextBlock Margin="0,4,0,0"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{Binding ContextText}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="{StaticResource CardSpacing}"
+                        IsEnabled="{Binding IsSelectionEnabled}"
+                        Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Margin="{StaticResource DensePadding}">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc RegenerationEmployeesLabel}" />
+                        <ScrollViewer MaxHeight="200"
+                                      Margin="0,6,0,0"
+                                      VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Employees}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Margin="0,3" IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}">
+                                            <TextBlock>
+                                                <Run FontWeight="SemiBold" Text="{Binding DisplayName, Mode=OneWay}" />
+                                                <Run Text=" - " />
+                                                <Run Text="{Binding Position, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </CheckBox>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <TextBlock Margin="{StaticResource FieldSpacing}"
+                                   Style="{StaticResource FieldLabelStyle}"
+                                   Text="{loc:Loc RegenerationDatesLabel}" />
+                        <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                            <TextBlock Margin="0,0,6,0"
+                                       VerticalAlignment="Center"
+                                       Text="{loc:Loc RegenerationFromDay}" />
+                            <ComboBox MinWidth="72"
+                                      ItemsSource="{Binding DayChoices}"
+                                      SelectedItem="{Binding SelectedFromDay}" />
+                            <TextBlock Margin="14,0,6,0"
+                                       VerticalAlignment="Center"
+                                       Text="{loc:Loc RegenerationToDay}" />
+                            <ComboBox MinWidth="72"
+                                      ItemsSource="{Binding DayChoices}"
+                                      SelectedItem="{Binding SelectedToDay}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="{StaticResource CardSpacing}" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Margin="{StaticResource DensePadding}">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc RegenerationSummaryLabel}" />
+                        <TextBlock Margin="0,4,0,0"
+                                   Text="{Binding SummaryText}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Margin="0,8,0,0"
+                           Foreground="{DynamicResource ErrorBrush}"
+                           Text="{Binding ErrorText}"
+                           TextWrapping="Wrap"
+                           Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Margin="{StaticResource FooterSpacing}"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <Button MinWidth="100"
+                    Command="{Binding CancelCommand}"
+                    Content="{loc:Loc ButtonCancel}"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+            <Button MinWidth="140"
+                    Margin="{StaticResource ButtonGap}"
+                    Command="{Binding RegenerateCommand}"
+                    Content="{loc:Loc ButtonRegenerate}"
+                    IsDefault="True"
+                    Style="{StaticResource PrimaryButtonStyle}" />
+        </StackPanel>
+    </Grid>
+</Window>

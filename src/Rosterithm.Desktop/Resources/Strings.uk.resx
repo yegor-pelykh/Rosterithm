@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Rosterithm</value></data>
+  <data name="WindowTitleFormat" xml:space="preserve"><value>Rosterithm - {0}</value></data>
+  <data name="WindowTitleDirtyFormat" xml:space="preserve"><value>Rosterithm - {0} *</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>Файл</value></data>
+  <data name="MenuNew" xml:space="preserve"><value>Створити</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Відкрити…</value></data>
+  <data name="MenuSave" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="MenuSaveAs" xml:space="preserve"><value>Зберегти як…</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Вихід</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="CommandNew" xml:space="preserve"><value>Створити</value></data>
+  <data name="CommandOpen" xml:space="preserve"><value>Відкрити…</value></data>
+  <data name="CommandSave" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="CommandSaveAs" xml:space="preserve"><value>Зберегти як…</value></data>
+  <data name="CommandSettings" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>Документ із графіками роботи</value></data>
+  <data name="EmptyDescription" xml:space="preserve"><value>Створіть документ із графіками роботи або відкрийте наявний файл Rosterithm.</value></data>
+  <data name="EmptyDocumentNote" xml:space="preserve"><value>В одному файлі SQLite зберігаються організація, співробітники, періоди та всі версії графіків.</value></data>
+  <data name="CollectiveSectionTitle" xml:space="preserve"><value>Організація</value></data>
+  <data name="CollectiveNameLabel" xml:space="preserve"><value>Назва організації</value></data>
+  <data name="CollectiveNameHint" xml:space="preserve"><value>Назву організації можна змінити; зміни зберігаються у файл за командою «Зберегти».</value></data>
+  <data name="DocumentSectionTitle" xml:space="preserve"><value>Файл із графіками</value></data>
+  <data name="FilePathLabel" xml:space="preserve"><value>Файл</value></data>
+  <data name="SchemaVersionLabel" xml:space="preserve"><value>Версія схеми</value></data>
+  <data name="SchemaVersionFormat" xml:space="preserve"><value>{0}</value></data>
+  <data name="CreatedLabel" xml:space="preserve"><value>Створено</value></data>
+  <data name="UpdatedLabel" xml:space="preserve"><value>Змінено</value></data>
+  <data name="DocumentSavedState" xml:space="preserve"><value>Усі зміни збережено</value></data>
+  <data name="DocumentUnsavedState" xml:space="preserve"><value>Є незбережені зміни</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Готово</value></data>
+  <data name="StatusDocumentCreated" xml:space="preserve"><value>Документ створено: {0}</value></data>
+  <data name="StatusDocumentOpened" xml:space="preserve"><value>Документ відкрито: {0}</value></data>
+  <data name="StatusDocumentSaved" xml:space="preserve"><value>Документ збережено: {0}</value></data>
+  <data name="StatusDocumentSavedAs" xml:space="preserve"><value>Документ збережено як: {0}</value></data>
+  <data name="StatusSettingsSaved" xml:space="preserve"><value>Налаштування збережено</value></data>
+  <data name="StatusDiscarded" xml:space="preserve"><value>Незбережені зміни скасовано</value></data>
+  <data name="DialogErrorTitle" xml:space="preserve"><value>Помилка</value></data>
+  <data name="DialogInformationTitle" xml:space="preserve"><value>Rosterithm</value></data>
+  <data name="DialogUnsavedChangesTitle" xml:space="preserve"><value>Незбережені зміни</value></data>
+  <data name="UnsavedChangesMessageFormat" xml:space="preserve"><value>У документі «{0}» є незбережені зміни. Зберегти їх?</value></data>
+  <data name="ButtonSave" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="ButtonDontSave" xml:space="preserve"><value>Не зберігати</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="ButtonOk" xml:space="preserve"><value>Гаразд</value></data>
+  <data name="ButtonBrowse" xml:space="preserve"><value>Огляд…</value></data>
+  <data name="NewFileDialogTitle" xml:space="preserve"><value>Новий документ із графіками роботи</value></data>
+  <data name="OpenFileDialogTitle" xml:space="preserve"><value>Відкрити документ із графіками роботи</value></data>
+  <data name="SaveFileDialogTitle" xml:space="preserve"><value>Зберегти документ із графіками роботи</value></data>
+  <data name="SaveAsFileDialogTitle" xml:space="preserve"><value>Зберегти документ із графіками роботи як</value></data>
+  <data name="FileDialogFilter" xml:space="preserve"><value>Документи з графіками роботи Rosterithm (*.rosterithm)|*.rosterithm|Усі файли (*.*)|*.*</value></data>
+  <data name="ModelFileDialogTitle" xml:space="preserve"><value>Вибрати файл моделі GGUF</value></data>
+  <data name="ModelFileDialogFilter" xml:space="preserve"><value>Моделі GGUF (*.gguf)|*.gguf|Усі файли (*.*)|*.*</value></data>
+  <data name="DefaultCollectiveName" xml:space="preserve"><value>Нова організація</value></data>
+  <data name="ErrorUnexpected" xml:space="preserve"><value>Непередбачена помилка: {0}</value></data>
+  <data name="ErrorStartup" xml:space="preserve"><value>Не вдалося запустити Rosterithm: {0}</value></data>
+  <data name="ErrorDocumentLocked" xml:space="preserve"><value>Документ уже відкрито в іншому екземплярі Rosterithm: {0}</value></data>
+  <data name="ErrorDocumentNotFound" xml:space="preserve"><value>Файл документа не знайдено: {0}</value></data>
+  <data name="ErrorNotRosterithmDocument" xml:space="preserve"><value>Файл не є документом Rosterithm: {0}</value></data>
+  <data name="ErrorUnsupportedSchema" xml:space="preserve"><value>Непідтримувана версія схеми документа: {0} (підтримується {1}).</value></data>
+  <data name="ErrorNewerSchema" xml:space="preserve"><value>Документ створено новішою версією Rosterithm (схема {0}, підтримується {1}). Відкриття для запису неможливе.</value></data>
+  <data name="ErrorCorruptDocument" xml:space="preserve"><value>Документ пошкоджено або він не є коректною базою даних: {0}</value></data>
+  <data name="ErrorAccessDenied" xml:space="preserve"><value>Немає доступу до файлу або папки: {0}</value></data>
+  <data name="ErrorInsufficientStorage" xml:space="preserve"><value>Недостатньо місця на диску для виконання операції.</value></data>
+  <data name="ErrorExternalChange" xml:space="preserve"><value>Файл документа було змінено поза Rosterithm. Збереження скасовано, щоб не втратити чужі зміни. Скористайтеся «Зберегти як».</value></data>
+  <data name="ErrorUnsavedChanges" xml:space="preserve"><value>Є незбережені зміни. Збережіть їх або скасуйте перед продовженням.</value></data>
+  <data name="ErrorInvalidCollectiveName" xml:space="preserve"><value>Назва організації має містити від 1 до 120 символів і не містити керуючих символів.</value></data>
+  <data name="ErrorNoDocument" xml:space="preserve"><value>Документ не відкрито.</value></data>
+  <data name="ErrorInvalidPath" xml:space="preserve"><value>Некоректний шлях до файлу.</value></data>
+  <data name="ErrorIo" xml:space="preserve"><value>Помилка файлової операції: {0}</value></data>
+  <data name="ErrorSaveFailed" xml:space="preserve"><value>Не вдалося зберегти документ: {0}</value></data>
+  <data name="ErrorSettingsSave" xml:space="preserve"><value>Не вдалося зберегти налаштування: {0}</value></data>
+  <data name="ErrorCloseFailed" xml:space="preserve"><value>Не вдалося закрити документ: {0}</value></data>
+  <data name="SettingsErrorInvalidLanguage" xml:space="preserve"><value>Вибрано непідтримувану мову інтерфейсу.</value></data>
+  <data name="SettingsErrorInvalidContextSize" xml:space="preserve"><value>Допустимий розмір контексту: 4096, 8192 або 16384.</value></data>
+  <data name="SettingsErrorInvalidThreads" xml:space="preserve"><value>Кількість потоків має бути від 1 до {0}.</value></data>
+  <data name="SettingsErrorInvalidBackend" xml:space="preserve"><value>Вибрано непідтримуваний бекенд.</value></data>
+  <data name="SettingsErrorModelFileNotFound" xml:space="preserve"><value>Указаний файл моделі не знайдено. Виберіть наявний файл GGUF або залиште поле порожнім.</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Мова інтерфейсу</value></data>
+  <data name="LanguageRussian" xml:space="preserve"><value>Русский</value></data>
+  <data name="LanguageUkrainian" xml:space="preserve"><value>Українська</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="SettingsModelSection" xml:space="preserve"><value>Модель</value></data>
+  <data name="SettingsModelPath" xml:space="preserve"><value>Шлях до файлу GGUF</value></data>
+  <data name="SettingsModelHint" xml:space="preserve"><value>Вкажіть шлях до файлу GGUF або завантажте модель Qwen3.5-9B Q4_K_M (близько 5,3 ГіБ) у вибрану папку. Завантаження супроводжується перевіркою SHA-256 і може бути скасоване або продовжене; файл моделі не входить до документа.</value></data>
+  <data name="SettingsHardwareSection" xml:space="preserve"><value>Обладнання та інференс</value></data>
+  <data name="SettingsContextSize" xml:space="preserve"><value>Розмір контексту</value></data>
+  <data name="SettingsThreads" xml:space="preserve"><value>Кількість потоків CPU</value></data>
+  <data name="SettingsBackend" xml:space="preserve"><value>Бекенд</value></data>
+  <data name="SettingsBackendAuto" xml:space="preserve"><value>Авто (Vulkan, потім CPU)</value></data>
+  <data name="SettingsBackendVulkan" xml:space="preserve"><value>Vulkan (GPU)</value></data>
+  <data name="SettingsBackendCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="SettingsHardwareSummaryFormat" xml:space="preserve"><value>Логічних процесорів: {0}; ОЗУ: {1} ГБ</value></data>
+  <data name="SettingsCancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="SettingsSave" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="EmployeesSectionTitle" xml:space="preserve"><value>Співробітники</value></data>
+  <data name="EmployeesManageButton" xml:space="preserve"><value>Керування співробітниками…</value></data>
+  <data name="EmployeesCountFormat" xml:space="preserve"><value>Активних: {0}</value></data>
+  <data name="PeriodsSectionTitle" xml:space="preserve"><value>Періоди</value></data>
+  <data name="NewPeriodButton" xml:space="preserve"><value>Новий період…</value></data>
+  <data name="NoPeriodTitle" xml:space="preserve"><value>Період не вибрано</value></data>
+  <data name="NoPeriodDescription" xml:space="preserve"><value>Створіть період (місяць і рік) або виберіть наявний у списку ліворуч.</value></data>
+  <data name="PeriodStatusDraft" xml:space="preserve"><value>Чернетка</value></data>
+  <data name="PeriodStatusApproved" xml:space="preserve"><value>Чинний</value></data>
+  <data name="PeriodStatusApprovedWithViolationsFormat" xml:space="preserve"><value>Чинний з порушеннями ({0})</value></data>
+  <data name="VersionLabel" xml:space="preserve"><value>Версія</value></data>
+  <data name="VersionItemFormat" xml:space="preserve"><value>Версія {0} - {1}</value></data>
+  <data name="VersionReadOnlyHint" xml:space="preserve"><value>Затверджена версія доступна лише для читання. Щоб змінити графік, створіть нову редакцію.</value></data>
+  <data name="ButtonRosterSettings" xml:space="preserve"><value>Склад і параметри…</value></data>
+  <data name="ButtonApprove" xml:space="preserve"><value>Затвердити</value></data>
+  <data name="ButtonNewEdition" xml:space="preserve"><value>Нова редакція</value></data>
+  <data name="ConflictsTitleFormat" xml:space="preserve"><value>Порушення обов’язкових обмежень: {0}</value></data>
+  <data name="ScheduleGridEmployeeHeader" xml:space="preserve"><value>Співробітник</value></data>
+  <data name="EmployeeSummaryFormat" xml:space="preserve"><value>{0} · змін: {1} · ніч: {2}</value></data>
+  <data name="CellNextDaySuffix" xml:space="preserve"><value>(+1 день)</value></data>
+  <data name="AssignmentNone" xml:space="preserve"><value>Немає призначення</value></data>
+  <data name="StatusWork" xml:space="preserve"><value>Робота</value></data>
+  <data name="StatusDayOff" xml:space="preserve"><value>Вихідний</value></data>
+  <data name="StatusVacation" xml:space="preserve"><value>Відпустка</value></data>
+  <data name="StatusSickLeave" xml:space="preserve"><value>Лікарняний</value></data>
+  <data name="StatusArchived" xml:space="preserve"><value>В архіві</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Активний</value></data>
+  <data name="DurationHoursMinutesFormat" xml:space="preserve"><value>{0} год {1} хв</value></data>
+  <data name="DurationHoursFormat" xml:space="preserve"><value>{0} год</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} хв</value></data>
+  <data name="TooltipEndFormat" xml:space="preserve"><value>Закінчення: {0}</value></data>
+  <data name="ConflictInvalidInterval" xml:space="preserve"><value>Некоректний інтервал або призначення.</value></data>
+  <data name="ConflictExceedsMaxShiftFormat" xml:space="preserve"><value>Зміна ({0}) перевищує встановлену межу ({1}).</value></data>
+  <data name="ConflictUnavailableDateFormat" xml:space="preserve"><value>Робота поза періодом доступності ({0}).</value></data>
+  <data name="ConflictOverlapsAbsenceFormat" xml:space="preserve"><value>Зміна перетинається зі статусом «{0}» {1}.</value></data>
+  <data name="ConflictOverlappingShiftsFormat" xml:space="preserve"><value>Зміна перетинається зі зміною {0}.</value></data>
+  <data name="ConflictLineFormat" xml:space="preserve"><value>{0}, {1}: {2}</value></data>
+  <data name="EmployeesWindowTitle" xml:space="preserve"><value>Співробітники</value></data>
+  <data name="EmployeeLastName" xml:space="preserve"><value>Прізвище</value></data>
+  <data name="EmployeeFirstName" xml:space="preserve"><value>Ім'я</value></data>
+  <data name="EmployeePosition" xml:space="preserve"><value>Посада</value></data>
+  <data name="EmployeeStatus" xml:space="preserve"><value>Статус</value></data>
+  <data name="ButtonAddEmployee" xml:space="preserve"><value>Новий співробітник</value></data>
+  <data name="ButtonSaveEmployee" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="ButtonArchiveEmployee" xml:space="preserve"><value>Архівувати</value></data>
+  <data name="ButtonClose" xml:space="preserve"><value>Закрити</value></data>
+  <data name="EmployeeFormNewTitle" xml:space="preserve"><value>Новий співробітник</value></data>
+  <data name="EmployeeFormEditTitle" xml:space="preserve"><value>Редагування співробітника</value></data>
+  <data name="EmployeeFormArchivedHint" xml:space="preserve"><value>Співробітник в архіві; дані доступні лише для перегляду.</value></data>
+  <data name="EmployeeSavedStatus" xml:space="preserve"><value>Дані співробітника збережено</value></data>
+  <data name="EmployeeArchivedStatus" xml:space="preserve"><value>Співробітника заархівовано</value></data>
+  <data name="ArchiveConfirmTitle" xml:space="preserve"><value>Архівування співробітника</value></data>
+  <data name="ArchiveConfirmMessageFormat" xml:space="preserve"><value>Архівувати співробітника «{0}»? Він залишиться в уже створених версіях графіків, але не додаватиметься в нові.</value></data>
+  <data name="ButtonArchive" xml:space="preserve"><value>Архівувати</value></data>
+  <data name="NewPeriodTitle" xml:space="preserve"><value>Новий період</value></data>
+  <data name="PeriodMonthLabel" xml:space="preserve"><value>Місяць</value></data>
+  <data name="PeriodYearLabel" xml:space="preserve"><value>Рік</value></data>
+  <data name="ButtonCreate" xml:space="preserve"><value>Створити</value></data>
+  <data name="AssignmentEditTitle" xml:space="preserve"><value>Призначення</value></data>
+  <data name="AssignmentEmployeeLabel" xml:space="preserve"><value>Співробітник</value></data>
+  <data name="AssignmentDateLabel" xml:space="preserve"><value>Дата</value></data>
+  <data name="AssignmentStatusLabel" xml:space="preserve"><value>Статус</value></data>
+  <data name="AssignmentStartLabel" xml:space="preserve"><value>Початок</value></data>
+  <data name="AssignmentDurationLabel" xml:space="preserve"><value>Тривалість</value></data>
+  <data name="AssignmentEndLabel" xml:space="preserve"><value>Закінчення</value></data>
+  <data name="AssignmentSave" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="ErrorInvalidAssignmentInput" xml:space="preserve"><value>Перевірте параметри призначення.</value></data>
+  <data name="EndNextDayFormat" xml:space="preserve"><value>{0} (+1 день)</value></data>
+  <data name="PeriodSettingsTitle" xml:space="preserve"><value>Склад і параметри періоду</value></data>
+  <data name="PeriodSettingsRosterSection" xml:space="preserve"><value>Склад періоду</value></data>
+  <data name="PeriodSettingsParamsSection" xml:space="preserve"><value>Параметри періоду</value></data>
+  <data name="PeriodSettingsMaxShift" xml:space="preserve"><value>Макс. тривалість зміни</value></data>
+  <data name="PeriodSettingsNightStart" xml:space="preserve"><value>Початок нічного часу</value></data>
+  <data name="PeriodSettingsNightEnd" xml:space="preserve"><value>Кінець нічного часу</value></data>
+  <data name="PeriodSettingsAvailableFrom" xml:space="preserve"><value>Доступний з</value></data>
+  <data name="PeriodSettingsAvailableTo" xml:space="preserve"><value>Доступний до</value></data>
+  <data name="PeriodSettingsAddEmployee" xml:space="preserve"><value>Додати співробітника</value></data>
+  <data name="PeriodSettingsAddButton" xml:space="preserve"><value>Додати</value></data>
+  <data name="PeriodSettingsRemoveButton" xml:space="preserve"><value>Прибрати з періоду</value></data>
+  <data name="PeriodSettingsRefreshButton" xml:space="preserve"><value>Оновити дані співробітників</value></data>
+  <data name="PeriodSettingsNoCandidates" xml:space="preserve"><value>Немає активних співробітників для додавання</value></data>
+  <data name="ErrorRosterDateRange" xml:space="preserve"><value>Дата початку доступності не може бути пізнішою за дату закінчення.</value></data>
+  <data name="ErrorRemoveWithAssignments" xml:space="preserve"><value>Не можна прибрати співробітника з призначеннями. Спершу очистіть його клітинки.</value></data>
+  <data name="ErrorNightRange" xml:space="preserve"><value>Початок і кінець нічного часу не повинні збігатися.</value></data>
+  <data name="PeriodSettingsHint" xml:space="preserve"><value>Дати доступності та параметри застосовуються лише до вибраної чернетки.</value></data>
+  <data name="ApproveTitle" xml:space="preserve"><value>Затвердження графіка</value></data>
+  <data name="ApproveConfirmMessage" xml:space="preserve"><value>Затвердити графік і зробити версію чинною? Попередній чинний графік збережеться в історії; нову чинну версію можна буде редагувати.</value></data>
+  <data name="ApproveWithViolationsMessageFormat" xml:space="preserve"><value>У графіку виявлено порушень обов’язкових обмежень: {0}. Затвердити графік із порушеннями?</value></data>
+  <data name="ApproveSuccessStatus" xml:space="preserve"><value>Графік затверджено</value></data>
+  <data name="DraftCreatedStatus" xml:space="preserve"><value>Створено нову редакцію графіка</value></data>
+  <data name="PeriodCreatedStatus" xml:space="preserve"><value>Період створено: {0}</value></data>
+  <data name="SettingsUpdatedStatus" xml:space="preserve"><value>Параметри періоду збережено</value></data>
+  <data name="VersionReadOnlyStatus" xml:space="preserve"><value>Версія доступна лише для читання</value></data>
+  <data name="ErrorSelectEmployee" xml:space="preserve"><value>Виберіть співробітника.</value></data>
+  <data name="ErrorPeriodAlreadyExists" xml:space="preserve"><value>Період із таким місяцем і роком уже існує.</value></data>
+  <data name="ErrorPeriodHasActiveDraft" xml:space="preserve"><value>У періоді вже є чернетка.</value></data>
+  <data name="ErrorPeriodNotFound" xml:space="preserve"><value>Період не знайдено.</value></data>
+  <data name="ErrorVersionNotFound" xml:space="preserve"><value>Версію графіка не знайдено.</value></data>
+  <data name="ErrorVersionNotEditable" xml:space="preserve"><value>Версія недоступна для зміни.</value></data>
+  <data name="ErrorEmployeeNotFound" xml:space="preserve"><value>Співробітника не знайдено.</value></data>
+  <data name="ErrorEmployeeArchived" xml:space="preserve"><value>Співробітник в архіві.</value></data>
+  <data name="ErrorInvalidEmployeeData" xml:space="preserve"><value>Перевірте прізвище, ім'я та посаду (1-80 символів).</value></data>
+  <data name="ErrorRosterEmployeeAlreadyPresent" xml:space="preserve"><value>Співробітник уже включений до складу періоду.</value></data>
+  <data name="ErrorRosterEmployeeNotFound" xml:space="preserve"><value>Співробітника не знайдено у складі періоду.</value></data>
+  <data name="ErrorRosterEmployeeHasAssignments" xml:space="preserve"><value>Не можна прибрати співробітника з призначеннями.</value></data>
+  <data name="ErrorInvalidRoster" xml:space="preserve"><value>Некоректні дати доступності співробітника.</value></data>
+  <data name="ErrorInvalidPeriodParameters" xml:space="preserve"><value>Некоректні параметри періоду.</value></data>
+  <data name="ErrorInvalidAssignment" xml:space="preserve"><value>Некоректне призначення.</value></data>
+  <data name="ErrorScheduleViolationsNotConfirmed" xml:space="preserve"><value>У графіку є порушення, потрібне підтвердження.</value></data>
+  <data name="ErrorInvalidPlanningConfig" xml:space="preserve"><value>Перевірте потребу та правила періоду.</value></data>
+  <data name="PeriodStatusProposal" xml:space="preserve"><value>Пропозиція розрахунку</value></data>
+  <data name="ButtonPlanning" xml:space="preserve"><value>Потреба та правила…</value></data>
+  <data name="ButtonCalculate" xml:space="preserve"><value>Розрахувати</value></data>
+  <data name="ButtonCancelCalculation" xml:space="preserve"><value>Скасувати розрахунок</value></data>
+  <data name="ButtonReport" xml:space="preserve"><value>Звіт розрахунку…</value></data>
+  <data name="StatusPlanningSaved" xml:space="preserve"><value>Потребу та правила збережено</value></data>
+  <data name="StatusCalculationStarted" xml:space="preserve"><value>Триває розрахунок графіка…</value></data>
+  <data name="StatusCalculationCancelled" xml:space="preserve"><value>Розрахунок скасовано</value></data>
+  <data name="StatusCalculationOptimal" xml:space="preserve"><value>Знайдено оптимальний графік</value></data>
+  <data name="StatusCalculationFeasible" xml:space="preserve"><value>Знайдено допустимий оптимізований графік</value></data>
+  <data name="StatusCalculationInfeasible" xml:space="preserve"><value>Несумісність доведено</value></data>
+  <data name="StatusCalculationUnknown" xml:space="preserve"><value>Ліміт часу вичерпано без результату</value></data>
+  <data name="StatusCalculationError" xml:space="preserve"><value>Помилка розрахунку</value></data>
+  <data name="CalculationReportTitle" xml:space="preserve"><value>Звіт розрахунку</value></data>
+  <data name="CalculationStatusOptimal" xml:space="preserve"><value>Оптимальний графік (оптимальність доведено)</value></data>
+  <data name="CalculationStatusFeasible" xml:space="preserve"><value>Допустимий оптимізований графік (оптимальність не доведено)</value></data>
+  <data name="CalculationStatusInfeasible" xml:space="preserve"><value>Несумісність доведено</value></data>
+  <data name="CalculationStatusUnknown" xml:space="preserve"><value>Ліміт часу вичерпано без результату</value></data>
+  <data name="CalculationStatusCancelled" xml:space="preserve"><value>Розрахунок скасовано</value></data>
+  <data name="CalculationStatusError" xml:space="preserve"><value>Технічна помилка</value></data>
+  <data name="CalculationReportHeaderFormat" xml:space="preserve"><value>Статус: {0}
+Ціль: {1}; межа: {2}; час: {3:F2} с</value></data>
+  <data name="CalculationFairnessLineFormat" xml:space="preserve"><value>Розкид: години {0}, нічні {1}, вихідні {2} дн.</value></data>
+  <data name="CalculationNoSoftViolations" xml:space="preserve"><value>Незадоволених побажань і м’яких правил немає.</value></data>
+  <data name="CalculationSoftViolationsHeaderFormat" xml:space="preserve"><value>Незадоволені побажання та м’які правила ({0}):</value></data>
+  <data name="VerificationFailedFormat" xml:space="preserve"><value>Результат розрахунку не пройшов незалежну перевірку обов’язкових обмежень (порушень: {0}).</value></data>
+  <data name="PlanningSettingsTitle" xml:space="preserve"><value>Потреба та правила</value></data>
+  <data name="PlanningHint" xml:space="preserve"><value>Усі параметри задає користувач; вони зберігаються у вибраній чернетці.</value></data>
+  <data name="PlanningTabDemand" xml:space="preserve"><value>Потреба</value></data>
+  <data name="PlanningTabRules" xml:space="preserve"><value>Норми та правила</value></data>
+  <data name="PlanningTabPreferences" xml:space="preserve"><value>Побажання</value></data>
+  <data name="PlanningTabCriteria" xml:space="preserve"><value>Критерії та розрахунок</value></data>
+  <data name="PlanningWeekdaysTitle" xml:space="preserve"><value>Години роботи та чисельність за днями тижня</value></data>
+  <data name="PlanningWeekday" xml:space="preserve"><value>День</value></data>
+  <data name="PlanningWorkingDay" xml:space="preserve"><value>Робочий</value></data>
+  <data name="PlanningStart" xml:space="preserve"><value>Початок</value></data>
+  <data name="PlanningEnd" xml:space="preserve"><value>Кінець</value></data>
+  <data name="PlanningMinStaff" xml:space="preserve"><value>Мін. осіб</value></data>
+  <data name="PlanningMaxStaff" xml:space="preserve"><value>Макс. осіб</value></data>
+  <data name="PlanningMinimumShort" xml:space="preserve"><value>Мінімум</value></data>
+  <data name="PlanningPositionsTitle" xml:space="preserve"><value>Вимоги за посадами (мінімум у робочі години)</value></data>
+  <data name="PlanningExceptionsTitle" xml:space="preserve"><value>Винятки за датами</value></data>
+  <data name="PlanningExceptionDate" xml:space="preserve"><value>Дата</value></data>
+  <data name="PlanningAddException" xml:space="preserve"><value>Додати виняток</value></data>
+  <data name="PlanningRemove" xml:space="preserve"><value>Прибрати</value></data>
+  <data name="PlanningAdd" xml:space="preserve"><value>Додати</value></data>
+  <data name="PlanningRulesHint" xml:space="preserve"><value>Правила з пріоритетом «Обов’язкове» жорсткі; інші - м’які та зважуються в цілі.</value></data>
+  <data name="PlanningMaxConsecutive" xml:space="preserve"><value>Макс. робочих днів підряд</value></data>
+  <data name="PlanningMinRest" xml:space="preserve"><value>Мінімальний відпочинок між змінами</value></data>
+  <data name="PlanningRestUnitHours" xml:space="preserve"><value>години</value></data>
+  <data name="PlanningRestUnitDays" xml:space="preserve"><value>дні</value></data>
+  <data name="PlanningRulePriority" xml:space="preserve"><value>Пріоритет</value></data>
+  <data name="PlanningPriorityMandatory" xml:space="preserve"><value>Обов’язкове</value></data>
+  <data name="PlanningPriorityHigh" xml:space="preserve"><value>Високий</value></data>
+  <data name="PlanningPriorityMedium" xml:space="preserve"><value>Середній</value></data>
+  <data name="PlanningPriorityLow" xml:space="preserve"><value>Низький</value></data>
+  <data name="PlanningMinHours" xml:space="preserve"><value>Мін. годин на співробітника</value></data>
+  <data name="PlanningMaxHours" xml:space="preserve"><value>Макс. годин на співробітника</value></data>
+  <data name="PlanningMinMaxDays" xml:space="preserve"><value>Робочих днів: мін. / макс.</value></data>
+  <data name="PlanningMinDays" xml:space="preserve"><value>Мінімум днів</value></data>
+  <data name="PlanningMaxDays" xml:space="preserve"><value>Максимум днів</value></data>
+  <data name="PlanningCyclesTitle" xml:space="preserve"><value>Цикли</value></data>
+  <data name="PlanningCycleEmployee" xml:space="preserve"><value>Співробітник</value></data>
+  <data name="PlanningCycleWorkDays" xml:space="preserve"><value>Робочих днів</value></data>
+  <data name="PlanningCycleOffDays" xml:space="preserve"><value>Вихідних днів</value></data>
+  <data name="PlanningCycleAnchor" xml:space="preserve"><value>Початок циклу</value></data>
+  <data name="PlanningJointTitle" xml:space="preserve"><value>Спільна робота та заборона (в один день)</value></data>
+  <data name="PlanningJointFirst" xml:space="preserve"><value>Перший співробітник</value></data>
+  <data name="PlanningJointSecond" xml:space="preserve"><value>Другий співробітник</value></data>
+  <data name="PlanningJointType" xml:space="preserve"><value>Правило</value></data>
+  <data name="PlanningJointTogether" xml:space="preserve"><value>Працюють разом</value></data>
+  <data name="PlanningJointApart" xml:space="preserve"><value>Не працюють разом</value></data>
+  <data name="PlanningPreferencesHint" xml:space="preserve"><value>Побажання завжди м’які. Для «Вихідний у дату» використовується дата, для «Починати не пізніше» - час.</value></data>
+  <data name="PlanningPreferenceEmployee" xml:space="preserve"><value>Співробітник</value></data>
+  <data name="PlanningPreferenceType" xml:space="preserve"><value>Тип</value></data>
+  <data name="PlanningPrefDayOff" xml:space="preserve"><value>Вихідний у дату</value></data>
+  <data name="PlanningPrefLatestStart" xml:space="preserve"><value>Починати не пізніше</value></data>
+  <data name="PlanningPrefAvoidNight" xml:space="preserve"><value>Уникати нічних годин</value></data>
+  <data name="PlanningPrefDate" xml:space="preserve"><value>Дата</value></data>
+  <data name="PlanningPrefStart" xml:space="preserve"><value>Час</value></data>
+  <data name="PlanningCriteriaHint" xml:space="preserve"><value>Ваги пріоритетів: цілі 1-1000. Ваги критеріїв: цілі 0-1000 (0 - вимкнути).</value></data>
+  <data name="PlanningPriorityWeights" xml:space="preserve"><value>Ваги пріоритетів</value></data>
+  <data name="PlanningWeightHigh" xml:space="preserve"><value>Високий</value></data>
+  <data name="PlanningWeightMedium" xml:space="preserve"><value>Середній</value></data>
+  <data name="PlanningWeightLow" xml:space="preserve"><value>Низький</value></data>
+  <data name="PlanningFairnessWeights" xml:space="preserve"><value>Ваги критеріїв</value></data>
+  <data name="PlanningFairHours" xml:space="preserve"><value>Рівномірність годин</value></data>
+  <data name="PlanningFairNight" xml:space="preserve"><value>Рівномірність нічних</value></data>
+  <data name="PlanningFairWeekend" xml:space="preserve"><value>Рівномірність вихідних</value></data>
+  <data name="PlanningFairTotal" xml:space="preserve"><value>Мінімізація робочих годин</value></data>
+  <data name="PlanningTimeLimit" xml:space="preserve"><value>Ліміт часу розрахунку, секунд</value></data>
+  <data name="PlanningErrorDemandNotConfigured" xml:space="preserve"><value>Потребу не налаштовано: позначте хоча б один робочий день або робочий виняток.</value></data>
+  <data name="PlanningErrorInvalidDemand" xml:space="preserve"><value>Перевірте години та чисельність: час кратний 30 хвилинам, кінець пізніше початку, максимум не менше мінімуму.</value></data>
+  <data name="PlanningErrorInvalidPosition" xml:space="preserve"><value>Перевірте вимоги за посадами.</value></data>
+  <data name="PlanningErrorInvalidPriorityWeights" xml:space="preserve"><value>Ваги пріоритетів мають бути цілими від 1 до 1000.</value></data>
+  <data name="PlanningErrorInvalidFairnessWeights" xml:space="preserve"><value>Ваги критеріїв мають бути цілими від 0 до 1000.</value></data>
+  <data name="PlanningErrorInvalidTimeLimit" xml:space="preserve"><value>Ліміт часу має бути від 5 до 600 секунд.</value></data>
+  <data name="PlanningErrorInvalidRules" xml:space="preserve"><value>Перевірте норми: значення невід’ємні, години кратні 30 хвилинам, дні цілі, мінімум не більший за максимум.</value></data>
+  <data name="PlanningErrorInvalidCycle" xml:space="preserve"><value>Перевірте цикли: співробітник зі складу, робота й відпочинок від 1 до 14 днів, не більше одного циклу на співробітника.</value></data>
+  <data name="PlanningErrorInvalidJoint" xml:space="preserve"><value>Перевірте спільні правила: два різних співробітники зі складу, без повторюваних пар.</value></data>
+  <data name="PlanningErrorInvalidPreference" xml:space="preserve"><value>Перевірте побажання: співробітник зі складу, м’який пріоритет і коректний параметр.</value></data>
+  <data name="PlanningErrorInvalidNumber" xml:space="preserve"><value>Перевірте числові значення: заповніть обов’язкові поля числами.</value></data>
+  <data name="SoftHoursBelowFormat" xml:space="preserve"><value>{0}: годин {1} менше мінімуму {2}</value></data>
+  <data name="SoftHoursAboveFormat" xml:space="preserve"><value>{0}: годин {1} більше максимуму {2}</value></data>
+  <data name="SoftDaysBelowFormat" xml:space="preserve"><value>{0}: робочих днів {1} менше мінімуму {2}</value></data>
+  <data name="SoftDaysAboveFormat" xml:space="preserve"><value>{0}: робочих днів {1} більше максимуму {2}</value></data>
+  <data name="SoftMaxConsecutiveFormat" xml:space="preserve"><value>{0}: серія робочих днів {1} більша за межу {2} (до {3})</value></data>
+  <data name="SoftRestFormat" xml:space="preserve"><value>{0}: відпочинок перед зміною {1} ({2}) менший за мінімум {3}</value></data>
+  <data name="SoftJointTogetherFormat" xml:space="preserve"><value>{0} і {1}: працюють не разом {2}</value></data>
+  <data name="SoftJointApartFormat" xml:space="preserve"><value>{0} і {1}: працюють разом {2}</value></data>
+  <data name="SoftPrefDayOffFormat" xml:space="preserve"><value>{0}: працює у бажаний вихідний {1}</value></data>
+  <data name="SoftPrefLatestStartFormat" xml:space="preserve"><value>{0}: зміна {1} починається о {2}, пізніше бажаних {3}</value></data>
+  <data name="SoftPrefAvoidNightFormat" xml:space="preserve"><value>{0}: нічні години {1} при побажанні уникати ніч</value></data>
+  <data name="ButtonAiGenerate" xml:space="preserve"><value>Створити за описом…</value></data>
+  <data name="StatusAiScheduleCreated" xml:space="preserve"><value>Графік за описом створено: вибрано нову версію-пропозицію.</value></data>
+  <data name="StatusAiScheduleDraftOnly" xml:space="preserve"><value>Розрахунок за описом не створив версію-пропозицію; чернетку періоду з налаштуваннями збережено.</value></data>
+  <data name="AiWindowTitle" xml:space="preserve"><value>Створення графіка за описом</value></data>
+  <data name="AiIntroText" xml:space="preserve"><value>Опишіть місяць, потребу, правила, відсутності та побажання звичайним текстом. Локальна модель витягне структуровані умови, застосунок перевірить їх і покаже зведення, а OR-Tools розрахує графік після вашого підтвердження.</value></data>
+  <data name="AiModelSection" xml:space="preserve"><value>Локальна модель</value></data>
+  <data name="AiButtonOpenSettings" xml:space="preserve"><value>Налаштування моделі…</value></data>
+  <data name="AiTextLabel" xml:space="preserve"><value>Опис вимог</value></data>
+  <data name="AiTextHint" xml:space="preserve"><value>До 4000 символів. Укажіть місяць і рік, робочі дні, час змін, мінімальну та максимальну чисельність, правила, відсутності й побажання. Непідтримувані вимоги модель перелічить окремо.</value></data>
+  <data name="AiTextCounterFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="AiButtonInterpret" xml:space="preserve"><value>Інтерпретувати</value></data>
+  <data name="AiButtonBackToText" xml:space="preserve"><value>До тексту</value></data>
+  <data name="AiButtonConfirm" xml:space="preserve"><value>Підтвердити й створити графік</value></data>
+  <data name="AiButtonClose" xml:space="preserve"><value>Закрити</value></data>
+  <data name="AiButtonCancelOperation" xml:space="preserve"><value>Скасувати операцію</value></data>
+  <data name="AiModelStatusNotConfigured" xml:space="preserve"><value>Модель не вибрано. Відкрийте налаштування моделі та вкажіть або завантажте GGUF-файл.</value></data>
+  <data name="AiModelStatusNotLoaded" xml:space="preserve"><value>Модель готова до завантаження.</value></data>
+  <data name="AiModelStatusLoadingFormat" xml:space="preserve"><value>Завантаження моделі… ({0})</value></data>
+  <data name="AiModelStatusWarmingUpFormat" xml:space="preserve"><value>Модель завантажено ({0}), виконується прогрів…</value></data>
+  <data name="AiModelStatusReadyFormat" xml:space="preserve"><value>Модель готова ({0})</value></data>
+  <data name="AiModelStatusFailedFormat" xml:space="preserve"><value>Помилка моделі: {0}</value></data>
+  <data name="AiFailureDetailUnknown" xml:space="preserve"><value>невідома помилка</value></data>
+  <data name="AiFailureDetailModelFileMissing" xml:space="preserve"><value>файл моделі не знайдено</value></data>
+  <data name="AiFailureDetailOutOfMemory" xml:space="preserve"><value>недостатньо пам'яті</value></data>
+  <data name="AiFailureDetailNativeLoadFailed" xml:space="preserve"><value>не вдалося завантажити нативні бібліотеки</value></data>
+  <data name="AiFailureDetailWarmupFailed" xml:space="preserve"><value>прогрів не вдався, запити все одно доступні</value></data>
+  <data name="AiErrorEmptyText" xml:space="preserve"><value>Введіть опис вимог.</value></data>
+  <data name="AiErrorTextTooLongFormat" xml:space="preserve"><value>Опис занадто довгий: максимум {0} символів.</value></data>
+  <data name="AiErrorModelNotConfigured" xml:space="preserve"><value>Модель не вибрано. Відкрийте налаштування моделі, вкажіть або завантажте GGUF-файл Qwen3.5-9B.</value></data>
+  <data name="AiErrorModelNotFoundFormat" xml:space="preserve"><value>Файл моделі не знайдено: {0}</value></data>
+  <data name="AiErrorModelLoadFailedFormat" xml:space="preserve"><value>Не вдалося завантажити модель: {0}</value></data>
+  <data name="AiErrorNativeLoadFailedFormat" xml:space="preserve"><value>Не вдалося завантажити нативні бібліотеки LLamaSharp: {0}</value></data>
+  <data name="AiErrorOutOfMemory" xml:space="preserve"><value>Недостатньо пам'яті для завантаження або роботи моделі. Закрийте інші застосунки або виберіть бекенд CPU у налаштуваннях.</value></data>
+  <data name="AiErrorContextOverflow" xml:space="preserve"><value>Текст не вміщується в контекст моделі. Скоротіть опис або збільште розмір контексту в налаштуваннях.</value></data>
+  <data name="AiErrorGenerationFailedFormat" xml:space="preserve"><value>Помилка роботи моделі: {0}</value></data>
+  <data name="AiStatusInterpreting" xml:space="preserve"><value>Модель аналізує опис…</value></data>
+  <data name="AiStatusInterpretDone" xml:space="preserve"><value>Інтерпретацію готово. Перевірте зведення.</value></data>
+  <data name="AiStatusGenerating" xml:space="preserve"><value>Триває розрахунок графіка…</value></data>
+  <data name="AiStatusGenerationDone" xml:space="preserve"><value>Готово.</value></data>
+  <data name="AiStatusCancelling" xml:space="preserve"><value>Скасування…</value></data>
+  <data name="AiStatusCancelled" xml:space="preserve"><value>Операцію скасовано.</value></data>
+  <data name="AiSummaryTitle" xml:space="preserve"><value>Зведення інтерпретації</value></data>
+  <data name="AiSummaryNoPlan" xml:space="preserve"><value>Структуроване завдання побудувати не вдалося: спочатку усуньте зауваження нижче.</value></data>
+  <data name="AiClarificationsTitle" xml:space="preserve"><value>Потрібні уточнення</value></data>
+  <data name="AiUnsupportedTitle" xml:space="preserve"><value>Непідтримувані вимоги</value></data>
+  <data name="AiReviewHint" xml:space="preserve"><value>Перевірте зведення. За наявності уточнень або непідтримуваних вимог підтвердження недоступне: поверніться до тексту, виправте або доповніть опис і інтерпретуйте знову. Натискання варіанта відповіді додає його до тексту.</value></data>
+  <data name="AiSummaryPeriodFormat" xml:space="preserve"><value>Період: {0}</value></data>
+  <data name="AiSummaryDemandTitle" xml:space="preserve"><value>Потреба:</value></data>
+  <data name="AiDemandLineFormat" xml:space="preserve"><value>{0}: {1}-{2}, чисельність {3}-{4}</value></data>
+  <data name="AiDemandNonWorking" xml:space="preserve"><value>неробочий</value></data>
+  <data name="AiDemandNonWorkingFormat" xml:space="preserve"><value>Неробочі дні: {0}</value></data>
+  <data name="AiDemandWorkingFormat" xml:space="preserve"><value>робочий день {0}-{1}, чисельність {2}-{3}</value></data>
+  <data name="AiDemandExceptionLineFormat" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="AiSummaryPositionsFormat" xml:space="preserve"><value>Мінімум за посадами: {0}</value></data>
+  <data name="AiPositionFormat" xml:space="preserve"><value>{0}: мінімум {1}</value></data>
+  <data name="AiSummaryRulesTitle" xml:space="preserve"><value>Правила:</value></data>
+  <data name="AiRuleMaxConsecutiveFormat" xml:space="preserve"><value>не більше {0} робочих днів підряд ({1})</value></data>
+  <data name="AiRuleMinRestFormat" xml:space="preserve"><value>мінімальний відпочинок {0} ({1})</value></data>
+  <data name="AiRuleHoursFormat" xml:space="preserve"><value>робочих годин на співробітника: {0} ({1})</value></data>
+  <data name="AiRuleDaysFormat" xml:space="preserve"><value>робочих днів на співробітника: {0} ({1})</value></data>
+  <data name="AiRuleRangeFormat" xml:space="preserve"><value>{0}-{1}</value></data>
+  <data name="AiRuleMinOnlyFormat" xml:space="preserve"><value>не менше {0}</value></data>
+  <data name="AiRuleMaxOnlyFormat" xml:space="preserve"><value>не більше {0}</value></data>
+  <data name="AiFairnessPartFormat" xml:space="preserve"><value>{0} (вага {1})</value></data>
+  <data name="AiSummaryFairnessFormat" xml:space="preserve"><value>Критерії: {0}</value></data>
+  <data name="AiSummaryFairnessDisabled" xml:space="preserve"><value>Критерії рівномірності вимкнено.</value></data>
+  <data name="AiSummaryTimeLimitFormat" xml:space="preserve"><value>Ліміт розрахунку: {0} с</value></data>
+  <data name="AiSummaryAbsencesTitle" xml:space="preserve"><value>Відсутності:</value></data>
+  <data name="AiAbsenceLineFormat" xml:space="preserve"><value>{0}: {1}, {2}-{3}</value></data>
+  <data name="AiSummaryPreferencesTitle" xml:space="preserve"><value>Побажання:</value></data>
+  <data name="AiPrefDayOffFormat" xml:space="preserve"><value>вихідний {0}</value></data>
+  <data name="AiPrefLatestStartFormat" xml:space="preserve"><value>починати не пізніше {0}</value></data>
+  <data name="AiPrefAvoidNight" xml:space="preserve"><value>уникати нічних годин</value></data>
+  <data name="AiPrefLineFormat" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
+  <data name="AiSummaryCyclesTitle" xml:space="preserve"><value>Цикли:</value></data>
+  <data name="AiCycleLineFormat" xml:space="preserve"><value>{0}: {1} робочих / {2} вихідних, початок {3}</value></data>
+  <data name="AiSummaryJointTitle" xml:space="preserve"><value>Спільна робота:</value></data>
+  <data name="AiJointTogether" xml:space="preserve"><value>працювати разом</value></data>
+  <data name="AiJointApart" xml:space="preserve"><value>не працювати разом</value></data>
+  <data name="AiJointLineFormat" xml:space="preserve"><value>{0} і {1}: {2} ({3})</value></data>
+  <data name="AiClarifyTextTooLongFormat" xml:space="preserve"><value>Опис довший за {0} символів. Скоротіть його.</value></data>
+  <data name="AiClarifyNoEmployees" xml:space="preserve"><value>В організації немає активних співробітників. Додайте співробітників і повторіть.</value></data>
+  <data name="AiClarifyModelFallback" xml:space="preserve"><value>Модель запитала уточнення. Відредагуйте опис.</value></data>
+  <data name="AiClarifyModelTimeout" xml:space="preserve"><value>Модель не встигла відповісти за відведений час. Повторіть спробу або спростіть опис.</value></data>
+  <data name="AiClarifyInvalidModelOutput" xml:space="preserve"><value>Модель повернула некоректну відповідь. Повторіть спробу або змініть опис.</value></data>
+  <data name="AiClarifyInvalidModelOutputFormat" xml:space="preserve"><value>Модель повернула некоректну відповідь ({0}). Повторіть спробу або змініть опис.</value></data>
+  <data name="AiClarifyDemandMissing" xml:space="preserve"><value>Не задано потребу: укажіть робочі дні, час початку й закінчення змін та мінімальну/максимальну чисельність.</value></data>
+  <data name="AiClarifyDemandMissingDays" xml:space="preserve"><value>Не вказано робочі дні тижня (наприклад, по буднях або щодня).</value></data>
+  <data name="AiClarifyDemandMissingHours" xml:space="preserve"><value>Не вказано час початку й закінчення змін.</value></data>
+  <data name="AiClarifyDemandMissingStaff" xml:space="preserve"><value>Не вказано мінімальну й максимальну чисельність співробітників.</value></data>
+  <data name="AiClarifyDemandMissingExceptionFormat" xml:space="preserve"><value>Бракує даних для винятку за датою або днем ({0}).</value></data>
+  <data name="AiClarifyInvalidDemandFormat" xml:space="preserve"><value>Некоректні дані потреби: {0}.</value></data>
+  <data name="AiClarifyExceptionOutsideFormat" xml:space="preserve"><value>Виняток за датою {0} виходить за межі вибраного періоду.</value></data>
+  <data name="AiClarifyUnknownPositionFormat" xml:space="preserve"><value>Посаду «{0}» не знайдено серед співробітників.</value></data>
+  <data name="AiClarifyUnknownEmployeeFormat" xml:space="preserve"><value>Співробітника «{0}» не знайдено.</value></data>
+  <data name="AiClarifyAmbiguousEmployeeFormat" xml:space="preserve"><value>Неоднозначно вказано співробітника «{0}». Виберіть варіант або уточніть текст.</value></data>
+  <data name="AiClarifyInvalidRuleFormat" xml:space="preserve"><value>Некоректне значення правила ({0}).</value></data>
+  <data name="AiClarifyInvalidCycleFormat" xml:space="preserve"><value>Некоректний цикл ({0}).</value></data>
+  <data name="AiClarifyInvalidJointFormat" xml:space="preserve"><value>Некоректне правило спільної роботи ({0}).</value></data>
+  <data name="AiClarifyInvalidPreferenceFormat" xml:space="preserve"><value>Некоректне побажання ({0}).</value></data>
+  <data name="AiClarifyPreferenceOutsideFormat" xml:space="preserve"><value>Побажання стосується дати поза вибраним періодом ({0}).</value></data>
+  <data name="AiClarifyInvalidAbsenceFormat" xml:space="preserve"><value>Некоректна відсутність ({0}).</value></data>
+  <data name="AiClarifyAbsenceOutsideFormat" xml:space="preserve"><value>Відсутність поза вибраним періодом ({0}).</value></data>
+  <data name="AiClarifyInvalidConfigFormat" xml:space="preserve"><value>Інтерпретація не пройшла перевірку налаштувань ({0}).</value></data>
+  <data name="AiClarifyGeneric" xml:space="preserve"><value>Потрібне уточнення.</value></data>
+  <data name="AiClarifyGenericFormat" xml:space="preserve"><value>Уточнення: {0}</value></data>
+  <data name="AiDoneProposalCreated" xml:space="preserve"><value>Створено нову версію-пропозицію. Нижче звіт розрахунку:</value></data>
+  <data name="AiDoneDraftSaved" xml:space="preserve"><value>Версію-пропозицію не створено; чернетку з налаштуваннями збережено. Нижче звіт розрахунку:</value></data>
+  <data name="AiDoneCancelled" xml:space="preserve"><value>Розрахунок скасовано. Чернетку періоду з налаштуваннями збережено.</value></data>
+  <data name="SettingsModelDownload" xml:space="preserve"><value>Завантажити модель…</value></data>
+  <data name="SettingsModelDetailsFormat" xml:space="preserve"><value>Qwen3.5-9B Q4_K_M, {0} ГіБ. Джерело: {1}, ревізія {2}. SHA-256: {3}</value></data>
+  <data name="SettingsModelDownloadFolderTitle" xml:space="preserve"><value>Виберіть папку для завантаження моделі</value></data>
+  <data name="SettingsDownloadCancel" xml:space="preserve"><value>Скасувати завантаження</value></data>
+  <data name="SettingsDownloadRetry" xml:space="preserve"><value>Повторити</value></data>
+  <data name="SettingsDownloadStarting" xml:space="preserve"><value>Підготовка завантаження…</value></data>
+  <data name="SettingsDownloadPhaseDownloadFormat" xml:space="preserve"><value>Завантаження моделі… {0} з {1} ({2}%)</value></data>
+  <data name="SettingsDownloadPhaseVerifyFormat" xml:space="preserve"><value>Перевірка SHA-256… {0}%</value></data>
+  <data name="SettingsDownloadCompletedFormat" xml:space="preserve"><value>Модель завантажено й перевірено: {0}</value></data>
+  <data name="SettingsDownloadCancelled" xml:space="preserve"><value>Завантаження моделі скасовано.</value></data>
+  <data name="SettingsModelDownloadErrorInsufficientSpace" xml:space="preserve"><value>Недостатньо місця на диску для моделі (потрібно близько 5,3 ГіБ).</value></data>
+  <data name="SettingsModelDownloadErrorHttpFormat" xml:space="preserve"><value>Мережева помилка під час завантаження моделі ({0}). Перевірте з'єднання й повторіть.</value></data>
+  <data name="SettingsModelDownloadErrorChecksumFormat" xml:space="preserve"><value>SHA-256 завантаженого файлу не збігається з очікуваним ({0}). Файл видалено; повторіть завантаження.</value></data>
+  <data name="SettingsModelDownloadErrorExistingMismatch" xml:space="preserve"><value>У вибраній папці вже є файл моделі, але його розмір або SHA-256 не збігаються. Вкажіть іншу папку або видаліть файл.</value></data>
+  <data name="SettingsModelDownloadErrorIoFormat" xml:space="preserve"><value>Помилка файлової системи під час завантаження моделі: {0}</value></data>
+  <data name="SettingsUnitGb" xml:space="preserve"><value>ГіБ</value></data>
+  <data name="SettingsUnitMb" xml:space="preserve"><value>МіБ</value></data>
+  <data name="PeriodStatusArchivedRevision" xml:space="preserve"><value>Архівна ревізія</value></data>
+  <data name="PeriodStatusRejected" xml:space="preserve"><value>Відхилена</value></data>
+  <data name="PeriodStatusSuperseded" xml:space="preserve"><value>Замінена</value></data>
+  <data name="VersionActiveEditHint" xml:space="preserve"><value>Чинний графік можна редагувати: зміни застосовуються одразу й зберігаються в історії як нова ревізія під час збереження документа.</value></data>
+  <data name="VersionArchivedHint" xml:space="preserve"><value>Архівна версія доступна лише для перегляду. Її можна порівняти з іншими або відновити як нову чинну ревізію.</value></data>
+  <data name="VersionRejectedHint" xml:space="preserve"><value>Відхилену чернетку доступно лише для перегляду, її не можна повернути в роботу.</value></data>
+  <data name="VersionArchivedStatus" xml:space="preserve"><value>Версія архівна й доступна лише для перегляду.</value></data>
+  <data name="ContextAppliedFormat" xml:space="preserve"><value>Контекст: {0}, версія {1} (чинний графік попереднього періоду).</value></data>
+  <data name="ContextStaleFormat" xml:space="preserve"><value>Контекст: {0}, версія {1}. Джерело змінено - потрібна перевірка.</value></data>
+  <data name="ContextEmpty" xml:space="preserve"><value>Попередній період: затвердженого графіка немає, контекст порожній.</value></data>
+  <data name="ContextEmptyAfterCalculation" xml:space="preserve"><value>Контекст попереднього періоду не використано: затвердженого графіка попереднього місяця немає.</value></data>
+  <data name="ContextSourceFormat" xml:space="preserve"><value>Контекст: {0}, версія {1}.</value></data>
+  <data name="CalculationContextTitle" xml:space="preserve"><value>Контекст розрахунку</value></data>
+  <data name="CalculationContextWithSourceFormat" xml:space="preserve"><value>Буде враховано чинний графік попереднього періоду: {0}, версія {1}.
+Перехідні зміни, відпочинок і серії робочих днів перевіряються за ним.</value></data>
+  <data name="CalculationContextEmptyMessage" xml:space="preserve"><value>Затвердженого графіка попереднього періоду немає: розрахунок буде виконано без контексту попереднього місяця.</value></data>
+  <data name="StatusCommandAssignmentsAppliedFormat" xml:space="preserve"><value>Застосовано правок графіка: {0}.</value></data>
+  <data name="StatusRecalculationStarted" xml:space="preserve"><value>Триває перерахунок області…</value></data>
+  <data name="StatusVersionRejected" xml:space="preserve"><value>Версію відхилено й збережено в історії.</value></data>
+  <data name="StatusVersionRestored" xml:space="preserve"><value>Версію відновлено як нову чинну ревізію.</value></data>
+  <data name="ButtonContinue" xml:space="preserve"><value>Продовжити</value></data>
+  <data name="ButtonEditText" xml:space="preserve"><value>Змінити текстом…</value></data>
+  <data name="ButtonRegenerate" xml:space="preserve"><value>Перерахувати область…</value></data>
+  <data name="ButtonReject" xml:space="preserve"><value>Відхилити</value></data>
+  <data name="ButtonRestore" xml:space="preserve"><value>Відновити</value></data>
+  <data name="ButtonCompareVersions" xml:space="preserve"><value>Порівняти версії…</value></data>
+  <data name="ButtonExpandArea" xml:space="preserve"><value>Розширити область</value></data>
+  <data name="RegenerationTitle" xml:space="preserve"><value>Перерахунок області</value></data>
+  <data name="RegenerationHint" xml:space="preserve"><value>Виберіть співробітників і дні, які можна перерахувати. Усе поза областю залишиться без змін, включно з порожніми клітинками. Повна перегенерація місяця виконується лише за явним вибором.</value></data>
+  <data name="RegenerationFullMonth" xml:space="preserve"><value>Перерахувати весь місяць (повна перегенерація)</value></data>
+  <data name="RegenerationContextLabel" xml:space="preserve"><value>Контекст попереднього періоду</value></data>
+  <data name="RegenerationEmployeesLabel" xml:space="preserve"><value>Співробітники, яких можна перерахувати</value></data>
+  <data name="RegenerationDatesLabel" xml:space="preserve"><value>Дні періоду</value></data>
+  <data name="RegenerationFromDay" xml:space="preserve"><value>з</value></data>
+  <data name="RegenerationToDay" xml:space="preserve"><value>по</value></data>
+  <data name="RegenerationSummaryLabel" xml:space="preserve"><value>Область перерахунку</value></data>
+  <data name="RegenerationSelectEmployeeError" xml:space="preserve"><value>Виберіть хоча б одного співробітника або увімкніть повну перегенерацію місяця.</value></data>
+  <data name="RegenerationDateRangeError" xml:space="preserve"><value>Початковий день діапазону не може бути пізнішим за кінцевий.</value></data>
+  <data name="FullRegenerationConfirmTitle" xml:space="preserve"><value>Повна перегенерація</value></data>
+  <data name="FullRegenerationConfirmMessage" xml:space="preserve"><value>Вибрана область охоплює всіх співробітників і весь місяць - це повна перегенерація. Весь місяць буде розраховано заново й створено нову версію-пропозицію. Продовжити?</value></data>
+  <data name="BoundaryConflictTitle" xml:space="preserve"><value>Зміна на межі області</value></data>
+  <data name="BoundaryConflictLineFormat" xml:space="preserve"><value>{0}: {1}, зміна закінчується наступного дня о {2}</value></data>
+  <data name="BoundaryConflictMessageFormat" xml:space="preserve"><value>Зміни на межі області виходять за її межі:
+{0}
+
+Щоб не змінювати їх частково, область потрібно розширити: {1}.
+Розширити область і продовжити перерахунок?</value></data>
+  <data name="RejectVersionTitle" xml:space="preserve"><value>Відхилити версію</value></data>
+  <data name="RejectVersionMessage" xml:space="preserve"><value>Відхилити чернетку? Версія залишиться в історії як відхилена й буде доступна лише для перегляду.</value></data>
+  <data name="RestoreVersionTitle" xml:space="preserve"><value>Відновити версію</value></data>
+  <data name="RestoreVersionMessageFormat" xml:space="preserve"><value>Відновити версію {0} як нову чинну ревізію? Поточний чинний графік збережеться в історії.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Порівняння версій</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Виберіть дві версії періоду. Порівняння показує відмінності в призначеннях і налаштуваннях; версія ліворуч - вихідна, праворуч - нова.</value></data>
+  <data name="CompareLeftLabel" xml:space="preserve"><value>Було</value></data>
+  <data name="CompareRightLabel" xml:space="preserve"><value>Стало</value></data>
+  <data name="CompareHeaderFormat" xml:space="preserve"><value>Порівняння: {0}
+{1} → {2}</value></data>
+  <data name="CompareSideFormat" xml:space="preserve"><value>Версія {0} ({1})</value></data>
+  <data name="CompareSettingsTitle" xml:space="preserve"><value>Налаштування та склад:</value></data>
+  <data name="CompareConfigChanged" xml:space="preserve"><value>змінено потребу, правила, побажання або критерії</value></data>
+  <data name="CompareParametersChanged" xml:space="preserve"><value>змінено параметри періоду (межа зміни або нічне вікно)</value></data>
+  <data name="CompareRosterChanged" xml:space="preserve"><value>змінено склад періоду або дані співробітників у знімку</value></data>
+  <data name="CompareNoSettingsChanges" xml:space="preserve"><value>налаштування та склад не відрізняються</value></data>
+  <data name="CompareAssignmentsTitle" xml:space="preserve"><value>Відмінності в призначеннях:</value></data>
+  <data name="CompareCellLineFormat" xml:space="preserve"><value>{0}, {1}: {2} → {3}</value></data>
+  <data name="CompareNoAssignmentChanges" xml:space="preserve"><value>призначення не відрізняються</value></data>
+  <data name="CompareSameVersion" xml:space="preserve"><value>Вибрано однакові версії - виберіть дві різні версії для порівняння.</value></data>
+  <data name="CompareVersionMissing" xml:space="preserve"><value>Не вдалося завантажити вибрану версію.</value></data>
+  <data name="AiCommandTitle" xml:space="preserve"><value>Зміна графіка текстом</value></data>
+  <data name="AiCommandIntroText" xml:space="preserve"><value>Опишіть, що змінити у відкритій версії: конкретні зміни й статуси, правила/потребу або область для перерахунку. Правки графіка та зміна правил застосовуються окремими підтвердженнями.</value></data>
+  <data name="AiCommandContextLabel" xml:space="preserve"><value>Контекст попереднього періоду</value></data>
+  <data name="AiCommandTextLabel" xml:space="preserve"><value>Текстова команда</value></data>
+  <data name="AiCommandTextHint" xml:space="preserve"><value>До 4000 символів. Наприклад: «Постав Морено 10 квітня зміну з 9 до 18», «Лі у відпустці 5-7 квітня», «Перерахуй лише Морено 10-12 квітня», «Не більше 150 годин, відпочинок не менше 10 годин».</value></data>
+  <data name="AiCommandSummaryTitle" xml:space="preserve"><value>Що буде зроблено</value></data>
+  <data name="AiCommandTargetFormat" xml:space="preserve"><value>{0}, версія {1} ({2})</value></data>
+  <data name="AiCommandEditsTitle" xml:space="preserve"><value>Правки графіка (застосовуються одразу до відкритої версії після підтвердження):</value></data>
+  <data name="AiCommandEditClearFormat" xml:space="preserve"><value>  {0}, {1}: видалити призначення</value></data>
+  <data name="AiCommandEditSetFormat" xml:space="preserve"><value>  {0}, {1}: {2}</value></data>
+  <data name="AiCommandRulesTitle" xml:space="preserve"><value>Зміни правил і потреби (потребують окремого підтвердження):</value></data>
+  <data name="AiCommandRegenTitle" xml:space="preserve"><value>Перерахунок області:</value></data>
+  <data name="AiCommandRegenAreaFormat" xml:space="preserve"><value>Область: {0}</value></data>
+  <data name="AiCommandReviewHint" xml:space="preserve"><value>Якщо все правильно, застосуйте дію нижче. Правки графіка застосовуються до відкритої версії одразу. Зміни правил і потреби підтверджуються окремо й створюють чернетку-пропозицію з перерахунком; для майбутніх періодів нові правила стануть шаблоном після затвердження.</value></data>
+  <data name="AiCommandApplyAssignments" xml:space="preserve"><value>Застосувати правки графіка</value></data>
+  <data name="AiCommandApplyRules" xml:space="preserve"><value>Підтвердити правила й перерахувати…</value></data>
+  <data name="AiCommandApplyRegeneration" xml:space="preserve"><value>Перерахувати область…</value></data>
+  <data name="AiCommandRulesConfirmTitle" xml:space="preserve"><value>Підтвердження зміни правил</value></data>
+  <data name="AiCommandRulesConfirmMessageFormat" xml:space="preserve"><value>Потребу, норми або побажання буде змінено в новій чернетці-пропозиції та перераховано: {0}.
+Чинна версія не зміниться до затвердження пропозиції. Для майбутніх періодів нові правила стануть шаблоном після затвердження.
+Підтвердити?</value></data>
+  <data name="AiCommandRulesConfirmButton" xml:space="preserve"><value>Підтвердити правила</value></data>
+  <data name="AiCommandRegenConfirmTitle" xml:space="preserve"><value>Перерахунок області</value></data>
+  <data name="AiCommandRegenConfirmMessageFormat" xml:space="preserve"><value>Буде створено чернетку-пропозицію з перерахунком області: {0}.
+Відкрита версія не зміниться до затвердження пропозиції. Продовжити?</value></data>
+  <data name="AiCommandAssignmentsAppliedFormat" xml:space="preserve"><value>Правки графіка застосовано: {0}.</value></data>
+  <data name="AiAreaWholeMonth" xml:space="preserve"><value>весь місяць, усі співробітники</value></data>
+  <data name="AiAreaAllEmployees" xml:space="preserve"><value>усі співробітники</value></data>
+  <data name="AiAreaWholeMonthDates" xml:space="preserve"><value>весь місяць</value></data>
+  <data name="AiAreaEmployeesFormat" xml:space="preserve"><value>співробітники: {0}</value></data>
+  <data name="AiAreaDatesFormat" xml:space="preserve"><value>{0}-{1}</value></data>
+  <data name="AiAreaFormat" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="AiChangeDemand" xml:space="preserve"><value>потреба (робочі дні, години, чисельність або винятки)</value></data>
+  <data name="AiChangeMaxConsecutiveFormat" xml:space="preserve"><value>максимум робочих днів підряд: {0} → {1}</value></data>
+  <data name="AiChangeMinRestFormat" xml:space="preserve"><value>мінімальний відпочинок: {0} → {1}</value></data>
+  <data name="AiChangeHoursFormat" xml:space="preserve"><value>робочі години на співробітника: {0} → {1}; пріоритет: {2}</value></data>
+  <data name="AiChangeDaysFormat" xml:space="preserve"><value>робочі дні на співробітника: {0} → {1}; пріоритет: {2}</value></data>
+  <data name="AiChangeFairnessFormat" xml:space="preserve"><value>ваги критеріїв: {0} → {1}</value></data>
+  <data name="AiChangePreferencesAddedFormat" xml:space="preserve"><value>додано побажання: {0}</value></data>
+  <data name="PlanningFairChanges" xml:space="preserve"><value>Мінімізація змін</value></data>
+  <data name="AiClarifyInvalidEditFormat" xml:space="preserve"><value>Некоректна правка призначення ({0}).</value></data>
+  <data name="AiClarifyEditOutsidePeriodFormat" xml:space="preserve"><value>Правка призначення поза вибраним періодом ({0}).</value></data>
+  <data name="AiClarifyInvalidAreaFormat" xml:space="preserve"><value>Некоректна область перерахунку ({0}).</value></data>
+  <data name="AiClarifyAreaOutsidePeriodFormat" xml:space="preserve"><value>Область перерахунку виходить за межі періоду ({0}).</value></data>
+  <data name="AiClarifyNothingToApply" xml:space="preserve"><value>Команда не містить зрозумілих змін графіка, правил або області перерахунку.</value></data>
+  <data name="ErrorInvalidRegenerationArea" xml:space="preserve"><value>Некоректна область перерахунку.</value></data>
+  <data name="ErrorRegenerationBoundaryCrossed" xml:space="preserve"><value>Зміна на межі області перерахунку виходить за її межі; потрібно розширити область.</value></data>
+  <data name="SettingsAppearanceSection" xml:space="preserve"><value>Оформлення</value></data>
+  <data name="SettingsAppearanceHint" xml:space="preserve"><value>Налаштування вигляду зберігаються для користувача й не записуються в документ. Під час зміни теми кольори графіка замінюються палітрою теми; потім їх можна змінити.</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Тема</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Світла</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Темна</value></data>
+  <data name="SettingsColorsSection" xml:space="preserve"><value>Кольори графіка</value></data>
+  <data name="SettingsColorWorkBackground" xml:space="preserve"><value>Робота: фон</value></data>
+  <data name="SettingsColorWorkForeground" xml:space="preserve"><value>Робота: текст</value></data>
+  <data name="SettingsColorDayOffBackground" xml:space="preserve"><value>Вихідний: фон</value></data>
+  <data name="SettingsColorDayOffForeground" xml:space="preserve"><value>Вихідний: текст</value></data>
+  <data name="SettingsColorVacationBackground" xml:space="preserve"><value>Відпустка: фон</value></data>
+  <data name="SettingsColorVacationForeground" xml:space="preserve"><value>Відпустка: текст</value></data>
+  <data name="SettingsColorSickLeaveBackground" xml:space="preserve"><value>Лікарняний: фон</value></data>
+  <data name="SettingsColorSickLeaveForeground" xml:space="preserve"><value>Лікарняний: текст</value></data>
+  <data name="SettingsColorEmpty" xml:space="preserve"><value>Порожня клітинка: фон</value></data>
+  <data name="SettingsColorEmptyWeekend" xml:space="preserve"><value>Порожня клітинка у вихідний: фон</value></data>
+  <data name="SettingsColorConflict" xml:space="preserve"><value>Конфлікт: рамка та знак</value></data>
+  <data name="SettingsColorHint" xml:space="preserve"><value>Формат кольору: #RRGGBB. Рамки клітинок обчислюються з фону й тексту; колір конфлікту використовується для рамки та знака попередження.</value></data>
+  <data name="SettingsLayoutSection" xml:space="preserve"><value>Розміри та відображення</value></data>
+  <data name="SettingsRowHeight" xml:space="preserve"><value>Висота рядка, пікс.</value></data>
+  <data name="SettingsDayColumnWidth" xml:space="preserve"><value>Ширина денного стовпця, пікс.</value></data>
+  <data name="SettingsEmployeeColumnWidth" xml:space="preserve"><value>Ширина колонки працівника, пікс.</value></data>
+  <data name="SettingsCellFontSize" xml:space="preserve"><value>Розмір тексту клітинок</value></data>
+  <data name="SettingsShowPosition" xml:space="preserve"><value>Показувати посаду в першому стовпці</value></data>
+  <data name="SettingsHighlightWeekends" xml:space="preserve"><value>Підсвічувати вихідні дні</value></data>
+  <data name="SettingsAppearanceReset" xml:space="preserve"><value>Скинути до теми</value></data>
+  <data name="SettingsErrorInvalidAppearance" xml:space="preserve"><value>Некоректні налаштування оформлення: перевірте кольори (#RRGGBB) і припустимі розміри.</value></data>
+  <data name="StatusDescriptionSavedInDocument" xml:space="preserve"><value>Опис збережено в документі</value></data>
+  <data name="ButtonDescription" xml:space="preserve"><value>Повний опис…</value></data>
+  <data name="DescriptionTitle" xml:space="preserve"><value>Повний опис графіка</value></data>
+  <data name="DescriptionIntro" xml:space="preserve"><value>Фактична зведення формується застосунком без ШІ. Модель може скласти за нею зв'язний текст вибраною мовою; якщо модель недоступна, зведення можна скопіювати або зберегти.</value></data>
+  <data name="DescriptionTargetFormat" xml:space="preserve"><value>{0}, версія {1} ({2})</value></data>
+  <data name="DescriptionLanguageLabel" xml:space="preserve"><value>Мова опису</value></data>
+  <data name="DescriptionModelSection" xml:space="preserve"><value>Локальна модель</value></data>
+  <data name="DescriptionTextLabel" xml:space="preserve"><value>Текст опису</value></data>
+  <data name="DescriptionFactualHint" xml:space="preserve"><value>Опис завжди містить фактичну частину (період, працівників, призначення, конфлікти, контекст, правила та звіт). Якщо текст моделі недоступний, показується лише фактична частина.</value></data>
+  <data name="DescriptionButtonGenerate" xml:space="preserve"><value>Скласти текст моделлю</value></data>
+  <data name="DescriptionButtonStop" xml:space="preserve"><value>Зупинити</value></data>
+  <data name="DescriptionButtonCopy" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="DescriptionButtonSaveFile" xml:space="preserve"><value>Зберегти у файл…</value></data>
+  <data name="DescriptionButtonSaveDocument" xml:space="preserve"><value>Зберегти в документі</value></data>
+  <data name="DescriptionGenerating" xml:space="preserve"><value>Модель складає зв'язний текст…</value></data>
+  <data name="DescriptionFactualReady" xml:space="preserve"><value>Фактичну зведення сформовано.</value></data>
+  <data name="DescriptionNarrativeReady" xml:space="preserve"><value>Зв'язний текст готовий і доданий до фактичних даних.</value></data>
+  <data name="DescriptionModelFailedFormat" xml:space="preserve"><value>Не вдалося отримати текст моделі: {0}. Показано фактичну зведення - її можна скопіювати або зберегти.</value></data>
+  <data name="DescriptionSavedDocument" xml:space="preserve"><value>Опис збережено в документі.</value></data>
+  <data name="DescriptionSavedFileFormat" xml:space="preserve"><value>Опис збережено у файл: {0}</value></data>
+  <data name="DescriptionSaveFileErrorFormat" xml:space="preserve"><value>Не вдалося зберегти файл: {0}</value></data>
+  <data name="DescriptionCopied" xml:space="preserve"><value>Опис скопійовано в буфер обміну.</value></data>
+  <data name="DescriptionCopyFailedFormat" xml:space="preserve"><value>Не вдалося скопіювати в буфер обміну: {0}</value></data>
+  <data name="DescriptionLoadedSavedFormat" xml:space="preserve"><value>Завантажено збережений у документі опис ({0}).</value></data>
+  <data name="DescriptionFileDialogTitle" xml:space="preserve"><value>Зберегти опис у файл</value></data>
+  <data name="DescriptionFileDialogFilter" xml:space="preserve"><value>Текстові файли (*.txt)|*.txt|Markdown (*.md)|*.md</value></data>
+  <data name="AiErrorTimeout" xml:space="preserve"><value>Перевищено час очікування відповіді моделі. Спробуйте ще раз.</value></data>
+  <data name="DescriptionDefaultFileNameFormat" xml:space="preserve"><value>графік-{0}-{1:00}-v{2}-{3}.txt</value></data>
+  <data name="SettingsTabGeneral" xml:space="preserve"><value>Загальні</value></data>
+  <data name="SettingsColorPickTooltip" xml:space="preserve"><value>Вибрати колір…</value></data>
+  <data name="SettingsColorDialogTitle" xml:space="preserve"><value>Вибір кольору</value></data>
+  <data name="SettingsColorPickerHint" xml:space="preserve"><value>Введіть колір у форматі #RRGGBB або виберіть повзунками та палітрою.</value></data>
+</root>

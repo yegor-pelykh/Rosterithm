@@ -1,0 +1,3 @@
+# XAML is formatted by XAML Styler (see Settings.XamlStyler).
+**/*.xaml
+**/*.axaml

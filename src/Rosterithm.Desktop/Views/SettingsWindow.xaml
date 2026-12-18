@@ -1,0 +1,321 @@
+﻿<Window x:Class="Rosterithm.Desktop.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+        Title="{loc:Loc SettingsTitle}"
+        Width="840"
+        Height="680"
+        MinWidth="640"
+        MinHeight="460"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        ResizeMode="CanResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc SettingsTitle}" />
+
+        <TabControl Grid.Row="1" Margin="{StaticResource CardSpacing}">
+            <TabItem Header="{loc:Loc SettingsTabGeneral}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc SettingsLanguage}" />
+                        <ComboBox MinWidth="220"
+                                  MaxWidth="280"
+                                  Margin="0,6,0,0"
+                                  HorizontalAlignment="Left"
+                                  DisplayMemberPath="DisplayName"
+                                  ItemsSource="{Binding Languages}"
+                                  SelectedItem="{Binding SelectedLanguage}" />
+
+                        <Border Height="1"
+                                Margin="0,16"
+                                Background="{DynamicResource BorderBrush}" />
+
+                        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc SettingsHardwareSection}" />
+                        <TextBlock Margin="0,8,0,12"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{Binding HardwareSummary}" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Margin="0,0,12,10"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       Text="{loc:Loc SettingsContextSize}" />
+                            <ComboBox Grid.Row="0"
+                                      Grid.Column="1"
+                                      MinWidth="180"
+                                      Margin="0,0,0,10"
+                                      HorizontalAlignment="Left"
+                                      ItemsSource="{Binding ContextSizes}"
+                                      SelectedItem="{Binding SelectedContextSize}" />
+
+                            <TextBlock Grid.Row="1"
+                                       Margin="0,0,12,10"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       Text="{loc:Loc SettingsThreads}" />
+                            <ComboBox Grid.Row="1"
+                                      Grid.Column="1"
+                                      MinWidth="180"
+                                      Margin="0,0,0,10"
+                                      HorizontalAlignment="Left"
+                                      ItemsSource="{Binding ThreadChoices}"
+                                      SelectedItem="{Binding SelectedThreads}" />
+
+                            <TextBlock Grid.Row="2"
+                                       Margin="0,0,12,0"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       Text="{loc:Loc SettingsBackend}" />
+                            <ComboBox Grid.Row="2"
+                                      Grid.Column="1"
+                                      MinWidth="260"
+                                      HorizontalAlignment="Left"
+                                      DisplayMemberPath="DisplayName"
+                                      ItemsSource="{Binding Backends}"
+                                      SelectedItem="{Binding SelectedBackend}" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{loc:Loc SettingsModelSection}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc SettingsModelPath}" />
+                        <TextBox Margin="0,6,0,0"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding ModelPath, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="0,8,0,0"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{loc:Loc SettingsModelHint}" />
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button Margin="0,0,8,8"
+                                    Command="{Binding BrowseModelCommand}"
+                                    Content="{loc:Loc ButtonBrowse}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                            <Button Margin="0,0,8,8"
+                                    Command="{Binding DownloadModelCommand}"
+                                    Content="{loc:Loc SettingsModelDownload}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                            <Button Margin="0,0,8,8"
+                                    Command="{Binding RetryDownloadCommand}"
+                                    Content="{loc:Loc SettingsDownloadRetry}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Visibility="{Binding CanRetryDownload, Converter={StaticResource BoolToVis}}" />
+                            <Button Margin="0,0,8,8"
+                                    Command="{Binding CancelDownloadCommand}"
+                                    Content="{loc:Loc SettingsDownloadCancel}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}" />
+                        </WrapPanel>
+                        <ProgressBar Height="10"
+                                     Margin="0,4,0,0"
+                                     Maximum="100"
+                                     Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}"
+                                     Value="{Binding DownloadPercent}" />
+                        <TextBlock Margin="0,8,0,0"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{Binding DownloadStatusText}"
+                                   Visibility="{Binding HasDownloadStatus, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Margin="0,12,0,0"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{Binding ModelDetailsText}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{loc:Loc SettingsAppearanceSection}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Margin="0,0,10,0"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       Text="{loc:Loc SettingsTheme}" />
+                            <ComboBox Grid.Column="1"
+                                      MinWidth="200"
+                                      DisplayMemberPath="DisplayName"
+                                      ItemsSource="{Binding Themes}"
+                                      SelectedItem="{Binding SelectedTheme}" />
+                            <Button Grid.Column="2"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding ResetAppearanceCommand}"
+                                    Content="{loc:Loc SettingsAppearanceReset}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                        </Grid>
+                        <TextBlock Margin="0,8,0,0"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{loc:Loc SettingsAppearanceHint}"
+                                   TextWrapping="Wrap" />
+
+                        <TextBlock Margin="0,16,0,0"
+                                   Style="{StaticResource FieldLabelStyle}"
+                                   Text="{loc:Loc SettingsColorsSection}" />
+                        <TextBlock Margin="0,4,0,4"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{loc:Loc SettingsColorHint}"
+                                   TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding ColorItems}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,16,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0"
+                                                Margin="0,0,8,0"
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.Name="{Binding Name}"
+                                                Background="{Binding PreviewBrush}"
+                                                Command="{Binding DataContext.PickColorCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ColorSwatchButtonStyle}"
+                                                ToolTip="{loc:Loc SettingsColorPickTooltip}" />
+                                        <TextBlock Grid.Column="1"
+                                                   Margin="0,0,8,0"
+                                                   VerticalAlignment="Center"
+                                                   Text="{Binding Name}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding Name}" />
+                                        <TextBox Grid.Column="2"
+                                                 Width="96"
+                                                 MinHeight="28"
+                                                 Padding="6,2"
+                                                 VerticalContentAlignment="Center"
+                                                 FontSize="{StaticResource FontSizeBody}"
+                                                 Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{loc:Loc SettingsLayoutSection}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <Grid MaxWidth="480" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="260" />
+                                <ColumnDefinition Width="120" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Margin="0,0,12,10"
+                                       VerticalAlignment="Center"
+                                       Text="{loc:Loc SettingsRowHeight}" />
+                            <TextBox Grid.Column="1"
+                                     Width="110"
+                                     MinHeight="30"
+                                     Margin="0,0,0,10"
+                                     Padding="6,2"
+                                     HorizontalAlignment="Left"
+                                     Text="{Binding RowHeight, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Grid.Row="1"
+                                       Margin="0,0,12,10"
+                                       VerticalAlignment="Center"
+                                       Text="{loc:Loc SettingsDayColumnWidth}" />
+                            <TextBox Grid.Row="1"
+                                     Grid.Column="1"
+                                     Width="110"
+                                     MinHeight="30"
+                                     Margin="0,0,0,10"
+                                     Padding="6,2"
+                                     HorizontalAlignment="Left"
+                                     Text="{Binding DayColumnWidth, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Grid.Row="2"
+                                       Margin="0,0,12,10"
+                                       VerticalAlignment="Center"
+                                       Text="{loc:Loc SettingsEmployeeColumnWidth}" />
+                            <TextBox Grid.Row="2"
+                                     Grid.Column="1"
+                                     Width="110"
+                                     MinHeight="30"
+                                     Margin="0,0,0,10"
+                                     Padding="6,2"
+                                     HorizontalAlignment="Left"
+                                     Text="{Binding EmployeeColumnWidth, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Grid.Row="3"
+                                       Margin="0,0,12,0"
+                                       VerticalAlignment="Center"
+                                       Text="{loc:Loc SettingsCellFontSize}" />
+                            <TextBox Grid.Row="3"
+                                     Grid.Column="1"
+                                     Width="110"
+                                     MinHeight="30"
+                                     Padding="6,2"
+                                     HorizontalAlignment="Left"
+                                     Text="{Binding CellFontSize, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+
+                        <Border Height="1"
+                                Margin="0,16,0,14"
+                                Background="{DynamicResource BorderBrush}" />
+
+                        <CheckBox Margin="0,0,0,8"
+                                  Content="{loc:Loc SettingsShowPosition}"
+                                  IsChecked="{Binding ShowPosition}" />
+                        <CheckBox Content="{loc:Loc SettingsHighlightWeekends}" IsChecked="{Binding HighlightWeekends}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="2"
+                    Margin="{StaticResource FooterSpacing}"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <Button MinWidth="100"
+                    Command="{Binding CancelCommand}"
+                    Content="{loc:Loc SettingsCancel}"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+            <Button MinWidth="120"
+                    Margin="{StaticResource ButtonGap}"
+                    Command="{Binding SaveCommand}"
+                    Content="{loc:Loc SettingsSave}"
+                    Style="{StaticResource PrimaryButtonStyle}" />
+        </StackPanel>
+    </Grid>
+</Window>

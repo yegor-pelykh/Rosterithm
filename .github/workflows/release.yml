@@ -1,0 +1,103 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, for example 1.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Resolve and verify version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $version = "${{ inputs.version }}"
+          } else {
+            $version = "${{ github.ref_name }}"
+            if ($version.StartsWith("v")) {
+              $version = $version.Substring(1)
+            }
+          }
+
+          if ($version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Version must have the form X.Y.Z: $version"
+          }
+
+          $props = Get-Content "Directory.Build.props" -Raw
+          if ($props -notmatch "<Version>$([regex]::Escape($version))</Version>") {
+            throw "Project version in Directory.Build.props does not match $version"
+          }
+
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Build installer
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -Version "${{ steps.version.outputs.version }}"
+
+      - name: Create portable archive
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $zip = "artifacts/Rosterithm-$version-win-x64.zip"
+          Compress-Archive -Path "artifacts/publish/win-x64/*" -DestinationPath $zip -Force
+
+      - name: Create checksums
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $files = @(
+            "artifacts/installer/Rosterithm-$version-x64.msi",
+            "artifacts/Rosterithm-$version-win-x64.zip"
+          )
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -Algorithm SHA256 -Path $file).Hash.ToLowerInvariant()
+            "$hash *$(Split-Path -Leaf $file)"
+          }
+          Set-Content -Path "artifacts/SHA256SUMS.txt" -Value $lines -Encoding ascii
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $tag = "v$version"
+          $assets = @(
+            "artifacts/installer/Rosterithm-$version-x64.msi",
+            "artifacts/Rosterithm-$version-win-x64.zip",
+            "artifacts/SHA256SUMS.txt"
+          )
+
+          $arguments = @("release", "create", $tag) + $assets + @("--title", "Rosterithm $version", "--generate-notes")
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $existingTag = git tag --list $tag
+            if (-not $existingTag) {
+              $arguments += @("--target", "${{ github.sha }}")
+            }
+          }
+
+          & gh @arguments
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }

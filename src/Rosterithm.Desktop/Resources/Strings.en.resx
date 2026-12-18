@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Rosterithm</value></data>
+  <data name="WindowTitleFormat" xml:space="preserve"><value>Rosterithm - {0}</value></data>
+  <data name="WindowTitleDirtyFormat" xml:space="preserve"><value>Rosterithm - {0} *</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>File</value></data>
+  <data name="MenuNew" xml:space="preserve"><value>New</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Open…</value></data>
+  <data name="MenuSave" xml:space="preserve"><value>Save</value></data>
+  <data name="MenuSaveAs" xml:space="preserve"><value>Save As…</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="CommandNew" xml:space="preserve"><value>New</value></data>
+  <data name="CommandOpen" xml:space="preserve"><value>Open…</value></data>
+  <data name="CommandSave" xml:space="preserve"><value>Save</value></data>
+  <data name="CommandSaveAs" xml:space="preserve"><value>Save As…</value></data>
+  <data name="CommandSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>Work schedule document</value></data>
+  <data name="EmptyDescription" xml:space="preserve"><value>Create a work schedule document or open an existing Rosterithm file.</value></data>
+  <data name="EmptyDocumentNote" xml:space="preserve"><value>One SQLite file stores the organization, employees, periods, and all schedule versions.</value></data>
+  <data name="CollectiveSectionTitle" xml:space="preserve"><value>Organization</value></data>
+  <data name="CollectiveNameLabel" xml:space="preserve"><value>Organization name</value></data>
+  <data name="CollectiveNameHint" xml:space="preserve"><value>You can edit the organization name; changes are saved to the file with Save.</value></data>
+  <data name="DocumentSectionTitle" xml:space="preserve"><value>Schedule file</value></data>
+  <data name="FilePathLabel" xml:space="preserve"><value>File</value></data>
+  <data name="SchemaVersionLabel" xml:space="preserve"><value>Schema version</value></data>
+  <data name="SchemaVersionFormat" xml:space="preserve"><value>{0}</value></data>
+  <data name="CreatedLabel" xml:space="preserve"><value>Created</value></data>
+  <data name="UpdatedLabel" xml:space="preserve"><value>Modified</value></data>
+  <data name="DocumentSavedState" xml:space="preserve"><value>All changes saved</value></data>
+  <data name="DocumentUnsavedState" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Ready</value></data>
+  <data name="StatusDocumentCreated" xml:space="preserve"><value>Document created: {0}</value></data>
+  <data name="StatusDocumentOpened" xml:space="preserve"><value>Document opened: {0}</value></data>
+  <data name="StatusDocumentSaved" xml:space="preserve"><value>Document saved: {0}</value></data>
+  <data name="StatusDocumentSavedAs" xml:space="preserve"><value>Document saved as: {0}</value></data>
+  <data name="StatusSettingsSaved" xml:space="preserve"><value>Settings saved</value></data>
+  <data name="StatusDiscarded" xml:space="preserve"><value>Unsaved changes discarded</value></data>
+  <data name="DialogErrorTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="DialogInformationTitle" xml:space="preserve"><value>Rosterithm</value></data>
+  <data name="DialogUnsavedChangesTitle" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="UnsavedChangesMessageFormat" xml:space="preserve"><value>The document "{0}" has unsaved changes. Save them?</value></data>
+  <data name="ButtonSave" xml:space="preserve"><value>Save</value></data>
+  <data name="ButtonDontSave" xml:space="preserve"><value>Don't save</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ButtonOk" xml:space="preserve"><value>OK</value></data>
+  <data name="ButtonBrowse" xml:space="preserve"><value>Browse…</value></data>
+  <data name="NewFileDialogTitle" xml:space="preserve"><value>New work schedule document</value></data>
+  <data name="OpenFileDialogTitle" xml:space="preserve"><value>Open work schedule document</value></data>
+  <data name="SaveFileDialogTitle" xml:space="preserve"><value>Save work schedule document</value></data>
+  <data name="SaveAsFileDialogTitle" xml:space="preserve"><value>Save work schedule document as</value></data>
+  <data name="FileDialogFilter" xml:space="preserve"><value>Rosterithm work schedule documents (*.rosterithm)|*.rosterithm|All files (*.*)|*.*</value></data>
+  <data name="ModelFileDialogTitle" xml:space="preserve"><value>Select GGUF model file</value></data>
+  <data name="ModelFileDialogFilter" xml:space="preserve"><value>GGUF models (*.gguf)|*.gguf|All files (*.*)|*.*</value></data>
+  <data name="DefaultCollectiveName" xml:space="preserve"><value>New organization</value></data>
+  <data name="ErrorUnexpected" xml:space="preserve"><value>Unexpected error: {0}</value></data>
+  <data name="ErrorStartup" xml:space="preserve"><value>Failed to start Rosterithm: {0}</value></data>
+  <data name="ErrorDocumentLocked" xml:space="preserve"><value>The document is already open in another Rosterithm instance: {0}</value></data>
+  <data name="ErrorDocumentNotFound" xml:space="preserve"><value>Document file not found: {0}</value></data>
+  <data name="ErrorNotRosterithmDocument" xml:space="preserve"><value>The file is not a Rosterithm document: {0}</value></data>
+  <data name="ErrorUnsupportedSchema" xml:space="preserve"><value>Unsupported document schema version: {0} (supported: {1}).</value></data>
+  <data name="ErrorNewerSchema" xml:space="preserve"><value>The document was created by a newer Rosterithm version (schema {0}, supported {1}). It cannot be opened for writing.</value></data>
+  <data name="ErrorCorruptDocument" xml:space="preserve"><value>The document is corrupted or is not a valid database: {0}</value></data>
+  <data name="ErrorAccessDenied" xml:space="preserve"><value>Access to the file or folder is denied: {0}</value></data>
+  <data name="ErrorInsufficientStorage" xml:space="preserve"><value>There is not enough disk space to complete the operation.</value></data>
+  <data name="ErrorExternalChange" xml:space="preserve"><value>The document file was changed outside Rosterithm. Saving was cancelled to avoid losing external changes. Use Save As.</value></data>
+  <data name="ErrorUnsavedChanges" xml:space="preserve"><value>There are unsaved changes. Save or discard them before continuing.</value></data>
+  <data name="ErrorInvalidCollectiveName" xml:space="preserve"><value>The organization name must contain 1 to 120 characters and no control characters.</value></data>
+  <data name="ErrorNoDocument" xml:space="preserve"><value>No document is open.</value></data>
+  <data name="ErrorInvalidPath" xml:space="preserve"><value>The file path is invalid.</value></data>
+  <data name="ErrorIo" xml:space="preserve"><value>File operation failed: {0}</value></data>
+  <data name="ErrorSaveFailed" xml:space="preserve"><value>Failed to save the document: {0}</value></data>
+  <data name="ErrorSettingsSave" xml:space="preserve"><value>Failed to save settings: {0}</value></data>
+  <data name="ErrorCloseFailed" xml:space="preserve"><value>Failed to close the document: {0}</value></data>
+  <data name="SettingsErrorInvalidLanguage" xml:space="preserve"><value>The selected interface language is not supported.</value></data>
+  <data name="SettingsErrorInvalidContextSize" xml:space="preserve"><value>Allowed context sizes are 4096, 8192, or 16384.</value></data>
+  <data name="SettingsErrorInvalidThreads" xml:space="preserve"><value>The thread count must be between 1 and {0}.</value></data>
+  <data name="SettingsErrorInvalidBackend" xml:space="preserve"><value>The selected backend is not supported.</value></data>
+  <data name="SettingsErrorModelFileNotFound" xml:space="preserve"><value>The specified model file was not found. Choose an existing GGUF file or leave the field empty.</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Interface language</value></data>
+  <data name="LanguageRussian" xml:space="preserve"><value>Русский</value></data>
+  <data name="LanguageUkrainian" xml:space="preserve"><value>Українська</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="SettingsModelSection" xml:space="preserve"><value>Model</value></data>
+  <data name="SettingsModelPath" xml:space="preserve"><value>GGUF file path</value></data>
+  <data name="SettingsModelHint" xml:space="preserve"><value>Choose a GGUF file or download Qwen3.5-9B Q4_K_M (about 5.3 GiB) into the selected folder. Download verifies SHA-256 and can be cancelled or resumed; the model file is not part of the document.</value></data>
+  <data name="SettingsHardwareSection" xml:space="preserve"><value>Hardware and inference</value></data>
+  <data name="SettingsContextSize" xml:space="preserve"><value>Context size</value></data>
+  <data name="SettingsThreads" xml:space="preserve"><value>CPU threads</value></data>
+  <data name="SettingsBackend" xml:space="preserve"><value>Backend</value></data>
+  <data name="SettingsBackendAuto" xml:space="preserve"><value>Auto (Vulkan, then CPU)</value></data>
+  <data name="SettingsBackendVulkan" xml:space="preserve"><value>Vulkan (GPU)</value></data>
+  <data name="SettingsBackendCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="SettingsHardwareSummaryFormat" xml:space="preserve"><value>Logical processors: {0}; RAM: {1} GB</value></data>
+  <data name="SettingsCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SettingsSave" xml:space="preserve"><value>Save</value></data>
+  <data name="EmployeesSectionTitle" xml:space="preserve"><value>Employees</value></data>
+  <data name="EmployeesManageButton" xml:space="preserve"><value>Manage employees…</value></data>
+  <data name="EmployeesCountFormat" xml:space="preserve"><value>Active: {0}</value></data>
+  <data name="PeriodsSectionTitle" xml:space="preserve"><value>Periods</value></data>
+  <data name="NewPeriodButton" xml:space="preserve"><value>New period…</value></data>
+  <data name="NoPeriodTitle" xml:space="preserve"><value>No period selected</value></data>
+  <data name="NoPeriodDescription" xml:space="preserve"><value>Create a period (month and year) or select an existing one on the left.</value></data>
+  <data name="PeriodStatusDraft" xml:space="preserve"><value>Draft</value></data>
+  <data name="PeriodStatusApproved" xml:space="preserve"><value>Active</value></data>
+  <data name="PeriodStatusApprovedWithViolationsFormat" xml:space="preserve"><value>Active with violations ({0})</value></data>
+  <data name="VersionLabel" xml:space="preserve"><value>Version</value></data>
+  <data name="VersionItemFormat" xml:space="preserve"><value>Version {0} - {1}</value></data>
+  <data name="VersionReadOnlyHint" xml:space="preserve"><value>The approved version is read-only. Create a new edition to change the schedule.</value></data>
+  <data name="ButtonRosterSettings" xml:space="preserve"><value>Roster &amp; settings…</value></data>
+  <data name="ButtonApprove" xml:space="preserve"><value>Approve</value></data>
+  <data name="ButtonNewEdition" xml:space="preserve"><value>New edition</value></data>
+  <data name="ConflictsTitleFormat" xml:space="preserve"><value>Mandatory constraint violations: {0}</value></data>
+  <data name="ScheduleGridEmployeeHeader" xml:space="preserve"><value>Employee</value></data>
+  <data name="EmployeeSummaryFormat" xml:space="preserve"><value>{0} · shifts: {1} · night: {2}</value></data>
+  <data name="CellNextDaySuffix" xml:space="preserve"><value>(+1 day)</value></data>
+  <data name="AssignmentNone" xml:space="preserve"><value>No assignment</value></data>
+  <data name="StatusWork" xml:space="preserve"><value>Work</value></data>
+  <data name="StatusDayOff" xml:space="preserve"><value>Day off</value></data>
+  <data name="StatusVacation" xml:space="preserve"><value>Vacation</value></data>
+  <data name="StatusSickLeave" xml:space="preserve"><value>Sick leave</value></data>
+  <data name="StatusArchived" xml:space="preserve"><value>Archived</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Active</value></data>
+  <data name="DurationHoursMinutesFormat" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="DurationHoursFormat" xml:space="preserve"><value>{0} h</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} min</value></data>
+  <data name="TooltipEndFormat" xml:space="preserve"><value>Ends: {0}</value></data>
+  <data name="ConflictInvalidInterval" xml:space="preserve"><value>Invalid interval or assignment.</value></data>
+  <data name="ConflictExceedsMaxShiftFormat" xml:space="preserve"><value>Shift ({0}) exceeds the configured limit ({1}).</value></data>
+  <data name="ConflictUnavailableDateFormat" xml:space="preserve"><value>Work outside availability ({0}).</value></data>
+  <data name="ConflictOverlapsAbsenceFormat" xml:space="preserve"><value>Shift overlaps with "{0}" on {1}.</value></data>
+  <data name="ConflictOverlappingShiftsFormat" xml:space="preserve"><value>Shift overlaps with the shift on {0}.</value></data>
+  <data name="ConflictLineFormat" xml:space="preserve"><value>{0}, {1}: {2}</value></data>
+  <data name="EmployeesWindowTitle" xml:space="preserve"><value>Employees</value></data>
+  <data name="EmployeeLastName" xml:space="preserve"><value>Last name</value></data>
+  <data name="EmployeeFirstName" xml:space="preserve"><value>First name</value></data>
+  <data name="EmployeePosition" xml:space="preserve"><value>Position</value></data>
+  <data name="EmployeeStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="ButtonAddEmployee" xml:space="preserve"><value>New employee</value></data>
+  <data name="ButtonSaveEmployee" xml:space="preserve"><value>Save</value></data>
+  <data name="ButtonArchiveEmployee" xml:space="preserve"><value>Archive</value></data>
+  <data name="ButtonClose" xml:space="preserve"><value>Close</value></data>
+  <data name="EmployeeFormNewTitle" xml:space="preserve"><value>New employee</value></data>
+  <data name="EmployeeFormEditTitle" xml:space="preserve"><value>Edit employee</value></data>
+  <data name="EmployeeFormArchivedHint" xml:space="preserve"><value>The employee is archived; data is read-only.</value></data>
+  <data name="EmployeeSavedStatus" xml:space="preserve"><value>Employee saved</value></data>
+  <data name="EmployeeArchivedStatus" xml:space="preserve"><value>Employee archived</value></data>
+  <data name="ArchiveConfirmTitle" xml:space="preserve"><value>Archive employee</value></data>
+  <data name="ArchiveConfirmMessageFormat" xml:space="preserve"><value>Archive "{0}"? They will remain in existing schedule versions but will not be added to new ones.</value></data>
+  <data name="ButtonArchive" xml:space="preserve"><value>Archive</value></data>
+  <data name="NewPeriodTitle" xml:space="preserve"><value>New period</value></data>
+  <data name="PeriodMonthLabel" xml:space="preserve"><value>Month</value></data>
+  <data name="PeriodYearLabel" xml:space="preserve"><value>Year</value></data>
+  <data name="ButtonCreate" xml:space="preserve"><value>Create</value></data>
+  <data name="AssignmentEditTitle" xml:space="preserve"><value>Assignment</value></data>
+  <data name="AssignmentEmployeeLabel" xml:space="preserve"><value>Employee</value></data>
+  <data name="AssignmentDateLabel" xml:space="preserve"><value>Date</value></data>
+  <data name="AssignmentStatusLabel" xml:space="preserve"><value>Status</value></data>
+  <data name="AssignmentStartLabel" xml:space="preserve"><value>Start</value></data>
+  <data name="AssignmentDurationLabel" xml:space="preserve"><value>Duration</value></data>
+  <data name="AssignmentEndLabel" xml:space="preserve"><value>End</value></data>
+  <data name="AssignmentSave" xml:space="preserve"><value>Save</value></data>
+  <data name="ErrorInvalidAssignmentInput" xml:space="preserve"><value>Check the assignment values.</value></data>
+  <data name="EndNextDayFormat" xml:space="preserve"><value>{0} (+1 day)</value></data>
+  <data name="PeriodSettingsTitle" xml:space="preserve"><value>Roster and period settings</value></data>
+  <data name="PeriodSettingsRosterSection" xml:space="preserve"><value>Period roster</value></data>
+  <data name="PeriodSettingsParamsSection" xml:space="preserve"><value>Period parameters</value></data>
+  <data name="PeriodSettingsMaxShift" xml:space="preserve"><value>Max shift duration</value></data>
+  <data name="PeriodSettingsNightStart" xml:space="preserve"><value>Night start</value></data>
+  <data name="PeriodSettingsNightEnd" xml:space="preserve"><value>Night end</value></data>
+  <data name="PeriodSettingsAvailableFrom" xml:space="preserve"><value>Available from</value></data>
+  <data name="PeriodSettingsAvailableTo" xml:space="preserve"><value>Available to</value></data>
+  <data name="PeriodSettingsAddEmployee" xml:space="preserve"><value>Add employee</value></data>
+  <data name="PeriodSettingsAddButton" xml:space="preserve"><value>Add</value></data>
+  <data name="PeriodSettingsRemoveButton" xml:space="preserve"><value>Remove from period</value></data>
+  <data name="PeriodSettingsRefreshButton" xml:space="preserve"><value>Refresh employee data</value></data>
+  <data name="PeriodSettingsNoCandidates" xml:space="preserve"><value>No active employees to add</value></data>
+  <data name="ErrorRosterDateRange" xml:space="preserve"><value>Availability start cannot be later than availability end.</value></data>
+  <data name="ErrorRemoveWithAssignments" xml:space="preserve"><value>Cannot remove an employee with assignments. Clear their cells first.</value></data>
+  <data name="ErrorNightRange" xml:space="preserve"><value>Night start and end must differ.</value></data>
+  <data name="PeriodSettingsHint" xml:space="preserve"><value>Availability dates and parameters apply only to the selected draft.</value></data>
+  <data name="ApproveTitle" xml:space="preserve"><value>Approve schedule</value></data>
+  <data name="ApproveConfirmMessage" xml:space="preserve"><value>Approve the schedule and make this version active? The previous active schedule will be kept in history; the new active version remains editable.</value></data>
+  <data name="ApproveWithViolationsMessageFormat" xml:space="preserve"><value>The schedule has {0} mandatory constraint violations. Approve it with violations?</value></data>
+  <data name="ApproveSuccessStatus" xml:space="preserve"><value>Schedule approved</value></data>
+  <data name="DraftCreatedStatus" xml:space="preserve"><value>New schedule edition created</value></data>
+  <data name="PeriodCreatedStatus" xml:space="preserve"><value>Period created: {0}</value></data>
+  <data name="SettingsUpdatedStatus" xml:space="preserve"><value>Period settings saved</value></data>
+  <data name="VersionReadOnlyStatus" xml:space="preserve"><value>Version is read-only</value></data>
+  <data name="ErrorSelectEmployee" xml:space="preserve"><value>Select an employee.</value></data>
+  <data name="ErrorPeriodAlreadyExists" xml:space="preserve"><value>A period with this month and year already exists.</value></data>
+  <data name="ErrorPeriodHasActiveDraft" xml:space="preserve"><value>The period already has a draft.</value></data>
+  <data name="ErrorPeriodNotFound" xml:space="preserve"><value>Period not found.</value></data>
+  <data name="ErrorVersionNotFound" xml:space="preserve"><value>Schedule version not found.</value></data>
+  <data name="ErrorVersionNotEditable" xml:space="preserve"><value>The version cannot be edited.</value></data>
+  <data name="ErrorEmployeeNotFound" xml:space="preserve"><value>Employee not found.</value></data>
+  <data name="ErrorEmployeeArchived" xml:space="preserve"><value>The employee is archived.</value></data>
+  <data name="ErrorInvalidEmployeeData" xml:space="preserve"><value>Check last name, first name, and position (1-80 characters).</value></data>
+  <data name="ErrorRosterEmployeeAlreadyPresent" xml:space="preserve"><value>The employee is already in the period roster.</value></data>
+  <data name="ErrorRosterEmployeeNotFound" xml:space="preserve"><value>The employee is not in the period roster.</value></data>
+  <data name="ErrorRosterEmployeeHasAssignments" xml:space="preserve"><value>Cannot remove an employee with assignments.</value></data>
+  <data name="ErrorInvalidRoster" xml:space="preserve"><value>Invalid employee availability dates.</value></data>
+  <data name="ErrorInvalidPeriodParameters" xml:space="preserve"><value>Invalid period parameters.</value></data>
+  <data name="ErrorInvalidAssignment" xml:space="preserve"><value>Invalid assignment.</value></data>
+  <data name="ErrorScheduleViolationsNotConfirmed" xml:space="preserve"><value>The schedule has violations and requires confirmation.</value></data>
+  <data name="ErrorInvalidPlanningConfig" xml:space="preserve"><value>Check the period demand and rules.</value></data>
+  <data name="PeriodStatusProposal" xml:space="preserve"><value>Solver proposal</value></data>
+  <data name="ButtonPlanning" xml:space="preserve"><value>Demand &amp; rules…</value></data>
+  <data name="ButtonCalculate" xml:space="preserve"><value>Calculate</value></data>
+  <data name="ButtonCancelCalculation" xml:space="preserve"><value>Cancel calculation</value></data>
+  <data name="ButtonReport" xml:space="preserve"><value>Calculation report…</value></data>
+  <data name="StatusPlanningSaved" xml:space="preserve"><value>Demand and rules saved</value></data>
+  <data name="StatusCalculationStarted" xml:space="preserve"><value>Calculating the schedule…</value></data>
+  <data name="StatusCalculationCancelled" xml:space="preserve"><value>Calculation cancelled</value></data>
+  <data name="StatusCalculationOptimal" xml:space="preserve"><value>Optimal schedule found</value></data>
+  <data name="StatusCalculationFeasible" xml:space="preserve"><value>Feasible optimized schedule found</value></data>
+  <data name="StatusCalculationInfeasible" xml:space="preserve"><value>Infeasibility proved</value></data>
+  <data name="StatusCalculationUnknown" xml:space="preserve"><value>Time limit reached without a result</value></data>
+  <data name="StatusCalculationError" xml:space="preserve"><value>Calculation error</value></data>
+  <data name="CalculationReportTitle" xml:space="preserve"><value>Calculation report</value></data>
+  <data name="CalculationStatusOptimal" xml:space="preserve"><value>Optimal schedule (optimality proved)</value></data>
+  <data name="CalculationStatusFeasible" xml:space="preserve"><value>Feasible optimized schedule (optimality not proved)</value></data>
+  <data name="CalculationStatusInfeasible" xml:space="preserve"><value>Infeasibility proved</value></data>
+  <data name="CalculationStatusUnknown" xml:space="preserve"><value>Time limit reached without a result</value></data>
+  <data name="CalculationStatusCancelled" xml:space="preserve"><value>Calculation cancelled</value></data>
+  <data name="CalculationStatusError" xml:space="preserve"><value>Technical error</value></data>
+  <data name="CalculationReportHeaderFormat" xml:space="preserve"><value>Status: {0}
+Objective: {1}; bound: {2}; time: {3:F2} s</value></data>
+  <data name="CalculationFairnessLineFormat" xml:space="preserve"><value>Spread: hours {0}, night {1}, weekends {2} d.</value></data>
+  <data name="CalculationNoSoftViolations" xml:space="preserve"><value>No unsatisfied preferences or soft rules.</value></data>
+  <data name="CalculationSoftViolationsHeaderFormat" xml:space="preserve"><value>Unsatisfied preferences and soft rules ({0}):</value></data>
+  <data name="VerificationFailedFormat" xml:space="preserve"><value>The calculation result failed independent mandatory-constraint verification (violations: {0}).</value></data>
+  <data name="PlanningSettingsTitle" xml:space="preserve"><value>Demand and rules</value></data>
+  <data name="PlanningHint" xml:space="preserve"><value>All parameters are set by the user and stored in the selected draft.</value></data>
+  <data name="PlanningTabDemand" xml:space="preserve"><value>Demand</value></data>
+  <data name="PlanningTabRules" xml:space="preserve"><value>Rules</value></data>
+  <data name="PlanningTabPreferences" xml:space="preserve"><value>Preferences</value></data>
+  <data name="PlanningTabCriteria" xml:space="preserve"><value>Criteria and calculation</value></data>
+  <data name="PlanningWeekdaysTitle" xml:space="preserve"><value>Working hours and staffing by weekday</value></data>
+  <data name="PlanningWeekday" xml:space="preserve"><value>Day</value></data>
+  <data name="PlanningWorkingDay" xml:space="preserve"><value>Working</value></data>
+  <data name="PlanningStart" xml:space="preserve"><value>Start</value></data>
+  <data name="PlanningEnd" xml:space="preserve"><value>End</value></data>
+  <data name="PlanningMinStaff" xml:space="preserve"><value>Min staff</value></data>
+  <data name="PlanningMaxStaff" xml:space="preserve"><value>Max staff</value></data>
+  <data name="PlanningMinimumShort" xml:space="preserve"><value>Minimum</value></data>
+  <data name="PlanningPositionsTitle" xml:space="preserve"><value>Position requirements (minimum during working hours)</value></data>
+  <data name="PlanningExceptionsTitle" xml:space="preserve"><value>Date exceptions</value></data>
+  <data name="PlanningExceptionDate" xml:space="preserve"><value>Date</value></data>
+  <data name="PlanningAddException" xml:space="preserve"><value>Add exception</value></data>
+  <data name="PlanningRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="PlanningAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="PlanningRulesHint" xml:space="preserve"><value>Rules with the Mandatory priority are hard; others are soft and weighted in the objective.</value></data>
+  <data name="PlanningMaxConsecutive" xml:space="preserve"><value>Max consecutive work days</value></data>
+  <data name="PlanningMinRest" xml:space="preserve"><value>Minimum rest between shifts</value></data>
+  <data name="PlanningRestUnitHours" xml:space="preserve"><value>hours</value></data>
+  <data name="PlanningRestUnitDays" xml:space="preserve"><value>days</value></data>
+  <data name="PlanningRulePriority" xml:space="preserve"><value>Priority</value></data>
+  <data name="PlanningPriorityMandatory" xml:space="preserve"><value>Mandatory</value></data>
+  <data name="PlanningPriorityHigh" xml:space="preserve"><value>High</value></data>
+  <data name="PlanningPriorityMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="PlanningPriorityLow" xml:space="preserve"><value>Low</value></data>
+  <data name="PlanningMinHours" xml:space="preserve"><value>Min hours per employee</value></data>
+  <data name="PlanningMaxHours" xml:space="preserve"><value>Max hours per employee</value></data>
+  <data name="PlanningMinMaxDays" xml:space="preserve"><value>Work days: min / max</value></data>
+  <data name="PlanningMinDays" xml:space="preserve"><value>Minimum days</value></data>
+  <data name="PlanningMaxDays" xml:space="preserve"><value>Maximum days</value></data>
+  <data name="PlanningCyclesTitle" xml:space="preserve"><value>Cycles</value></data>
+  <data name="PlanningCycleEmployee" xml:space="preserve"><value>Employee</value></data>
+  <data name="PlanningCycleWorkDays" xml:space="preserve"><value>Work days</value></data>
+  <data name="PlanningCycleOffDays" xml:space="preserve"><value>Off days</value></data>
+  <data name="PlanningCycleAnchor" xml:space="preserve"><value>Cycle anchor</value></data>
+  <data name="PlanningJointTitle" xml:space="preserve"><value>Joint work and prohibition (same day)</value></data>
+  <data name="PlanningJointFirst" xml:space="preserve"><value>First employee</value></data>
+  <data name="PlanningJointSecond" xml:space="preserve"><value>Second employee</value></data>
+  <data name="PlanningJointType" xml:space="preserve"><value>Rule</value></data>
+  <data name="PlanningJointTogether" xml:space="preserve"><value>Work together</value></data>
+  <data name="PlanningJointApart" xml:space="preserve"><value>Do not work together</value></data>
+  <data name="PlanningPreferencesHint" xml:space="preserve"><value>Preferences are always soft. "Day off on date" uses the date; "Start no later than" uses the time.</value></data>
+  <data name="PlanningPreferenceEmployee" xml:space="preserve"><value>Employee</value></data>
+  <data name="PlanningPreferenceType" xml:space="preserve"><value>Type</value></data>
+  <data name="PlanningPrefDayOff" xml:space="preserve"><value>Day off on date</value></data>
+  <data name="PlanningPrefLatestStart" xml:space="preserve"><value>Start no later than</value></data>
+  <data name="PlanningPrefAvoidNight" xml:space="preserve"><value>Avoid night hours</value></data>
+  <data name="PlanningPrefDate" xml:space="preserve"><value>Date</value></data>
+  <data name="PlanningPrefStart" xml:space="preserve"><value>Time</value></data>
+  <data name="PlanningCriteriaHint" xml:space="preserve"><value>Priority weights: integers 1-1000. Criterion weights: integers 0-1000 (0 disables).</value></data>
+  <data name="PlanningPriorityWeights" xml:space="preserve"><value>Priority weights</value></data>
+  <data name="PlanningWeightHigh" xml:space="preserve"><value>High</value></data>
+  <data name="PlanningWeightMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="PlanningWeightLow" xml:space="preserve"><value>Low</value></data>
+  <data name="PlanningFairnessWeights" xml:space="preserve"><value>Criterion weights</value></data>
+  <data name="PlanningFairHours" xml:space="preserve"><value>Hours fairness</value></data>
+  <data name="PlanningFairNight" xml:space="preserve"><value>Night fairness</value></data>
+  <data name="PlanningFairWeekend" xml:space="preserve"><value>Weekend fairness</value></data>
+  <data name="PlanningFairTotal" xml:space="preserve"><value>Minimize working hours</value></data>
+  <data name="PlanningTimeLimit" xml:space="preserve"><value>Calculation time limit, seconds</value></data>
+  <data name="PlanningErrorDemandNotConfigured" xml:space="preserve"><value>Demand is not configured: mark at least one working weekday or working exception.</value></data>
+  <data name="PlanningErrorInvalidDemand" xml:space="preserve"><value>Check hours and staffing: time in 30-minute steps, end after start, maximum not less than minimum.</value></data>
+  <data name="PlanningErrorInvalidPosition" xml:space="preserve"><value>Check position requirements.</value></data>
+  <data name="PlanningErrorInvalidPriorityWeights" xml:space="preserve"><value>Priority weights must be integers from 1 to 1000.</value></data>
+  <data name="PlanningErrorInvalidFairnessWeights" xml:space="preserve"><value>Criterion weights must be integers from 0 to 1000.</value></data>
+  <data name="PlanningErrorInvalidTimeLimit" xml:space="preserve"><value>The time limit must be between 5 and 600 seconds.</value></data>
+  <data name="PlanningErrorInvalidRules" xml:space="preserve"><value>Check the rules: non-negative values, hours in 30-minute steps, whole days, minimum not greater than maximum.</value></data>
+  <data name="PlanningErrorInvalidCycle" xml:space="preserve"><value>Check cycles: employee from the roster, work and off days from 1 to 14, no more than one cycle per employee.</value></data>
+  <data name="PlanningErrorInvalidJoint" xml:space="preserve"><value>Check joint rules: two different roster employees, unique pairs.</value></data>
+  <data name="PlanningErrorInvalidPreference" xml:space="preserve"><value>Check preferences: roster employee, soft priority, valid parameter.</value></data>
+  <data name="PlanningErrorInvalidNumber" xml:space="preserve"><value>Check numeric values: fill required fields with numbers.</value></data>
+  <data name="SoftHoursBelowFormat" xml:space="preserve"><value>{0}: hours {1} below minimum {2}</value></data>
+  <data name="SoftHoursAboveFormat" xml:space="preserve"><value>{0}: hours {1} above maximum {2}</value></data>
+  <data name="SoftDaysBelowFormat" xml:space="preserve"><value>{0}: work days {1} below minimum {2}</value></data>
+  <data name="SoftDaysAboveFormat" xml:space="preserve"><value>{0}: work days {1} above maximum {2}</value></data>
+  <data name="SoftMaxConsecutiveFormat" xml:space="preserve"><value>{0}: consecutive work days {1} exceed limit {2} (ending {3})</value></data>
+  <data name="SoftRestFormat" xml:space="preserve"><value>{0}: rest before the shift on {1} ({2}) is below minimum {3}</value></data>
+  <data name="SoftJointTogetherFormat" xml:space="preserve"><value>{0} and {1}: do not work together on {2}</value></data>
+  <data name="SoftJointApartFormat" xml:space="preserve"><value>{0} and {1}: work together on {2}</value></data>
+  <data name="SoftPrefDayOffFormat" xml:space="preserve"><value>{0}: works on preferred day off {1}</value></data>
+  <data name="SoftPrefLatestStartFormat" xml:space="preserve"><value>{0}: shift on {1} starts at {2}, later than preferred {3}</value></data>
+  <data name="SoftPrefAvoidNightFormat" xml:space="preserve"><value>{0}: night hours {1} despite avoiding night preference</value></data>
+  <data name="ButtonAiGenerate" xml:space="preserve"><value>Create from description…</value></data>
+  <data name="StatusAiScheduleCreated" xml:space="preserve"><value>Description schedule created: the new proposal version is selected.</value></data>
+  <data name="StatusAiScheduleDraftOnly" xml:space="preserve"><value>The description calculation did not create a proposal version; the period draft with settings was saved.</value></data>
+  <data name="AiWindowTitle" xml:space="preserve"><value>Create schedule from description</value></data>
+  <data name="AiIntroText" xml:space="preserve"><value>Describe the month, demand, rules, absences and preferences in plain text. The local model extracts structured conditions, the application validates them and shows a summary, and OR-Tools calculates the schedule after your confirmation.</value></data>
+  <data name="AiModelSection" xml:space="preserve"><value>Local model</value></data>
+  <data name="AiButtonOpenSettings" xml:space="preserve"><value>Model settings…</value></data>
+  <data name="AiTextLabel" xml:space="preserve"><value>Requirements description</value></data>
+  <data name="AiTextHint" xml:space="preserve"><value>Up to 4000 characters. State the month and year, working days, shift hours, minimum and maximum headcount, rules, absences and preferences. Unsupported requirements are listed separately by the model.</value></data>
+  <data name="AiTextCounterFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="AiButtonInterpret" xml:space="preserve"><value>Interpret</value></data>
+  <data name="AiButtonBackToText" xml:space="preserve"><value>Back to text</value></data>
+  <data name="AiButtonConfirm" xml:space="preserve"><value>Confirm and create schedule</value></data>
+  <data name="AiButtonClose" xml:space="preserve"><value>Close</value></data>
+  <data name="AiButtonCancelOperation" xml:space="preserve"><value>Cancel operation</value></data>
+  <data name="AiModelStatusNotConfigured" xml:space="preserve"><value>No model is selected. Open model settings and choose or download a GGUF file.</value></data>
+  <data name="AiModelStatusNotLoaded" xml:space="preserve"><value>Model is ready to load.</value></data>
+  <data name="AiModelStatusLoadingFormat" xml:space="preserve"><value>Loading model… ({0})</value></data>
+  <data name="AiModelStatusWarmingUpFormat" xml:space="preserve"><value>Model loaded ({0}), warming up…</value></data>
+  <data name="AiModelStatusReadyFormat" xml:space="preserve"><value>Model ready ({0})</value></data>
+  <data name="AiModelStatusFailedFormat" xml:space="preserve"><value>Model error: {0}</value></data>
+  <data name="AiFailureDetailUnknown" xml:space="preserve"><value>unknown error</value></data>
+  <data name="AiFailureDetailModelFileMissing" xml:space="preserve"><value>model file not found</value></data>
+  <data name="AiFailureDetailOutOfMemory" xml:space="preserve"><value>out of memory</value></data>
+  <data name="AiFailureDetailNativeLoadFailed" xml:space="preserve"><value>failed to load native libraries</value></data>
+  <data name="AiFailureDetailWarmupFailed" xml:space="preserve"><value>warm-up failed; requests are still available</value></data>
+  <data name="AiErrorEmptyText" xml:space="preserve"><value>Enter a description of the requirements.</value></data>
+  <data name="AiErrorTextTooLongFormat" xml:space="preserve"><value>The description is too long: maximum {0} characters.</value></data>
+  <data name="AiErrorModelNotConfigured" xml:space="preserve"><value>No model is selected. Open model settings and choose or download the Qwen3.5-9B GGUF file.</value></data>
+  <data name="AiErrorModelNotFoundFormat" xml:space="preserve"><value>Model file not found: {0}</value></data>
+  <data name="AiErrorModelLoadFailedFormat" xml:space="preserve"><value>Failed to load the model: {0}</value></data>
+  <data name="AiErrorNativeLoadFailedFormat" xml:space="preserve"><value>Failed to load LLamaSharp native libraries: {0}</value></data>
+  <data name="AiErrorOutOfMemory" xml:space="preserve"><value>Not enough memory to load or run the model. Close other applications or choose the CPU backend in settings.</value></data>
+  <data name="AiErrorContextOverflow" xml:space="preserve"><value>The text does not fit the model context. Shorten the description or increase the context size in settings.</value></data>
+  <data name="AiErrorGenerationFailedFormat" xml:space="preserve"><value>Model inference error: {0}</value></data>
+  <data name="AiStatusInterpreting" xml:space="preserve"><value>The model is analysing the description…</value></data>
+  <data name="AiStatusInterpretDone" xml:space="preserve"><value>Interpretation ready. Review the summary.</value></data>
+  <data name="AiStatusGenerating" xml:space="preserve"><value>Calculating the schedule…</value></data>
+  <data name="AiStatusGenerationDone" xml:space="preserve"><value>Done.</value></data>
+  <data name="AiStatusCancelling" xml:space="preserve"><value>Cancelling…</value></data>
+  <data name="AiStatusCancelled" xml:space="preserve"><value>Operation cancelled.</value></data>
+  <data name="AiSummaryTitle" xml:space="preserve"><value>Interpretation summary</value></data>
+  <data name="AiSummaryNoPlan" xml:space="preserve"><value>A structured task could not be built yet: resolve the issues below first.</value></data>
+  <data name="AiClarificationsTitle" xml:space="preserve"><value>Clarifications required</value></data>
+  <data name="AiUnsupportedTitle" xml:space="preserve"><value>Unsupported requirements</value></data>
+  <data name="AiReviewHint" xml:space="preserve"><value>Review the summary. When there are clarifications or unsupported requirements, confirmation is disabled: go back to the text, edit or extend the description and interpret again. Clicking an answer option appends it to the text.</value></data>
+  <data name="AiSummaryPeriodFormat" xml:space="preserve"><value>Period: {0}</value></data>
+  <data name="AiSummaryDemandTitle" xml:space="preserve"><value>Demand:</value></data>
+  <data name="AiDemandLineFormat" xml:space="preserve"><value>{0}: {1}-{2}, headcount {3}-{4}</value></data>
+  <data name="AiDemandNonWorking" xml:space="preserve"><value>non-working</value></data>
+  <data name="AiDemandNonWorkingFormat" xml:space="preserve"><value>Non-working days: {0}</value></data>
+  <data name="AiDemandWorkingFormat" xml:space="preserve"><value>working day {0}-{1}, headcount {2}-{3}</value></data>
+  <data name="AiDemandExceptionLineFormat" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="AiSummaryPositionsFormat" xml:space="preserve"><value>Minimum by position: {0}</value></data>
+  <data name="AiPositionFormat" xml:space="preserve"><value>{0}: minimum {1}</value></data>
+  <data name="AiSummaryRulesTitle" xml:space="preserve"><value>Rules:</value></data>
+  <data name="AiRuleMaxConsecutiveFormat" xml:space="preserve"><value>at most {0} consecutive working days ({1})</value></data>
+  <data name="AiRuleMinRestFormat" xml:space="preserve"><value>minimum rest {0} ({1})</value></data>
+  <data name="AiRuleHoursFormat" xml:space="preserve"><value>working hours per employee: {0} ({1})</value></data>
+  <data name="AiRuleDaysFormat" xml:space="preserve"><value>working days per employee: {0} ({1})</value></data>
+  <data name="AiRuleRangeFormat" xml:space="preserve"><value>{0}-{1}</value></data>
+  <data name="AiRuleMinOnlyFormat" xml:space="preserve"><value>at least {0}</value></data>
+  <data name="AiRuleMaxOnlyFormat" xml:space="preserve"><value>at most {0}</value></data>
+  <data name="AiFairnessPartFormat" xml:space="preserve"><value>{0} (weight {1})</value></data>
+  <data name="AiSummaryFairnessFormat" xml:space="preserve"><value>Criteria: {0}</value></data>
+  <data name="AiSummaryFairnessDisabled" xml:space="preserve"><value>Fairness criteria are disabled.</value></data>
+  <data name="AiSummaryTimeLimitFormat" xml:space="preserve"><value>Calculation time limit: {0} s</value></data>
+  <data name="AiSummaryAbsencesTitle" xml:space="preserve"><value>Absences:</value></data>
+  <data name="AiAbsenceLineFormat" xml:space="preserve"><value>{0}: {1}, {2}-{3}</value></data>
+  <data name="AiSummaryPreferencesTitle" xml:space="preserve"><value>Preferences:</value></data>
+  <data name="AiPrefDayOffFormat" xml:space="preserve"><value>day off on {0}</value></data>
+  <data name="AiPrefLatestStartFormat" xml:space="preserve"><value>start no later than {0}</value></data>
+  <data name="AiPrefAvoidNight" xml:space="preserve"><value>avoid night hours</value></data>
+  <data name="AiPrefLineFormat" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
+  <data name="AiSummaryCyclesTitle" xml:space="preserve"><value>Cycles:</value></data>
+  <data name="AiCycleLineFormat" xml:space="preserve"><value>{0}: {1} work / {2} off, anchor {3}</value></data>
+  <data name="AiSummaryJointTitle" xml:space="preserve"><value>Joint work:</value></data>
+  <data name="AiJointTogether" xml:space="preserve"><value>work together</value></data>
+  <data name="AiJointApart" xml:space="preserve"><value>not work together</value></data>
+  <data name="AiJointLineFormat" xml:space="preserve"><value>{0} and {1}: {2} ({3})</value></data>
+  <data name="AiClarifyTextTooLongFormat" xml:space="preserve"><value>The description is longer than {0} characters. Shorten it.</value></data>
+  <data name="AiClarifyNoEmployees" xml:space="preserve"><value>The organization has no active employees. Add employees and try again.</value></data>
+  <data name="AiClarifyModelFallback" xml:space="preserve"><value>The model requested a clarification. Edit the description.</value></data>
+  <data name="AiClarifyModelTimeout" xml:space="preserve"><value>The model did not respond within the allotted time. Try again or simplify the description.</value></data>
+  <data name="AiClarifyInvalidModelOutput" xml:space="preserve"><value>The model returned an invalid response. Try again or change the description.</value></data>
+  <data name="AiClarifyInvalidModelOutputFormat" xml:space="preserve"><value>The model returned an invalid response ({0}). Try again or change the description.</value></data>
+  <data name="AiClarifyDemandMissing" xml:space="preserve"><value>Demand is missing: state the working days, shift start and end times, and minimum/maximum headcount.</value></data>
+  <data name="AiClarifyDemandMissingDays" xml:space="preserve"><value>The working weekdays are not specified (for example, Monday to Friday or every day).</value></data>
+  <data name="AiClarifyDemandMissingHours" xml:space="preserve"><value>Shift start and end times are not specified.</value></data>
+  <data name="AiClarifyDemandMissingStaff" xml:space="preserve"><value>Minimum and maximum headcount are not specified.</value></data>
+  <data name="AiClarifyDemandMissingExceptionFormat" xml:space="preserve"><value>Not enough data for the date/day exception ({0}).</value></data>
+  <data name="AiClarifyInvalidDemandFormat" xml:space="preserve"><value>Invalid demand data: {0}.</value></data>
+  <data name="AiClarifyExceptionOutsideFormat" xml:space="preserve"><value>The exception for {0} is outside the selected period.</value></data>
+  <data name="AiClarifyUnknownPositionFormat" xml:space="preserve"><value>Position «{0}» was not found among the employees.</value></data>
+  <data name="AiClarifyUnknownEmployeeFormat" xml:space="preserve"><value>Employee «{0}» was not found.</value></data>
+  <data name="AiClarifyAmbiguousEmployeeFormat" xml:space="preserve"><value>Employee «{0}» is ambiguous. Choose an option or clarify the text.</value></data>
+  <data name="AiClarifyInvalidRuleFormat" xml:space="preserve"><value>Invalid rule value ({0}).</value></data>
+  <data name="AiClarifyInvalidCycleFormat" xml:space="preserve"><value>Invalid cycle ({0}).</value></data>
+  <data name="AiClarifyInvalidJointFormat" xml:space="preserve"><value>Invalid joint-work rule ({0}).</value></data>
+  <data name="AiClarifyInvalidPreferenceFormat" xml:space="preserve"><value>Invalid preference ({0}).</value></data>
+  <data name="AiClarifyPreferenceOutsideFormat" xml:space="preserve"><value>The preference refers to a date outside the selected period ({0}).</value></data>
+  <data name="AiClarifyInvalidAbsenceFormat" xml:space="preserve"><value>Invalid absence ({0}).</value></data>
+  <data name="AiClarifyAbsenceOutsideFormat" xml:space="preserve"><value>Absence outside the selected period ({0}).</value></data>
+  <data name="AiClarifyInvalidConfigFormat" xml:space="preserve"><value>The interpretation failed settings validation ({0}).</value></data>
+  <data name="AiClarifyGeneric" xml:space="preserve"><value>Clarification required.</value></data>
+  <data name="AiClarifyGenericFormat" xml:space="preserve"><value>Clarification: {0}</value></data>
+  <data name="AiDoneProposalCreated" xml:space="preserve"><value>A new proposal version has been created. Calculation report:</value></data>
+  <data name="AiDoneDraftSaved" xml:space="preserve"><value>No proposal version was created; the draft with the settings has been saved. Calculation report:</value></data>
+  <data name="AiDoneCancelled" xml:space="preserve"><value>Calculation cancelled. The period draft with the settings has been saved.</value></data>
+  <data name="SettingsModelDownload" xml:space="preserve"><value>Download model…</value></data>
+  <data name="SettingsModelDetailsFormat" xml:space="preserve"><value>Qwen3.5-9B Q4_K_M, {0} GiB. Source: {1}, revision {2}. SHA-256: {3}</value></data>
+  <data name="SettingsModelDownloadFolderTitle" xml:space="preserve"><value>Choose a folder to download the model into</value></data>
+  <data name="SettingsDownloadCancel" xml:space="preserve"><value>Cancel download</value></data>
+  <data name="SettingsDownloadRetry" xml:space="preserve"><value>Retry</value></data>
+  <data name="SettingsDownloadStarting" xml:space="preserve"><value>Preparing download…</value></data>
+  <data name="SettingsDownloadPhaseDownloadFormat" xml:space="preserve"><value>Downloading model… {0} of {1} ({2}%)</value></data>
+  <data name="SettingsDownloadPhaseVerifyFormat" xml:space="preserve"><value>Verifying SHA-256… {0}%</value></data>
+  <data name="SettingsDownloadCompletedFormat" xml:space="preserve"><value>Model downloaded and verified: {0}</value></data>
+  <data name="SettingsDownloadCancelled" xml:space="preserve"><value>Model download cancelled.</value></data>
+  <data name="SettingsModelDownloadErrorInsufficientSpace" xml:space="preserve"><value>Not enough disk space for the model (about 5.3 GiB required).</value></data>
+  <data name="SettingsModelDownloadErrorHttpFormat" xml:space="preserve"><value>Network error while downloading the model ({0}). Check your connection and retry.</value></data>
+  <data name="SettingsModelDownloadErrorChecksumFormat" xml:space="preserve"><value>The downloaded file SHA-256 does not match the expected value ({0}). The file was deleted; retry the download.</value></data>
+  <data name="SettingsModelDownloadErrorExistingMismatch" xml:space="preserve"><value>The selected folder already contains a model file, but its size or SHA-256 does not match. Choose another folder or remove the file.</value></data>
+  <data name="SettingsModelDownloadErrorIoFormat" xml:space="preserve"><value>File system error while downloading the model: {0}</value></data>
+  <data name="SettingsUnitGb" xml:space="preserve"><value>GiB</value></data>
+  <data name="SettingsUnitMb" xml:space="preserve"><value>MiB</value></data>
+  <data name="PeriodStatusArchivedRevision" xml:space="preserve"><value>Archived revision</value></data>
+  <data name="PeriodStatusRejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="PeriodStatusSuperseded" xml:space="preserve"><value>Superseded</value></data>
+  <data name="VersionActiveEditHint" xml:space="preserve"><value>The active schedule can be edited: changes apply immediately and are saved to history as a new revision when the document is saved.</value></data>
+  <data name="VersionArchivedHint" xml:space="preserve"><value>An archived version is read-only. You can compare it with others or restore it as a new active revision.</value></data>
+  <data name="VersionRejectedHint" xml:space="preserve"><value>A rejected draft is read-only and cannot be returned to work.</value></data>
+  <data name="VersionArchivedStatus" xml:space="preserve"><value>The version is archived and read-only.</value></data>
+  <data name="ContextAppliedFormat" xml:space="preserve"><value>Context: {0}, version {1} (active schedule of the previous period).</value></data>
+  <data name="ContextStaleFormat" xml:space="preserve"><value>Context: {0}, version {1}. The source has changed - recheck required.</value></data>
+  <data name="ContextEmpty" xml:space="preserve"><value>Previous period: no approved schedule, context is empty.</value></data>
+  <data name="ContextEmptyAfterCalculation" xml:space="preserve"><value>Previous-period context was not used: there is no approved schedule for the previous month.</value></data>
+  <data name="ContextSourceFormat" xml:space="preserve"><value>Context: {0}, version {1}.</value></data>
+  <data name="CalculationContextTitle" xml:space="preserve"><value>Calculation context</value></data>
+  <data name="CalculationContextWithSourceFormat" xml:space="preserve"><value>The active schedule of the previous period will be used as context: {0}, version {1}.
+Carry-over shifts, rest and consecutive workday runs are checked against it.</value></data>
+  <data name="CalculationContextEmptyMessage" xml:space="preserve"><value>There is no approved schedule for the previous period: the calculation will run with empty context.</value></data>
+  <data name="StatusCommandAssignmentsAppliedFormat" xml:space="preserve"><value>Schedule edits applied: {0}.</value></data>
+  <data name="StatusRecalculationStarted" xml:space="preserve"><value>Recalculating the area…</value></data>
+  <data name="StatusVersionRejected" xml:space="preserve"><value>The version has been rejected and kept in history.</value></data>
+  <data name="StatusVersionRestored" xml:space="preserve"><value>The version has been restored as a new active revision.</value></data>
+  <data name="ButtonContinue" xml:space="preserve"><value>Continue</value></data>
+  <data name="ButtonEditText" xml:space="preserve"><value>Edit with text…</value></data>
+  <data name="ButtonRegenerate" xml:space="preserve"><value>Recalculate area…</value></data>
+  <data name="ButtonReject" xml:space="preserve"><value>Reject</value></data>
+  <data name="ButtonRestore" xml:space="preserve"><value>Restore</value></data>
+  <data name="ButtonCompareVersions" xml:space="preserve"><value>Compare versions…</value></data>
+  <data name="ButtonExpandArea" xml:space="preserve"><value>Expand area</value></data>
+  <data name="RegenerationTitle" xml:space="preserve"><value>Recalculate area</value></data>
+  <data name="RegenerationHint" xml:space="preserve"><value>Choose the employees and days that may be recalculated. Everything outside the area stays unchanged, including empty cells. A full-month regeneration requires an explicit choice.</value></data>
+  <data name="RegenerationFullMonth" xml:space="preserve"><value>Recalculate the whole month (full regeneration)</value></data>
+  <data name="RegenerationContextLabel" xml:space="preserve"><value>Previous-period context</value></data>
+  <data name="RegenerationEmployeesLabel" xml:space="preserve"><value>Employees that may be recalculated</value></data>
+  <data name="RegenerationDatesLabel" xml:space="preserve"><value>Days of the period</value></data>
+  <data name="RegenerationFromDay" xml:space="preserve"><value>from</value></data>
+  <data name="RegenerationToDay" xml:space="preserve"><value>to</value></data>
+  <data name="RegenerationSummaryLabel" xml:space="preserve"><value>Recalculation area</value></data>
+  <data name="RegenerationSelectEmployeeError" xml:space="preserve"><value>Select at least one employee or enable full-month regeneration.</value></data>
+  <data name="RegenerationDateRangeError" xml:space="preserve"><value>The first day of the range cannot be later than the last day.</value></data>
+  <data name="FullRegenerationConfirmTitle" xml:space="preserve"><value>Full regeneration</value></data>
+  <data name="FullRegenerationConfirmMessage" xml:space="preserve"><value>The selected area covers all employees and the whole month - this is a full regeneration. The whole month will be recalculated and a new proposal version created. Continue?</value></data>
+  <data name="BoundaryConflictTitle" xml:space="preserve"><value>Shift at the area boundary</value></data>
+  <data name="BoundaryConflictLineFormat" xml:space="preserve"><value>{0}: {1}, the shift ends next day at {2}</value></data>
+  <data name="BoundaryConflictMessageFormat" xml:space="preserve"><value>Shifts at the area boundary extend outside the area:
+{0}
+
+To avoid changing them partially, the area must be expanded: {1}.
+Expand the area and continue recalculation?</value></data>
+  <data name="RejectVersionTitle" xml:space="preserve"><value>Reject version</value></data>
+  <data name="RejectVersionMessage" xml:space="preserve"><value>Reject the draft? The version will remain in history as rejected and read-only.</value></data>
+  <data name="RestoreVersionTitle" xml:space="preserve"><value>Restore version</value></data>
+  <data name="RestoreVersionMessageFormat" xml:space="preserve"><value>Restore version {0} as a new active revision? The current active schedule will be kept in history.</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Compare versions</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Choose two versions of the period. The comparison shows differences in assignments and settings; the left version is the old one, the right one is the new one.</value></data>
+  <data name="CompareLeftLabel" xml:space="preserve"><value>Before</value></data>
+  <data name="CompareRightLabel" xml:space="preserve"><value>After</value></data>
+  <data name="CompareHeaderFormat" xml:space="preserve"><value>Comparison: {0}
+{1} → {2}</value></data>
+  <data name="CompareSideFormat" xml:space="preserve"><value>Version {0} ({1})</value></data>
+  <data name="CompareSettingsTitle" xml:space="preserve"><value>Settings and roster:</value></data>
+  <data name="CompareConfigChanged" xml:space="preserve"><value>demand, rules, preferences or criteria changed</value></data>
+  <data name="CompareParametersChanged" xml:space="preserve"><value>period parameters changed (max shift or night window)</value></data>
+  <data name="CompareRosterChanged" xml:space="preserve"><value>period roster or employee snapshot data changed</value></data>
+  <data name="CompareNoSettingsChanges" xml:space="preserve"><value>settings and roster are identical</value></data>
+  <data name="CompareAssignmentsTitle" xml:space="preserve"><value>Assignment differences:</value></data>
+  <data name="CompareCellLineFormat" xml:space="preserve"><value>{0}, {1}: {2} → {3}</value></data>
+  <data name="CompareNoAssignmentChanges" xml:space="preserve"><value>assignments are identical</value></data>
+  <data name="CompareSameVersion" xml:space="preserve"><value>The same version is selected on both sides - choose two different versions.</value></data>
+  <data name="CompareVersionMissing" xml:space="preserve"><value>Could not load the selected version.</value></data>
+  <data name="AiCommandTitle" xml:space="preserve"><value>Edit schedule with text</value></data>
+  <data name="AiCommandIntroText" xml:space="preserve"><value>Describe what to change in the open version: concrete shifts and statuses, rules/demand, or an area to recalculate. Schedule edits and rule changes are applied with separate confirmations.</value></data>
+  <data name="AiCommandContextLabel" xml:space="preserve"><value>Previous-period context</value></data>
+  <data name="AiCommandTextLabel" xml:space="preserve"><value>Text command</value></data>
+  <data name="AiCommandTextHint" xml:space="preserve"><value>Up to 4000 characters. For example: &quot;Put Moreno on a shift from 9 to 18 on April 10&quot;, &quot;Lee is on vacation April 5-7&quot;, &quot;Recalculate only Moreno for April 10-12&quot;, &quot;At most 150 hours, rest at least 10 hours&quot;.</value></data>
+  <data name="AiCommandSummaryTitle" xml:space="preserve"><value>What will be done</value></data>
+  <data name="AiCommandTargetFormat" xml:space="preserve"><value>{0}, version {1} ({2})</value></data>
+  <data name="AiCommandEditsTitle" xml:space="preserve"><value>Schedule edits (applied immediately to the open version after confirmation):</value></data>
+  <data name="AiCommandEditClearFormat" xml:space="preserve"><value>  {0}, {1}: clear assignment</value></data>
+  <data name="AiCommandEditSetFormat" xml:space="preserve"><value>  {0}, {1}: {2}</value></data>
+  <data name="AiCommandRulesTitle" xml:space="preserve"><value>Rule and demand changes (require separate confirmation):</value></data>
+  <data name="AiCommandRegenTitle" xml:space="preserve"><value>Recalculate area:</value></data>
+  <data name="AiCommandRegenAreaFormat" xml:space="preserve"><value>Area: {0}</value></data>
+  <data name="AiCommandReviewHint" xml:space="preserve"><value>If everything is correct, apply an action below. Schedule edits apply to the open version immediately. Rule and demand changes are confirmed separately and create a proposal draft with recalculation; for future periods the new rules become the template after approval.</value></data>
+  <data name="AiCommandApplyAssignments" xml:space="preserve"><value>Apply schedule edits</value></data>
+  <data name="AiCommandApplyRules" xml:space="preserve"><value>Confirm rules and recalculate…</value></data>
+  <data name="AiCommandApplyRegeneration" xml:space="preserve"><value>Recalculate area…</value></data>
+  <data name="AiCommandRulesConfirmTitle" xml:space="preserve"><value>Confirm rule changes</value></data>
+  <data name="AiCommandRulesConfirmMessageFormat" xml:space="preserve"><value>Demand, rules or preferences will be changed in a new proposal draft and recalculated: {0}.
+The active version will not change until the proposal is approved. For future periods the new rules become the template after approval.
+Confirm?</value></data>
+  <data name="AiCommandRulesConfirmButton" xml:space="preserve"><value>Confirm rules</value></data>
+  <data name="AiCommandRegenConfirmTitle" xml:space="preserve"><value>Recalculate area</value></data>
+  <data name="AiCommandRegenConfirmMessageFormat" xml:space="preserve"><value>A proposal draft will be created with recalculation of the area: {0}.
+The open version will not change until the proposal is approved. Continue?</value></data>
+  <data name="AiCommandAssignmentsAppliedFormat" xml:space="preserve"><value>Schedule edits applied: {0}.</value></data>
+  <data name="AiAreaWholeMonth" xml:space="preserve"><value>whole month, all employees</value></data>
+  <data name="AiAreaAllEmployees" xml:space="preserve"><value>all employees</value></data>
+  <data name="AiAreaWholeMonthDates" xml:space="preserve"><value>whole month</value></data>
+  <data name="AiAreaEmployeesFormat" xml:space="preserve"><value>employees: {0}</value></data>
+  <data name="AiAreaDatesFormat" xml:space="preserve"><value>{0}-{1}</value></data>
+  <data name="AiAreaFormat" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="AiChangeDemand" xml:space="preserve"><value>demand (working days, hours, headcount or exceptions)</value></data>
+  <data name="AiChangeMaxConsecutiveFormat" xml:space="preserve"><value>max consecutive working days: {0} → {1}</value></data>
+  <data name="AiChangeMinRestFormat" xml:space="preserve"><value>minimum rest: {0} → {1}</value></data>
+  <data name="AiChangeHoursFormat" xml:space="preserve"><value>working hours per employee: {0} → {1}; priority: {2}</value></data>
+  <data name="AiChangeDaysFormat" xml:space="preserve"><value>working days per employee: {0} → {1}; priority: {2}</value></data>
+  <data name="AiChangeFairnessFormat" xml:space="preserve"><value>criteria weights: {0} → {1}</value></data>
+  <data name="AiChangePreferencesAddedFormat" xml:space="preserve"><value>preferences added: {0}</value></data>
+  <data name="PlanningFairChanges" xml:space="preserve"><value>Minimize changes</value></data>
+  <data name="AiClarifyInvalidEditFormat" xml:space="preserve"><value>Invalid assignment edit ({0}).</value></data>
+  <data name="AiClarifyEditOutsidePeriodFormat" xml:space="preserve"><value>Assignment edit outside the selected period ({0}).</value></data>
+  <data name="AiClarifyInvalidAreaFormat" xml:space="preserve"><value>Invalid recalculation area ({0}).</value></data>
+  <data name="AiClarifyAreaOutsidePeriodFormat" xml:space="preserve"><value>The recalculation area is outside the period ({0}).</value></data>
+  <data name="AiClarifyNothingToApply" xml:space="preserve"><value>The command contains no clear schedule edits, rule changes or recalculation area.</value></data>
+  <data name="ErrorInvalidRegenerationArea" xml:space="preserve"><value>Invalid recalculation area.</value></data>
+  <data name="ErrorRegenerationBoundaryCrossed" xml:space="preserve"><value>A shift at the recalculation area boundary extends outside it; the area must be expanded.</value></data>
+  <data name="SettingsAppearanceSection" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsAppearanceHint" xml:space="preserve"><value>Appearance settings are stored per user and are not written into the document. Changing the theme replaces grid colors with the theme palette; you can then customize them.</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="SettingsColorsSection" xml:space="preserve"><value>Schedule colors</value></data>
+  <data name="SettingsColorWorkBackground" xml:space="preserve"><value>Work: background</value></data>
+  <data name="SettingsColorWorkForeground" xml:space="preserve"><value>Work: text</value></data>
+  <data name="SettingsColorDayOffBackground" xml:space="preserve"><value>Day off: background</value></data>
+  <data name="SettingsColorDayOffForeground" xml:space="preserve"><value>Day off: text</value></data>
+  <data name="SettingsColorVacationBackground" xml:space="preserve"><value>Vacation: background</value></data>
+  <data name="SettingsColorVacationForeground" xml:space="preserve"><value>Vacation: text</value></data>
+  <data name="SettingsColorSickLeaveBackground" xml:space="preserve"><value>Sick leave: background</value></data>
+  <data name="SettingsColorSickLeaveForeground" xml:space="preserve"><value>Sick leave: text</value></data>
+  <data name="SettingsColorEmpty" xml:space="preserve"><value>Empty cell: background</value></data>
+  <data name="SettingsColorEmptyWeekend" xml:space="preserve"><value>Empty weekend cell: background</value></data>
+  <data name="SettingsColorConflict" xml:space="preserve"><value>Conflict: border and marker</value></data>
+  <data name="SettingsColorHint" xml:space="preserve"><value>Color format: #RRGGBB. Cell borders are derived from background and text; the conflict color is used for the border and warning marker.</value></data>
+  <data name="SettingsLayoutSection" xml:space="preserve"><value>Sizes and display</value></data>
+  <data name="SettingsRowHeight" xml:space="preserve"><value>Row height, px</value></data>
+  <data name="SettingsDayColumnWidth" xml:space="preserve"><value>Day column width, px</value></data>
+  <data name="SettingsEmployeeColumnWidth" xml:space="preserve"><value>Employee column width, px</value></data>
+  <data name="SettingsCellFontSize" xml:space="preserve"><value>Cell text size</value></data>
+  <data name="SettingsShowPosition" xml:space="preserve"><value>Show position in the first column</value></data>
+  <data name="SettingsHighlightWeekends" xml:space="preserve"><value>Highlight weekends</value></data>
+  <data name="SettingsAppearanceReset" xml:space="preserve"><value>Reset to theme defaults</value></data>
+  <data name="SettingsErrorInvalidAppearance" xml:space="preserve"><value>Invalid appearance settings: check colors (#RRGGBB) and allowed size ranges.</value></data>
+  <data name="StatusDescriptionSavedInDocument" xml:space="preserve"><value>Description saved in the document</value></data>
+  <data name="ButtonDescription" xml:space="preserve"><value>Full description…</value></data>
+  <data name="DescriptionTitle" xml:space="preserve"><value>Full schedule description</value></data>
+  <data name="DescriptionIntro" xml:space="preserve"><value>The factual summary is generated by the application without AI. The model can turn it into coherent text in the selected language; if the model is unavailable, the factual summary can still be copied or saved.</value></data>
+  <data name="DescriptionTargetFormat" xml:space="preserve"><value>{0}, version {1} ({2})</value></data>
+  <data name="DescriptionLanguageLabel" xml:space="preserve"><value>Description language</value></data>
+  <data name="DescriptionModelSection" xml:space="preserve"><value>Local model</value></data>
+  <data name="DescriptionTextLabel" xml:space="preserve"><value>Description text</value></data>
+  <data name="DescriptionFactualHint" xml:space="preserve"><value>The description always includes the factual part (period, employees, assignments, conflicts, context, rules and report). If the model narrative is unavailable, only the factual part is shown.</value></data>
+  <data name="DescriptionButtonGenerate" xml:space="preserve"><value>Write narrative with model</value></data>
+  <data name="DescriptionButtonStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="DescriptionButtonCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="DescriptionButtonSaveFile" xml:space="preserve"><value>Save to file…</value></data>
+  <data name="DescriptionButtonSaveDocument" xml:space="preserve"><value>Save in document</value></data>
+  <data name="DescriptionGenerating" xml:space="preserve"><value>The model is writing the narrative…</value></data>
+  <data name="DescriptionFactualReady" xml:space="preserve"><value>Factual summary is ready.</value></data>
+  <data name="DescriptionNarrativeReady" xml:space="preserve"><value>Narrative ready and appended to the factual data.</value></data>
+  <data name="DescriptionModelFailedFormat" xml:space="preserve"><value>Could not get the model narrative: {0}. The factual summary is shown and can be copied or saved.</value></data>
+  <data name="DescriptionSavedDocument" xml:space="preserve"><value>Description saved in the document.</value></data>
+  <data name="DescriptionSavedFileFormat" xml:space="preserve"><value>Description saved to file: {0}</value></data>
+  <data name="DescriptionSaveFileErrorFormat" xml:space="preserve"><value>Could not save the file: {0}</value></data>
+  <data name="DescriptionCopied" xml:space="preserve"><value>Description copied to the clipboard.</value></data>
+  <data name="DescriptionCopyFailedFormat" xml:space="preserve"><value>Could not copy to the clipboard: {0}</value></data>
+  <data name="DescriptionLoadedSavedFormat" xml:space="preserve"><value>Loaded the description saved in the document ({0}).</value></data>
+  <data name="DescriptionFileDialogTitle" xml:space="preserve"><value>Save description to file</value></data>
+  <data name="DescriptionFileDialogFilter" xml:space="preserve"><value>Text files (*.txt)|*.txt|Markdown (*.md)|*.md</value></data>
+  <data name="AiErrorTimeout" xml:space="preserve"><value>The model response timed out. Try again.</value></data>
+  <data name="DescriptionDefaultFileNameFormat" xml:space="preserve"><value>schedule-{0}-{1:00}-v{2}-{3}.txt</value></data>
+  <data name="SettingsTabGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="SettingsColorPickTooltip" xml:space="preserve"><value>Pick a color…</value></data>
+  <data name="SettingsColorDialogTitle" xml:space="preserve"><value>Pick color</value></data>
+  <data name="SettingsColorPickerHint" xml:space="preserve"><value>Enter a color as #RRGGBB or pick it with the sliders and palette.</value></data>
+</root>

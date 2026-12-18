@@ -1,0 +1,243 @@
+﻿<Window x:Class="Rosterithm.Desktop.Views.AiCommandWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+        Title="{loc:Loc AiCommandTitle}"
+        Width="920"
+        Height="840"
+        MinWidth="680"
+        MinHeight="420"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc AiCommandTitle}" />
+            <TextBlock Margin="0,8,0,0"
+                       FontSize="{StaticResource FontSizeEmphasis}"
+                       FontWeight="SemiBold"
+                       Text="{Binding TargetText}" />
+            <TextBlock Margin="0,6,0,0"
+                       Style="{StaticResource HintTextStyle}"
+                       Text="{loc:Loc AiCommandIntroText}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="{StaticResource FieldSpacing}"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc AiModelSection}" />
+                        <TextBlock Margin="0,6,0,0"
+                                   Text="{Binding ModelStatusText}"
+                                   TextWrapping="Wrap" />
+                        <Button Margin="{StaticResource FieldSpacing}"
+                                HorizontalAlignment="Left"
+                                Command="{Binding OpenModelSettingsCommand}"
+                                Content="{loc:Loc AiButtonOpenSettings}"
+                                Style="{StaticResource SecondaryButtonStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Margin="{StaticResource CardSpacing}"
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <Border Padding="10"
+                                Background="{DynamicResource WindowBackgroundBrush}"
+                                CornerRadius="6">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiCommandContextLabel}" />
+                                <TextBlock Margin="0,4,0,0"
+                                           Style="{StaticResource HintTextStyle}"
+                                           Text="{Binding ContextText}" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Margin="{StaticResource FieldSpacing}"
+                                   Style="{StaticResource FieldLabelStyle}"
+                                   Text="{loc:Loc AiCommandTextLabel}" />
+                        <TextBox Height="200"
+                                 Margin="0,6,0,0"
+                                 VerticalContentAlignment="Top"
+                                 AcceptsReturn="True"
+                                 IsEnabled="{Binding IsInput}"
+                                 MaxLength="4000"
+                                 Text="{Binding SourceText, UpdateSourceTrigger=PropertyChanged}"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" />
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock Margin="12,0,0,0"
+                                       DockPanel.Dock="Right"
+                                       Style="{StaticResource HintTextStyle}"
+                                       Text="{Binding TextCounterText}" />
+                            <TextBlock Style="{StaticResource HintTextStyle}" Text="{loc:Loc AiCommandTextHint}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Visibility="{Binding IsReview, Converter={StaticResource BoolToVis}}">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Margin="{StaticResource CardPadding}">
+                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc AiCommandSummaryTitle}" />
+                            <TextBlock Margin="0,8,0,0"
+                                       LineHeight="20"
+                                       Text="{Binding SummaryText}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Margin="{StaticResource FieldSpacing}"
+                                       Style="{StaticResource HintTextStyle}"
+                                       Text="{loc:Loc AiCommandReviewHint}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="{StaticResource CardSpacing}"
+                            Style="{StaticResource CardBorderStyle}"
+                            Visibility="{Binding HasClarifications, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Margin="{StaticResource CardPadding}">
+                            <TextBlock Foreground="{DynamicResource ErrorBrush}"
+                                       Style="{StaticResource SectionTitleStyle}"
+                                       Text="{loc:Loc AiClarificationsTitle}" />
+                            <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Clarifications}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,8">
+                                            <TextBlock FontWeight="SemiBold"
+                                                       Text="{Binding Message}"
+                                                       TextWrapping="Wrap" />
+                                            <ItemsControl ItemsSource="{Binding Options}" Visibility="{Binding HasOptions, Converter={StaticResource BoolToVis}}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Button MinHeight="30"
+                                                                Margin="0,6,8,0"
+                                                                Padding="10,4"
+                                                                Command="{Binding DataContext.ChooseOptionCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}"
+                                                                Content="{Binding}"
+                                                                Style="{StaticResource SecondaryButtonStyle}" />
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="{StaticResource CardSpacing}"
+                            Style="{StaticResource CardBorderStyle}"
+                            Visibility="{Binding HasUnsupported, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Margin="{StaticResource CardPadding}">
+                            <TextBlock Foreground="{DynamicResource ErrorBrush}"
+                                       Style="{StaticResource SectionTitleStyle}"
+                                       Text="{loc:Loc AiUnsupportedTitle}" />
+                            <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Unsupported}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Margin="0,0,0,4" TextWrapping="Wrap">
+                                            <Run Text="- " />
+                                            <Run Text="{Binding Mode=OneWay}" />
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Border Style="{StaticResource CardBorderStyle}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <TextBlock FontSize="{StaticResource FontSizeSection}"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding OperationMessage}"
+                                   TextWrapping="Wrap" />
+                        <ProgressBar Height="8"
+                                     Margin="{StaticResource FieldSpacing}"
+                                     IsIndeterminate="True" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{Binding OperationMessage}" />
+                        <TextBox Height="360"
+                                 Margin="{StaticResource FieldSpacing}"
+                                 VerticalContentAlignment="Top"
+                                 AcceptsReturn="True"
+                                 Background="{DynamicResource WindowBackgroundBrush}"
+                                 BorderThickness="0"
+                                 IsReadOnly="True"
+                                 Text="{Binding ReportText, Mode=OneWay}"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2"
+                    Margin="{StaticResource FooterSpacing}"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+            <Button MinWidth="100"
+                    Command="{Binding CloseCommand}"
+                    Content="{loc:Loc ButtonClose}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}" />
+            <Button MinWidth="150"
+                    Margin="{StaticResource ButtonGap}"
+                    Command="{Binding InterpretCommand}"
+                    Content="{loc:Loc AiButtonInterpret}"
+                    IsDefault="True"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}" />
+
+            <Button MinWidth="110"
+                    Command="{Binding BackToTextCommand}"
+                    Content="{loc:Loc AiButtonBackToText}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Visibility="{Binding IsReview, Converter={StaticResource BoolToVis}}" />
+            <Button Margin="{StaticResource ButtonGap}"
+                    Command="{Binding ApplyAssignmentsCommand}"
+                    Content="{loc:Loc AiCommandApplyAssignments}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Visibility="{Binding CanApplyAssignments, Converter={StaticResource BoolToVis}}" />
+            <Button Margin="{StaticResource ButtonGap}"
+                    Command="{Binding ApplyRulesCommand}"
+                    Content="{loc:Loc AiCommandApplyRules}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Visibility="{Binding CanApplyRules, Converter={StaticResource BoolToVis}}" />
+            <Button Margin="{StaticResource ButtonGap}"
+                    Command="{Binding ApplyRegenerationCommand}"
+                    Content="{loc:Loc AiCommandApplyRegeneration}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Visibility="{Binding CanRegenerateCommand, Converter={StaticResource BoolToVis}}" />
+
+            <Button MinWidth="150"
+                    Command="{Binding CancelOperationCommand}"
+                    Content="{loc:Loc AiButtonCancelOperation}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+            <Button MinWidth="120"
+                    Command="{Binding CloseCommand}"
+                    Content="{loc:Loc AiButtonClose}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}" />
+        </StackPanel>
+    </Grid>
+</Window>

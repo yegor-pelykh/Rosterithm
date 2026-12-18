@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Rosterithm.Scheduling</RootNamespace>
+    <AssemblyName>Rosterithm.Scheduling</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.OrTools" Version="9.15.6755" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rosterithm.Application\Rosterithm.Application.csproj" />
+    <ProjectReference Include="..\Rosterithm.Domain\Rosterithm.Domain.csproj" />
+  </ItemGroup>
+</Project>

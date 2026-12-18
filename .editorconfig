@@ -1,0 +1,23 @@
+root = true
+
+[*]
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{cs,csx}]
+indent_size = 4
+max_line_length = 120
+
+[*.{xaml,axaml}]
+# XAML Styler writes CRLF on Windows; keep the editor consistent with it.
+end_of_line = crlf
+indent_size = 4
+
+[*.{csproj,props,targets,xml,resx,config}]
+indent_size = 2
+
+[*.{json,yml,yaml,md}]
+indent_size = 2

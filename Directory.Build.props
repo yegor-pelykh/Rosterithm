@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Authors>Yegor Pelykh</Authors>
+    <Company>Yegor Pelykh</Company>
+    <Product>Rosterithm</Product>
+    <AssemblyTitle>Local-first work schedule planner with a local LLM and OR-Tools CP-SAT</AssemblyTitle>
+    <Description>Local-first work schedule planner with a local LLM and OR-Tools CP-SAT</Description>
+    <Copyright>Copyright (c) 2026 Yegor Pelykh</Copyright>
+    <RepositoryUrl>https://github.com/yegor-pelykh/Rosterithm</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>

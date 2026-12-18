@@ -1,0 +1,149 @@
+﻿<Window x:Class="Rosterithm.Desktop.Views.AssignmentEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+        Title="{loc:Loc AssignmentEditTitle}"
+        Width="460"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="{StaticResource PagePadding}">
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc AssignmentEditTitle}" />
+
+            <Grid Margin="{StaticResource CardSpacing}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Margin="0,0,0,12"
+                           Style="{StaticResource FieldLabelStyle}"
+                           Text="{loc:Loc AssignmentEmployeeLabel}" />
+                <TextBlock Grid.Column="1"
+                           Margin="0,0,0,12"
+                           FontWeight="SemiBold"
+                           Text="{Binding EmployeeDisplayName}" />
+
+                <TextBlock Grid.Row="1"
+                           Margin="0,0,0,12"
+                           Style="{StaticResource FieldLabelStyle}"
+                           Text="{loc:Loc AssignmentDateLabel}" />
+                <TextBlock Grid.Row="1"
+                           Grid.Column="1"
+                           Margin="0,0,0,12"
+                           Text="{Binding DateText}" />
+
+                <TextBlock Grid.Row="2"
+                           Margin="0,0,0,12"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource FieldLabelStyle}"
+                           Text="{loc:Loc AssignmentStatusLabel}" />
+                <ComboBox Grid.Row="2"
+                          Grid.Column="1"
+                          Margin="0,0,0,12"
+                          DisplayMemberPath="DisplayName"
+                          ItemsSource="{Binding StatusOptions}"
+                          SelectedItem="{Binding SelectedStatus}" />
+
+                <StackPanel Grid.Row="3" Grid.ColumnSpan="2">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWorkSelected}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Margin="0,0,0,12"
+                                   VerticalAlignment="Center"
+                                   Style="{StaticResource FieldLabelStyle}"
+                                   Text="{loc:Loc AssignmentStartLabel}" />
+                        <ComboBox Grid.Column="1"
+                                  Margin="0,0,0,12"
+                                  DisplayMemberPath="DisplayText"
+                                  ItemsSource="{Binding StartOptions}"
+                                  SelectedItem="{Binding SelectedStart}" />
+
+                        <TextBlock Grid.Row="1"
+                                   Margin="0,0,0,12"
+                                   VerticalAlignment="Center"
+                                   Style="{StaticResource FieldLabelStyle}"
+                                   Text="{loc:Loc AssignmentDurationLabel}" />
+                        <ComboBox Grid.Row="1"
+                                  Grid.Column="1"
+                                  Margin="0,0,0,12"
+                                  DisplayMemberPath="DisplayText"
+                                  ItemsSource="{Binding DurationOptions}"
+                                  SelectedItem="{Binding SelectedDuration}" />
+
+                        <TextBlock Grid.Row="2"
+                                   Margin="0,0,0,4"
+                                   Style="{StaticResource FieldLabelStyle}"
+                                   Text="{loc:Loc AssignmentEndLabel}" />
+                        <TextBlock Grid.Row="2"
+                                   Grid.Column="1"
+                                   Margin="0,0,0,4"
+                                   FontWeight="SemiBold"
+                                   Text="{Binding EndText}" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Margin="{StaticResource FieldSpacing}" Text="{Binding ValidationMessage}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasValidationMessage}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <StackPanel Margin="{StaticResource FooterSpacing}"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                <Button MinWidth="100"
+                        Command="{Binding CancelCommand}"
+                        Content="{loc:Loc ButtonCancel}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button MinWidth="120"
+                        Margin="{StaticResource ButtonGap}"
+                        Command="{Binding SaveCommand}"
+                        Content="{loc:Loc AssignmentSave}"
+                        IsDefault="True"
+                        Style="{StaticResource PrimaryButtonStyle}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

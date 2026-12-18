@@ -1,0 +1,485 @@
+﻿<Window x:Class="Rosterithm.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+        Title="{Binding WindowTitle}"
+        Width="1320"
+        Height="840"
+        MinWidth="860"
+        MinHeight="520"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Closing="MainWindow_Closing"
+        FontFamily="Segoe UI"
+        FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <DataTemplate x:Key="EmployeeCellTemplate">
+            <StackPanel Margin="6,4" VerticalAlignment="Center">
+                <TextBlock FontSize="{StaticResource FontSizeBody}"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource PrimaryTextBrush}"
+                           Text="{Binding DisplayName}"
+                           TextTrimming="CharacterEllipsis" />
+                <TextBlock FontSize="{StaticResource FontSizeCaption}"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           Text="{Binding Position}"
+                           TextTrimming="CharacterEllipsis"
+                           Visibility="{Binding DataContext.Schedule.ShowPosition, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}" />
+                <TextBlock Margin="0,2,0,0"
+                           FontSize="{StaticResource FontSizeCaption}"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           Text="{Binding Summary}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+    <Window.InputBindings>
+        <KeyBinding Key="N"
+                    Command="{Binding CreateCommand}"
+                    Modifiers="Control" />
+        <KeyBinding Key="O"
+                    Command="{Binding OpenCommand}"
+                    Modifiers="Control" />
+        <KeyBinding Key="S"
+                    Command="{Binding SaveCommand}"
+                    Modifiers="Control" />
+        <KeyBinding Key="S"
+                    Command="{Binding SaveAsCommand}"
+                    Modifiers="Control+Shift" />
+    </Window.InputBindings>
+
+    <DockPanel>
+        <Border Padding="16,8"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal">
+                <Button Command="{Binding CreateCommand}"
+                        Content="{loc:Loc CommandNew}"
+                        Style="{StaticResource ToolbarButtonStyle}" />
+                <Button Margin="4,0,0,0"
+                        Command="{Binding OpenCommand}"
+                        Content="{loc:Loc CommandOpen}"
+                        Style="{StaticResource ToolbarButtonStyle}" />
+                <Button Margin="4,0,0,0"
+                        Command="{Binding SaveCommand}"
+                        Content="{loc:Loc CommandSave}"
+                        Style="{StaticResource ToolbarButtonStyle}" />
+                <Button Margin="4,0,0,0"
+                        Command="{Binding SaveAsCommand}"
+                        Content="{loc:Loc CommandSaveAs}"
+                        Style="{StaticResource ToolbarButtonStyle}" />
+                <Border Width="1"
+                        Margin="10,4"
+                        Background="{DynamicResource BorderBrush}" />
+                <Button Command="{Binding OpenSettingsCommand}"
+                        Content="{loc:Loc CommandSettings}"
+                        Style="{StaticResource ToolbarButtonStyle}" />
+            </StackPanel>
+        </Border>
+
+        <Border Padding="16,7"
+                Background="{DynamicResource StatusBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                DockPanel.Dock="Bottom">
+            <TextBlock Foreground="{DynamicResource SecondaryTextBrush}"
+                       Text="{Binding StatusMessage}"
+                       TextTrimming="CharacterEllipsis" />
+        </Border>
+
+        <Grid>
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasNoDocument}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Border MaxWidth="680"
+                        Margin="{StaticResource PagePadding}"
+                        Padding="{StaticResource PagePadding}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource HeroTitleStyle}" Text="{loc:Loc AppTitle}" />
+                        <TextBlock Margin="{StaticResource CardSpacing}"
+                                   Style="{StaticResource SectionTitleStyle}"
+                                   Text="{loc:Loc EmptyTitle}" />
+                        <TextBlock Margin="{StaticResource FieldSpacing}"
+                                   Style="{StaticResource LeadTextStyle}"
+                                   Text="{loc:Loc EmptyDescription}" />
+                        <TextBlock Margin="{StaticResource FieldSpacing}"
+                                   Style="{StaticResource HintTextStyle}"
+                                   Text="{loc:Loc EmptyDocumentNote}" />
+                        <StackPanel Margin="{StaticResource FooterSpacing}" Orientation="Horizontal">
+                            <Button MinWidth="130"
+                                    Command="{Binding CreateCommand}"
+                                    Content="{loc:Loc CommandNew}"
+                                    Style="{StaticResource PrimaryButtonStyle}" />
+                            <Button MinWidth="130"
+                                    Margin="{StaticResource ButtonGap}"
+                                    Command="{Binding OpenCommand}"
+                                    Content="{loc:Loc CommandOpen}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasDocument}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="270" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,0,1,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="{StaticResource SidebarPadding}">
+                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc CollectiveSectionTitle}" />
+                            <TextBlock Margin="0,12,0,4"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       Text="{loc:Loc CollectiveNameLabel}" />
+                            <TextBox MaxLength="120" Text="{Binding CollectiveName, UpdateSourceTrigger=PropertyChanged}" />
+                            <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                <Ellipse Width="8"
+                                         Height="8"
+                                         VerticalAlignment="Center">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="{DynamicResource SavedBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDirty}" Value="True">
+                                                    <Setter Property="Fill" Value="{DynamicResource UnsavedBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Margin="6,0,0,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="{StaticResource FontSizeCaption}"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                           Text="{Binding SavedStateText}" />
+                            </StackPanel>
+                            <TextBlock Margin="0,6,0,0"
+                                       Style="{StaticResource HintTextStyle}"
+                                       Text="{loc:Loc CollectiveNameHint}" />
+
+                            <Border Height="1"
+                                    Margin="0,16"
+                                    Background="{DynamicResource BorderBrush}" />
+
+                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc EmployeesSectionTitle}" />
+                            <TextBlock Margin="0,8,0,8"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       Text="{Binding Schedule.EmployeesCountText}" />
+                            <Button Command="{Binding Schedule.ManageEmployeesCommand}"
+                                    Content="{loc:Loc EmployeesManageButton}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+
+                            <Border Height="1"
+                                    Margin="0,16"
+                                    Background="{DynamicResource BorderBrush}" />
+
+                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc PeriodsSectionTitle}" />
+                            <ListBox MaxHeight="260"
+                                     Margin="0,8,0,0"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     IsEnabled="{Binding Schedule.IsNotBusy}"
+                                     ItemsSource="{Binding Schedule.Periods}"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     SelectedItem="{Binding Schedule.SelectedPeriod}">
+                                <ListBox.ItemContainerStyle>
+                                    <Style BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
+                                        <Setter Property="Margin" Value="0,0,0,4" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="10,8"
+                                                Background="{DynamicResource PanelBrush}"
+                                                CornerRadius="6">
+                                            <StackPanel>
+                                                <TextBlock FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           Text="{Binding Title}" />
+                                                <TextBlock Margin="0,2,0,0"
+                                                           FontSize="{StaticResource FontSizeCaption}"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           Text="{Binding StatusText}"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Button Margin="{StaticResource FieldSpacing}"
+                                    Command="{Binding Schedule.CreatePeriodCommand}"
+                                    Content="{loc:Loc NewPeriodButton}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+
+                            <Border Height="1"
+                                    Margin="0,16"
+                                    Background="{DynamicResource BorderBrush}" />
+
+                            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc DocumentSectionTitle}" />
+                            <TextBlock Margin="0,8,0,0"
+                                       FontSize="{StaticResource FontSizeCaption}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       Text="{Binding FilePath}"
+                                       TextWrapping="Wrap" />
+                            <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                                <TextBlock FontSize="{StaticResource FontSizeCaption}"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                           Text="{loc:Loc SchemaVersionLabel}" />
+                                <TextBlock Margin="6,0,0,0"
+                                           FontSize="{StaticResource FontSizeCaption}"
+                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                           Text="{Binding SchemaVersionText}" />
+                            </StackPanel>
+                            <TextBlock Margin="0,4,0,0"
+                                       FontSize="{StaticResource FontSizeCaption}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}">
+                                <Run Text="{loc:Loc CreatedLabel}" /><Run Text=": " /><Run Text="{Binding CreatedText, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Margin="0,2,0,0"
+                                       FontSize="{StaticResource FontSizeCaption}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}">
+                                <Run Text="{loc:Loc UpdatedLabel}" /><Run Text=": " /><Run Text="{Binding UpdatedText, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <Grid Grid.Column="1">
+                    <Grid>
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Schedule.HasNoVersion}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <StackPanel MaxWidth="520"
+                                    Margin="{StaticResource PagePadding}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Style="{StaticResource SectionTitleStyle}"
+                                       Text="{loc:Loc NoPeriodTitle}" />
+                            <TextBlock Margin="{StaticResource FieldSpacing}"
+                                       Style="{StaticResource HintTextStyle}"
+                                       Text="{loc:Loc NoPeriodDescription}"
+                                       TextAlignment="Center" />
+                            <Button MinWidth="170"
+                                    Margin="{StaticResource FieldSpacing}"
+                                    HorizontalAlignment="Center"
+                                    Command="{Binding Schedule.CreatePeriodCommand}"
+                                    Content="{loc:Loc NewPeriodButton}"
+                                    Style="{StaticResource PrimaryButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Schedule.HasVersion}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                                Padding="{StaticResource HeaderPadding}"
+                                Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="0,0,0,1">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource PageTitleStyle}" Text="{Binding Schedule.PeriodTitle}" />
+                                <Grid Margin="{StaticResource FieldSpacing}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                               Text="{loc:Loc VersionLabel}" />
+                                    <ComboBox Grid.Column="1"
+                                              MinWidth="280"
+                                              Margin="8,0,0,0"
+                                              DisplayMemberPath="DisplayText"
+                                              IsEnabled="{Binding Schedule.IsNotBusy}"
+                                              ItemsSource="{Binding Schedule.Versions}"
+                                              SelectedItem="{Binding Schedule.SelectedVersion}" />
+                                    <Button Grid.Column="3"
+                                            Command="{Binding Schedule.EditPeriodSettingsCommand}"
+                                            Content="{loc:Loc ButtonRosterSettings}"
+                                            Style="{StaticResource SecondaryButtonStyle}" />
+                                </Grid>
+                                <WrapPanel Margin="{StaticResource FieldSpacing}">
+                                    <Button Command="{Binding Schedule.GenerateFromTextCommand}"
+                                            Content="{loc:Loc ButtonAiGenerate}"
+                                            Style="{StaticResource PrimaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.EditTextCommand}"
+                                            Content="{loc:Loc ButtonEditText}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.ShowDescriptionCommand}"
+                                            Content="{loc:Loc ButtonDescription}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Button Command="{Binding Schedule.EditPlanningCommand}"
+                                            Content="{loc:Loc ButtonPlanning}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.RegenerateCommand}"
+                                            Content="{loc:Loc ButtonRegenerate}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.CalculateCommand}"
+                                            Content="{loc:Loc ButtonCalculate}"
+                                            Style="{StaticResource PrimaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.ShowReportCommand}"
+                                            Content="{loc:Loc ButtonReport}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.CancelCalculationCommand}" Content="{loc:Loc ButtonCancelCalculation}">
+                                        <Button.Style>
+                                            <Style BasedOn="{StaticResource SecondaryActionButtonStyle}" TargetType="Button">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Schedule.IsCalculating}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Button Command="{Binding Schedule.ApproveCommand}"
+                                            Content="{loc:Loc ButtonApprove}"
+                                            Style="{StaticResource PrimaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.RejectCommand}"
+                                            Content="{loc:Loc ButtonReject}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.RestoreCommand}"
+                                            Content="{loc:Loc ButtonRestore}"
+                                            Style="{StaticResource PrimaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.CreateNewEditionCommand}"
+                                            Content="{loc:Loc ButtonNewEdition}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                    <Button Command="{Binding Schedule.ShowVersionCompareCommand}"
+                                            Content="{loc:Loc ButtonCompareVersions}"
+                                            Style="{StaticResource SecondaryActionButtonStyle}" />
+                                </WrapPanel>
+                                <TextBlock Margin="0,4,0,0"
+                                           Style="{StaticResource HintTextStyle}"
+                                           Text="{Binding Schedule.VersionHintText}"
+                                           Visibility="{Binding Schedule.HasVersionHint, Converter={StaticResource BoolToVis}}" />
+                                <TextBlock Margin="0,2,0,0"
+                                           Style="{StaticResource HintTextStyle}"
+                                           Text="{Binding Schedule.ContextHintText}"
+                                           Visibility="{Binding Schedule.HasContextHint, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </Border>
+
+                        <DataGrid x:Name="ScheduleGrid"
+                                  Grid.Row="1"
+                                  AutoGenerateColumns="False"
+                                  Background="{DynamicResource SurfaceBrush}"
+                                  BorderThickness="0"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  CanUserReorderColumns="False"
+                                  CanUserResizeRows="False"
+                                  CanUserSortColumns="False"
+                                  EnableColumnVirtualization="False"
+                                  EnableRowVirtualization="False"
+                                  FrozenColumnCount="1"
+                                  GridLinesVisibility="All"
+                                  HeadersVisibility="Column"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  IsReadOnly="True"
+                                  ItemsSource="{Binding Schedule.Rows}"
+                                  RowHeaderWidth="0"
+                                  RowHeight="{Binding Schedule.RowHeight}"
+                                  SelectionMode="Single"
+                                  SelectionUnit="Cell"
+                                  VerticalScrollBarVisibility="Auto" />
+
+                        <Border Grid.Row="2"
+                                MaxHeight="160"
+                                Padding="16,10"
+                                Background="{DynamicResource ConflictPanelBackgroundBrush}"
+                                BorderBrush="{DynamicResource ConflictPanelBorderBrush}"
+                                BorderThickness="0,1,0,0">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Schedule.HasConflicts}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <DockPanel>
+                                <TextBlock Margin="0,0,0,6"
+                                           DockPanel.Dock="Top"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource ConflictTitleBrush}"
+                                           Text="{Binding Schedule.ConflictsHeader}" />
+                                <ScrollViewer MaxHeight="100" VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl ItemsSource="{Binding Schedule.ConflictMessages}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Margin="0,0,0,2"
+                                                           Foreground="{DynamicResource ConflictTextBrush}"
+                                                           Text="{Binding}"
+                                                           TextWrapping="Wrap" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>
