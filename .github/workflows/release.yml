@@ -1,0 +1,163 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, for example 1.0.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'refs/heads/main' || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Resolve and verify version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $version = "${{ inputs.version }}"
+          } else {
+            $version = "${{ github.ref_name }}"
+            if ($version.StartsWith("v")) {
+              $version = $version.Substring(1)
+            }
+          }
+
+          if ($version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Version must have the form X.Y.Z: $version"
+          }
+
+          $props = Get-Content "Directory.Build.props" -Raw
+          if ($props -notmatch "<Version>$([regex]::Escape($version))</Version>") {
+            throw "Project version in Directory.Build.props does not match $version"
+          }
+
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Update changelog
+        id: changelog
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          ./scripts/update-changelog.ps1 -Version $version -ReleaseNotesPath "artifacts/release-notes.md"
+
+          git fetch origin main
+          if ($LASTEXITCODE -ne 0) {
+            throw "git fetch origin main failed with exit code $LASTEXITCODE."
+          }
+
+          $worktree = Join-Path $env:RUNNER_TEMP "rosterithm-changelog-main"
+          if (Test-Path -LiteralPath $worktree) {
+            Remove-Item -LiteralPath $worktree -Recurse -Force
+          }
+          git worktree add --detach $worktree origin/main
+          if ($LASTEXITCODE -ne 0) {
+            throw "git worktree add failed with exit code $LASTEXITCODE."
+          }
+
+          try {
+            Copy-Item -LiteralPath "CHANGELOG.md" -Destination (Join-Path $worktree "CHANGELOG.md") -Force
+            git -C $worktree add CHANGELOG.md
+            if ($LASTEXITCODE -ne 0) {
+              throw "git add CHANGELOG.md failed with exit code $LASTEXITCODE."
+            }
+
+            git -C $worktree diff --cached --quiet
+            if ($LASTEXITCODE -eq 0) {
+              Write-Host "CHANGELOG.md is already up to date."
+            }
+            else {
+              git -C $worktree -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore(release): update changelog for v$version"
+              if ($LASTEXITCODE -ne 0) {
+                throw "git commit failed with exit code $LASTEXITCODE."
+              }
+              git -C $worktree push origin HEAD:main
+              if ($LASTEXITCODE -ne 0) {
+                throw "git push failed with exit code $LASTEXITCODE."
+              }
+            }
+
+            $commit = git -C $worktree rev-parse HEAD
+            if ($LASTEXITCODE -ne 0) {
+              throw "git rev-parse HEAD failed with exit code $LASTEXITCODE."
+            }
+            "commit=$commit" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          }
+          finally {
+            git worktree remove --force $worktree 2>$null
+          }
+
+      - name: Build installer
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -Version "${{ steps.version.outputs.version }}"
+
+      - name: Create portable archive
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $zip = "artifacts/Rosterithm-$version-win-x64.zip"
+          Compress-Archive -Path "artifacts/publish/win-x64/*" -DestinationPath $zip -Force
+
+      - name: Create checksums
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $files = @(
+            "artifacts/installer/Rosterithm-$version-x64.msi",
+            "artifacts/Rosterithm-$version-win-x64.zip"
+          )
+          $lines = foreach ($file in $files) {
+            $hash = (Get-FileHash -Algorithm SHA256 -Path $file).Hash.ToLowerInvariant()
+            "$hash *$(Split-Path -Leaf $file)"
+          }
+          Set-Content -Path "artifacts/SHA256SUMS.txt" -Value $lines -Encoding ascii
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $tag = "v$version"
+          $assets = @(
+            "artifacts/installer/Rosterithm-$version-x64.msi",
+            "artifacts/Rosterithm-$version-win-x64.zip",
+            "artifacts/SHA256SUMS.txt"
+          )
+
+          $arguments = @("release", "create", $tag) + $assets + @("--title", "Rosterithm $version", "--notes-file", "artifacts/release-notes.md")
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $existingTag = git tag --list $tag
+            if (-not $existingTag) {
+              $arguments += @("--target", "${{ steps.changelog.outputs.commit }}")
+            }
+          }
+
+          & gh @arguments
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }

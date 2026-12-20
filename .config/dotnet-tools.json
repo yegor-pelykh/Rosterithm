@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "wix": {
+      "version": "5.0.2",
+      "commands": [
+        "wix"
+      ],
+      "rollForward": false
+    },
+    "csharpier": {
+      "version": "1.4.3",
+      "commands": [
+        "csharpier"
+      ],
+      "rollForward": false
+    },
+    "xamlstyler.console": {
+      "version": "3.2501.8",
+      "commands": [
+        "xstyler"
+      ],
+      "rollForward": false
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# git-cliff configuration for Rosterithm.
+# The release workflow regenerates CHANGELOG.md and the GitHub release notes from Conventional Commits.
+
+[changelog]
+header = """
+# Changelog
+
+All notable changes to Rosterithm are documented in this file. Entries are generated from Conventional Commits during the release workflow.
+
+"""
+body = """
+{% if version %}\
+{% set clean_version = version | trim_start_matches(pat="v") %}\
+{% if previous.version %}\
+## [{{ clean_version }}](https://github.com/yegor-pelykh/Rosterithm/compare/{{ previous.version }}...{{ version }}) - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## [{{ clean_version }}](https://github.com/yegor-pelykh/Rosterithm/releases/tag/{{ version }}) - {{ timestamp | date(format="%Y-%m-%d") }}
+{% endif %}\
+{% else %}\
+## [Unreleased]
+{% endif %}
+{% for entry in commits | commit_groups(groups=commit_parsers_groups) %}### {{ entry.group | striptags | trim }}
+
+{% for commit in entry.commits %}- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{% if commit.breaking %}**breaking:** {% endif %}{{ commit.message }}
+{% endfor %}
+{% endfor %}
+"""
+trim = true
+render_always = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+protect_breaking_commits = true
+commit_preprocessors = []
+commit_parsers = [
+    { message = "^feat", group = "Features" },
+    { message = "^fix", group = "Bug Fixes" },
+    { message = "^perf", group = "Performance" },
+    { message = "^refactor", group = "Refactoring" },
+    { message = "^build", group = "Build" },
+    { message = "^revert", group = "Revert" },
+    { message = "^(docs|style|test|ci|chore)", skip = true },
+]
+link_parsers = []
+filter_commits = false
+topo_order = false
+topo_order_commits = true
+sort_commits = "oldest"

@@ -1,0 +1,1087 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Rosterithm</value></data>
+  <data name="WindowTitleFormat" xml:space="preserve"><value>Rosterithm - {0}</value></data>
+  <data name="WindowTitleDirtyFormat" xml:space="preserve"><value>Rosterithm - {0} *</value></data>
+  <data name="CommandNew" xml:space="preserve"><value>Создать</value></data>
+  <data name="CommandOpen" xml:space="preserve"><value>Открыть…</value></data>
+  <data name="CommandSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="CommandSaveAs" xml:space="preserve"><value>Сохранить как…</value></data>
+  <data name="CommandSettings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>Документ с графиками работы</value></data>
+  <data name="EmptyDescription" xml:space="preserve"><value>Создайте документ с графиками работы или откройте существующий файл Rosterithm.</value></data>
+  <data name="EmptyDocumentNote" xml:space="preserve"><value>В одном файле SQLite хранятся организация, сотрудники, периоды и все версии графиков.</value></data>
+  <data name="HomeRecentTitle" xml:space="preserve"><value>Последние документы</value></data>
+  <data name="HomeRecentHint" xml:space="preserve"><value>Открывайте недавние документы одним нажатием. Если файл не найден, его можно убрать из списка.</value></data>
+  <data name="HomeRecentEmpty" xml:space="preserve"><value>Здесь появятся документы, которые вы создавали или открывали.</value></data>
+  <data name="RecentDocumentLastOpenedFormat" xml:space="preserve"><value>Открыт {0}</value></data>
+  <data name="CollectiveSectionTitle" xml:space="preserve"><value>Организация</value></data>
+  <data name="CollectiveNameLabel" xml:space="preserve"><value>Название организации</value></data>
+  <data name="CollectiveNameHint" xml:space="preserve"><value>Изменения сохраняются в файл по команде «Сохранить».</value></data>
+  <data name="SchemaVersionLabel" xml:space="preserve"><value>Версия схемы БД</value></data>
+  <data name="SchemaVersionFormat" xml:space="preserve"><value>{0}</value></data>
+  <data name="CreatedLabel" xml:space="preserve"><value>Дата создания</value></data>
+  <data name="UpdatedLabel" xml:space="preserve"><value>Последнее изменение</value></data>
+  <data name="DocumentSavedState" xml:space="preserve"><value>Все изменения сохранены</value></data>
+  <data name="DocumentUnsavedState" xml:space="preserve"><value>Есть несохранённые изменения</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Готово</value></data>
+  <data name="StatusDocumentCreated" xml:space="preserve"><value>Документ создан: {0}</value></data>
+  <data name="StatusDocumentOpened" xml:space="preserve"><value>Документ открыт: {0}</value></data>
+  <data name="StatusDocumentSaved" xml:space="preserve"><value>Документ сохранён: {0}</value></data>
+  <data name="StatusDocumentSavedAs" xml:space="preserve"><value>Документ сохранён как: {0}</value></data>
+  <data name="StatusSettingsSaved" xml:space="preserve"><value>Настройки сохранены</value></data>
+  <data name="StatusDiscarded" xml:space="preserve"><value>Несохранённые изменения отменены</value></data>
+  <data name="DialogErrorTitle" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="DialogUnsavedChangesTitle" xml:space="preserve"><value>Несохранённые изменения</value></data>
+  <data name="UnsavedChangesMessageFormat" xml:space="preserve"><value>В документе «{0}» есть несохранённые изменения. Сохранить их?</value></data>
+  <data name="ButtonSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="ButtonDontSave" xml:space="preserve"><value>Не сохранять</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="ButtonOk" xml:space="preserve"><value>ОК</value></data>
+  <data name="ButtonBrowse" xml:space="preserve"><value>Обзор…</value></data>
+  <data name="NewFileDialogTitle" xml:space="preserve"><value>Новый документ с графиками работы</value></data>
+  <data name="OpenFileDialogTitle" xml:space="preserve"><value>Открыть документ с графиками работы</value></data>
+  <data name="SaveAsFileDialogTitle" xml:space="preserve"><value>Сохранить документ с графиками работы как</value></data>
+  <data name="FileDialogFilter" xml:space="preserve"><value>Документы с графиками работы Rosterithm (*.rosterithm)|*.rosterithm|Все файлы (*.*)|*.*</value></data>
+  <data name="ModelFileDialogTitle" xml:space="preserve"><value>Выбрать файл модели GGUF</value></data>
+  <data name="ModelFileDialogFilter" xml:space="preserve"><value>Модели GGUF (*.gguf)|*.gguf|Все файлы (*.*)|*.*</value></data>
+  <data name="DefaultCollectiveName" xml:space="preserve"><value>Новая организация</value></data>
+  <data name="ErrorUnexpected" xml:space="preserve"><value>Непредвиденная ошибка: {0}</value></data>
+  <data name="ErrorStartup" xml:space="preserve"><value>Не удалось запустить Rosterithm: {0}</value></data>
+  <data name="ErrorDocumentLocked" xml:space="preserve"><value>Документ уже открыт в другом окне Rosterithm: {0}. Закройте то окно или дождитесь его закрытия и повторите попытку.</value></data>
+  <data name="ErrorDocumentNotFound" xml:space="preserve"><value>Файл документа не найден: {0}. Проверьте, что файл существует, и выберите его снова.</value></data>
+  <data name="ErrorNotRosterithmDocument" xml:space="preserve"><value>Файл не является документом Rosterithm: {0}. Выберите файл .rosterithm, созданный в Rosterithm.</value></data>
+  <data name="ErrorUnsupportedSchema" xml:space="preserve"><value>Неподдерживаемая версия схемы документа: {0} (поддерживается {1}). Откройте документ, созданный этой версией; файл не изменён.</value></data>
+  <data name="ErrorNewerSchema" xml:space="preserve"><value>Документ создан более новой версией Rosterithm (схема {0}, поддерживается {1}). Обновите Rosterithm или откройте другой документ; файл не изменён.</value></data>
+  <data name="ErrorCorruptDocument" xml:space="preserve"><value>Документ повреждён или не является корректной базой данных: {0}. Восстановите его из резервной копии или откройте другой файл.</value></data>
+  <data name="ErrorAccessDenied" xml:space="preserve"><value>Нет доступа к файлу или папке: {0}. Закройте программы, использующие их, или выберите другую папку.</value></data>
+  <data name="ErrorInsufficientStorage" xml:space="preserve"><value>Недостаточно места на диске для выполнения операции. Освободите место или выберите другую папку.</value></data>
+  <data name="ErrorExternalChange" xml:space="preserve"><value>Файл документа был изменён вне Rosterithm. Сохранение отменено, чтобы не потерять чужие изменения. Используйте «Сохранить как».</value></data>
+  <data name="ErrorUnsavedChanges" xml:space="preserve"><value>Есть несохранённые изменения. Сохраните их или отмените перед продолжением.</value></data>
+  <data name="ErrorInvalidCollectiveName" xml:space="preserve"><value>Название организации должно содержать от 1 до 120 символов и не содержать управляющих символов.</value></data>
+  <data name="ErrorNoDocument" xml:space="preserve"><value>Документ не открыт. Сначала создайте или откройте документ.</value></data>
+  <data name="ErrorInvalidPath" xml:space="preserve"><value>Некорректный путь к файлу. Выберите другой путь и повторите попытку.</value></data>
+  <data name="ErrorIo" xml:space="preserve"><value>Ошибка файловой операции: {0}. Проверьте доступ к файлу и повторите попытку.</value></data>
+  <data name="ErrorSettingsSave" xml:space="preserve"><value>Не удалось сохранить настройки: {0}. Проверьте доступ к папке настроек и повторите попытку.</value></data>
+  <data name="ErrorCloseFailed" xml:space="preserve"><value>Не удалось закрыть документ: {0}. Сохраните изменения и повторите попытку.</value></data>
+  <data name="SettingsErrorInvalidLanguage" xml:space="preserve"><value>Выбран неподдерживаемый язык интерфейса.</value></data>
+  <data name="SettingsErrorInvalidContextSize" xml:space="preserve"><value>Допустимый размер контекста: 16384 или 32768.</value></data>
+  <data name="SettingsErrorInvalidThreads" xml:space="preserve"><value>Число потоков должно быть от 1 до {0}.</value></data>
+  <data name="SettingsErrorInvalidBackend" xml:space="preserve"><value>Выбран неподдерживаемый бэкенд.</value></data>
+  <data name="SettingsErrorModelFileNotFound" xml:space="preserve"><value>Указанный файл модели не найден. Выберите существующий файл GGUF или оставьте поле пустым.</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Настройки</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Язык интерфейса</value></data>
+  <data name="LanguageRussian" xml:space="preserve"><value>Русский</value></data>
+  <data name="LanguageUkrainian" xml:space="preserve"><value>Українська</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="SettingsModelSection" xml:space="preserve"><value>Модель</value></data>
+  <data name="SettingsModelPath" xml:space="preserve"><value>Путь к файлу GGUF</value></data>
+  <data name="SettingsModelHint" xml:space="preserve"><value>Укажите путь к файлу GGUF или скачайте модель Qwen3.5-9B Q4_K_M (около 5,3 ГиБ) в выбранную папку. Загрузка идёт с проверкой SHA-256 и может быть отменена или продолжена; файл модели в документ не входит.</value></data>
+  <data name="SettingsHardwareSection" xml:space="preserve"><value>Оборудование и инференс</value></data>
+  <data name="SettingsContextSize" xml:space="preserve"><value>Размер контекста</value></data>
+  <data name="SettingsThreads" xml:space="preserve"><value>Число потоков CPU</value></data>
+  <data name="SettingsBackend" xml:space="preserve"><value>Бэкенд</value></data>
+  <data name="SettingsBackendAuto" xml:space="preserve"><value>Авто (Vulkan, затем CPU)</value></data>
+  <data name="SettingsBackendVulkan" xml:space="preserve"><value>Vulkan (GPU)</value></data>
+  <data name="SettingsBackendCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="SettingsHardwareSummaryFormat" xml:space="preserve"><value>Логических процессоров: {0}; ОЗУ: {1} ГБ</value></data>
+  <data name="SettingsCancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="SettingsSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="EmployeesSectionTitle" xml:space="preserve"><value>Сотрудники</value></data>
+  <data name="EmployeesManageButton" xml:space="preserve"><value>Управление сотрудниками…</value></data>
+  <data name="EmployeesCountFormat" xml:space="preserve"><value>Активных: {0}</value></data>
+  <data name="PeriodsSectionTitle" xml:space="preserve"><value>Периоды</value></data>
+  <data name="PeriodStatusDraft" xml:space="preserve"><value>Черновик</value></data>
+  <data name="PeriodStatusApproved" xml:space="preserve"><value>Действующий</value></data>
+  <data name="PeriodStatusApprovedWithViolationsFormat" xml:space="preserve"><value>Действующий, есть нарушения ({0})</value></data>
+  <data name="VersionLabel" xml:space="preserve"><value>Версия</value></data>
+  <data name="VersionItemFormat" xml:space="preserve"><value>Версия {0} - {1}</value></data>
+  <data name="ButtonRosterSettings" xml:space="preserve"><value>Сотрудники месяца…</value></data>
+  <data name="ButtonApprove" xml:space="preserve"><value>Утвердить график</value></data>
+  <data name="ButtonNewEdition" xml:space="preserve"><value>Создать черновик для правок</value></data>
+  <data name="ConflictsTitleFormat" xml:space="preserve"><value>Нарушения обязательных ограничений: {0}</value></data>
+  <data name="ScheduleGridEmployeeHeader" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="EmployeeSummaryFormat" xml:space="preserve"><value>{0} · смен: {1} · ночь: {2}</value></data>
+  <data name="CellNextDaySuffix" xml:space="preserve"><value>(+1 день)</value></data>
+  <data name="AssignmentNone" xml:space="preserve"><value>Нет назначения</value></data>
+  <data name="StatusWork" xml:space="preserve"><value>Работа</value></data>
+  <data name="StatusDayOff" xml:space="preserve"><value>Выходной</value></data>
+  <data name="StatusVacation" xml:space="preserve"><value>Отпуск</value></data>
+  <data name="StatusSickLeave" xml:space="preserve"><value>Больничный</value></data>
+  <data name="StatusArchived" xml:space="preserve"><value>В архиве</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Активен</value></data>
+  <data name="DurationHoursMinutesFormat" xml:space="preserve"><value>{0} ч {1} мин</value></data>
+  <data name="DurationHoursFormat" xml:space="preserve"><value>{0} ч</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="TooltipEndFormat" xml:space="preserve"><value>Окончание: {0}</value></data>
+  <data name="ConflictInvalidInterval" xml:space="preserve"><value>Некорректный интервал или назначение.</value></data>
+  <data name="ConflictUnavailableDateFormat" xml:space="preserve"><value>Работа вне периода доступности ({0}).</value></data>
+  <data name="ConflictOverlapsAbsenceFormat" xml:space="preserve"><value>Смена пересекается со статусом «{0}» {1}.</value></data>
+  <data name="ConflictOverlappingShiftsFormat" xml:space="preserve"><value>Смена пересекается со сменой {0}.</value></data>
+  <data name="ConflictLineFormat" xml:space="preserve"><value>{0}, {1}: {2}</value></data>
+  <data name="EmployeesWindowTitle" xml:space="preserve"><value>Сотрудники</value></data>
+  <data name="EmployeeLastName" xml:space="preserve"><value>Фамилия</value></data>
+  <data name="EmployeeFirstName" xml:space="preserve"><value>Имя</value></data>
+  <data name="EmployeePosition" xml:space="preserve"><value>Должность</value></data>
+  <data name="ButtonAddEmployee" xml:space="preserve"><value>Добавить сотрудника</value></data>
+  <data name="ButtonCreateEmployee" xml:space="preserve"><value>Добавить</value></data>
+  <data name="ButtonSaveEmployeeChanges" xml:space="preserve"><value>Сохранить изменения</value></data>
+  <data name="ButtonArchiveEmployee" xml:space="preserve"><value>Архивировать</value></data>
+  <data name="ButtonClose" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="EmployeeReorderHint" xml:space="preserve"><value>Перетаскивайте сотрудников за маркер слева, чтобы изменить порядок строк в графике.</value></data>
+  <data name="EmployeeDragHandleToolTip" xml:space="preserve"><value>Перетащите, чтобы изменить порядок</value></data>
+  <data name="EmployeeFormNewTitle" xml:space="preserve"><value>Новый сотрудник</value></data>
+  <data name="EmployeeFormEditTitle" xml:space="preserve"><value>Редактирование сотрудника</value></data>
+  <data name="EmployeeFormNewHint" xml:space="preserve"><value>Заполните фамилию, имя и должность и нажмите «Добавить».</value></data>
+  <data name="EmployeeFormEditHint" xml:space="preserve"><value>Измените данные и нажмите «Сохранить изменения».</value></data>
+  <data name="EmployeeFormArchivedHint" xml:space="preserve"><value>Сотрудник в архиве; данные доступны только для просмотра. Нажмите «Восстановить», чтобы вернуть его в активные.</value></data>
+  <data name="EmployeeSavedStatus" xml:space="preserve"><value>Данные сотрудника сохранены</value></data>
+  <data name="EmployeeOrderSavedStatus" xml:space="preserve"><value>Порядок сотрудников сохранён</value></data>
+  <data name="EmployeeArchivedStatus" xml:space="preserve"><value>Сотрудник архивирован</value></data>
+  <data name="ArchiveConfirmTitle" xml:space="preserve"><value>Архивирование сотрудника</value></data>
+  <data name="ArchiveConfirmMessageFormat" xml:space="preserve"><value>Архивировать сотрудника «{0}»? Он останется в уже созданных версиях графиков, но не будет добавляться в новые.</value></data>
+  <data name="ButtonArchive" xml:space="preserve"><value>Архивировать</value></data>
+  <data name="NewPeriodTitle" xml:space="preserve"><value>Новый период</value></data>
+  <data name="PeriodMonthLabel" xml:space="preserve"><value>Месяц</value></data>
+  <data name="PeriodYearLabel" xml:space="preserve"><value>Год</value></data>
+  <data name="ButtonCreate" xml:space="preserve"><value>Создать</value></data>
+  <data name="AssignmentEditTitle" xml:space="preserve"><value>Назначение</value></data>
+  <data name="AssignmentEmployeeLabel" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="AssignmentDateLabel" xml:space="preserve"><value>Дата</value></data>
+  <data name="AssignmentStatusLabel" xml:space="preserve"><value>Статус</value></data>
+  <data name="AssignmentStartLabel" xml:space="preserve"><value>Начало</value></data>
+  <data name="AssignmentDurationLabel" xml:space="preserve"><value>Длительность</value></data>
+  <data name="AssignmentEndLabel" xml:space="preserve"><value>Окончание</value></data>
+  <data name="AssignmentSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="ErrorInvalidAssignmentInput" xml:space="preserve"><value>Проверьте параметры назначения.</value></data>
+  <data name="EndNextDayFormat" xml:space="preserve"><value>{0} (+1 день)</value></data>
+  <data name="PeriodSettingsTitle" xml:space="preserve"><value>Сотрудники месяца…</value></data>
+  <data name="PeriodSettingsRosterSection" xml:space="preserve"><value>Кто входит в график</value></data>
+  <data name="PeriodSettingsAvailableFrom" xml:space="preserve"><value>Доступен с</value></data>
+  <data name="PeriodSettingsAvailableTo" xml:space="preserve"><value>Доступен по</value></data>
+  <data name="PeriodSettingsAddEmployee" xml:space="preserve"><value>Добавить сотрудника</value></data>
+  <data name="PeriodSettingsAddButton" xml:space="preserve"><value>Добавить</value></data>
+  <data name="PeriodSettingsRemoveButton" xml:space="preserve"><value>Убрать из периода</value></data>
+  <data name="PeriodSettingsRefreshButton" xml:space="preserve"><value>Обновить данные сотрудников</value></data>
+  <data name="PeriodSettingsNoCandidates" xml:space="preserve"><value>Нет активных сотрудников для добавления</value></data>
+  <data name="ApproveTitle" xml:space="preserve"><value>Утверждение графика</value></data>
+  <data name="ApproveConfirmMessage" xml:space="preserve"><value>Утвердить график и сделать версию действующей? Прежний действующий график останется в истории. Дальнейшие правки действующего графика создают новый черновик.</value></data>
+  <data name="ApproveWithViolationsMessageFormat" xml:space="preserve"><value>В графике обнаружено нарушений обязательных ограничений: {0}. Утвердить график с нарушениями?</value></data>
+  <data name="ApproveSuccessStatus" xml:space="preserve"><value>График утверждён</value></data>
+  <data name="DraftCreatedStatus" xml:space="preserve"><value>Создан черновик для правок</value></data>
+  <data name="PeriodCreatedStatus" xml:space="preserve"><value>Период создан: {0}</value></data>
+  <data name="VersionReadOnlyStatus" xml:space="preserve"><value>Версия доступна только для чтения</value></data>
+  <data name="ErrorSelectEmployee" xml:space="preserve"><value>Выберите сотрудника.</value></data>
+  <data name="ErrorPeriodAlreadyExists" xml:space="preserve"><value>Период с таким месяцем и годом уже существует. Выберите другой месяц.</value></data>
+  <data name="ErrorPeriodNotFound" xml:space="preserve"><value>Период не найден.</value></data>
+  <data name="ErrorVersionNotFound" xml:space="preserve"><value>Версия графика не найдена. Откройте документ заново и повторите попытку.</value></data>
+  <data name="ErrorVersionNotEditable" xml:space="preserve"><value>Версия недоступна для изменения, потому что она архивная или отклонённая. Выберите редактируемую версию или создайте черновик.</value></data>
+  <data name="ErrorVersionChanged" xml:space="preserve"><value>Версия графика изменилась после начала операции. Проверьте текущий график и повторите действие.</value></data>
+  <data name="ErrorEmployeeNotFound" xml:space="preserve"><value>Сотрудник не найден. Обновите список и повторите попытку.</value></data>
+  <data name="ErrorEmployeeArchived" xml:space="preserve"><value>Сотрудник находится в архиве. Восстановите его перед редактированием.</value></data>
+  <data name="ErrorInvalidEmployeeData" xml:space="preserve"><value>Проверьте фамилию, имя и должность (1-80 символов).</value></data>
+  <data name="ErrorRosterEmployeeAlreadyPresent" xml:space="preserve"><value>Сотрудник уже включён в состав периода.</value></data>
+  <data name="ErrorRosterEmployeeNotFound" xml:space="preserve"><value>Сотрудник не найден в составе периода. Обновите список и повторите попытку.</value></data>
+  <data name="ErrorRosterEmployeeHasAssignments" xml:space="preserve"><value>Нельзя убрать сотрудника с назначениями. Сначала очистите его ячейки в таблице графика.</value></data>
+  <data name="ErrorInvalidRoster" xml:space="preserve"><value>Некорректные даты доступности сотрудника. Выберите даты внутри месяца, чтобы начало было не позже окончания.</value></data>
+  <data name="ErrorInvalidPeriodParameters" xml:space="preserve"><value>Некорректные параметры периода. Выберите правильные месяц и год.</value></data>
+  <data name="ErrorInvalidAssignment" xml:space="preserve"><value>Некорректное назначение. Проверьте статус, время начала и длительность.</value></data>
+  <data name="ErrorScheduleViolationsNotConfirmed" xml:space="preserve"><value>В графике есть нарушения, требуется подтверждение.</value></data>
+  <data name="ErrorInvalidPlanningConfig" xml:space="preserve"><value>Проверьте потребность и правила периода.</value></data>
+  <data name="ButtonPlanning" xml:space="preserve"><value>Условия расчёта…</value></data>
+  <data name="ButtonCancelCalculation" xml:space="preserve"><value>Отменить расчёт</value></data>
+  <data name="ButtonReport" xml:space="preserve"><value>Результат расчёта…</value></data>
+  <data name="StatusCalculationStarted" xml:space="preserve"><value>Идёт расчёт графика…</value></data>
+  <data name="StatusCalculationCancelled" xml:space="preserve"><value>Расчёт отменён. График не изменился.</value></data>
+  <data name="StatusCalculationCancelledWithChanges" xml:space="preserve"><value>Расчёт отменён. Изменения сохранены в черновике; новый вариант графика не создан.</value></data>
+  <data name="StatusCalculationOptimal" xml:space="preserve"><value>Оптимальный график найден. Проверьте его и утвердите.</value></data>
+  <data name="StatusCalculationFeasible" xml:space="preserve"><value>Допустимый график найден. Проверьте его и утвердите.</value></data>
+  <data name="StatusCalculationInfeasible" xml:space="preserve"><value>Расчёт не нашёл решения. График не изменился. Проверьте «Сотрудники месяца…» (доступность, состав) и «Условия расчёта…» (потребность, противоречивые правила, лимит времени), затем запустите расчёт снова.</value></data>
+  <data name="StatusCalculationUnknown" xml:space="preserve"><value>Лимит времени исчерпан. График не изменился. Увеличьте лимит в «Условиях расчёта…» или упростите правила и запустите расчёт снова.</value></data>
+  <data name="StatusCalculationError" xml:space="preserve"><value>Ошибка расчёта. График не изменился. Проверьте «Сотрудники месяца…» и «Условия расчёта…» и запустите расчёт снова.</value></data>
+  <data name="CalculationReportTitle" xml:space="preserve"><value>Результат расчёта</value></data>
+  <data name="CalculationStatusOptimal" xml:space="preserve"><value>График готов. Найден лучший вариант при текущих условиях.</value></data>
+  <data name="CalculationStatusFeasible" xml:space="preserve"><value>График готов, но это не обязательно лучший вариант: расчёт остановился по лимиту времени. Если нужно, увеличьте лимит в «Условиях расчёта…» и запустите расчёт снова.</value></data>
+  <data name="CalculationStatusInfeasible" xml:space="preserve"><value>График не составлен: при текущих условиях требования выполнить нельзя.</value></data>
+  <data name="CalculationStatusUnknown" xml:space="preserve"><value>График не составлен: расчёт не успел завершиться за отведённое время. Увеличьте лимит в «Условиях расчёта…» и попробуйте снова.</value></data>
+  <data name="CalculationStatusCancelled" xml:space="preserve"><value>Расчёт отменён. График не изменился.</value></data>
+  <data name="CalculationStatusError" xml:space="preserve"><value>Не удалось выполнить расчёт. Проверьте «Сотрудники месяца…» и «Условия расчёта…» и попробуйте снова.</value></data>
+  <data name="CalculationFairnessLineFormat" xml:space="preserve"><value>Разброс: часы {0}, ночные {1}, выходные {2} дн.</value></data>
+  <data name="CalculationNoSoftViolations" xml:space="preserve"><value>Пожелания и мягкие правила выполнены.</value></data>
+  <data name="CalculationSoftViolationsHeaderFormat" xml:space="preserve"><value>Не удалось выполнить ({0}):</value></data>
+  <data name="VerificationFailedFormat" xml:space="preserve"><value>В графике есть нарушения обязательных ограничений: {0}.</value></data>
+  <data name="PlanningSettingsTitle" xml:space="preserve"><value>Условия расчёта…</value></data>
+  <data name="PlanningTabDemand" xml:space="preserve"><value>Режим работы</value></data>
+  <data name="PlanningTabRules" xml:space="preserve"><value>Ограничения</value></data>
+  <data name="PlanningTabPreferences" xml:space="preserve"><value>Пожелания</value></data>
+  <data name="PlanningTabCriteria" xml:space="preserve"><value>Дополнительно</value></data>
+  <data name="PlanningWeekdaysTitle" xml:space="preserve"><value>Часы работы и численность по дням недели</value></data>
+  <data name="PlanningWeekday" xml:space="preserve"><value>День</value></data>
+  <data name="PlanningWorkingDay" xml:space="preserve"><value>Рабочий</value></data>
+  <data name="PlanningStart" xml:space="preserve"><value>Начало</value></data>
+  <data name="PlanningEnd" xml:space="preserve"><value>Конец</value></data>
+  <data name="PlanningMinStaff" xml:space="preserve"><value>Мин. чел.</value></data>
+  <data name="PlanningMaxStaff" xml:space="preserve"><value>Макс. чел.</value></data>
+  <data name="PlanningMinimumShort" xml:space="preserve"><value>Минимум</value></data>
+  <data name="PlanningPositionsTitle" xml:space="preserve"><value>Требования по должностям (минимум в рабочие часы)</value></data>
+  <data name="PlanningExceptionsTitle" xml:space="preserve"><value>Исключения по датам</value></data>
+  <data name="PlanningExceptionDate" xml:space="preserve"><value>Дата</value></data>
+  <data name="PlanningAddException" xml:space="preserve"><value>Добавить исключение</value></data>
+  <data name="PlanningRemove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="PlanningAdd" xml:space="preserve"><value>Добавить</value></data>
+  <data name="PlanningRulesHint" xml:space="preserve"><value>Все правила ниже необязательны. Пустое поле - без ограничения; пока поле пустое, приоритет неактивен и ни на что не влияет. Приоритет «Обязательное» делает правило жёстким, остальные - мягкими. Ограничения по часам на сотрудника задаются за месяц и за сутки (длительность смены), по рабочим дням - за месяц.</value></data>
+  <data name="PlanningMaxConsecutive" xml:space="preserve"><value>Макс. рабочих дней подряд</value></data>
+  <data name="PlanningMinRest" xml:space="preserve"><value>Минимальный отдых между сменами</value></data>
+  <data name="PlanningRestUnitHours" xml:space="preserve"><value>часы</value></data>
+  <data name="PlanningRestUnitDays" xml:space="preserve"><value>дни</value></data>
+  <data name="PlanningRulePriority" xml:space="preserve"><value>Приоритет</value></data>
+  <data name="PlanningPriorityMandatory" xml:space="preserve"><value>Обязательное</value></data>
+  <data name="PlanningPriorityHigh" xml:space="preserve"><value>Высокий</value></data>
+  <data name="PlanningPriorityMedium" xml:space="preserve"><value>Средний</value></data>
+  <data name="PlanningPriorityLow" xml:space="preserve"><value>Низкий</value></data>
+  <data name="PlanningMinHours" xml:space="preserve"><value>Минимум часов на сотрудника за месяц</value></data>
+  <data name="PlanningMaxHours" xml:space="preserve"><value>Максимум часов на сотрудника за месяц</value></data>
+  <data name="PlanningMinDailyHours" xml:space="preserve"><value>Минимум часов на сотрудника за сутки (длительность смены)</value></data>
+  <data name="PlanningMaxDailyHours" xml:space="preserve"><value>Максимум часов на сотрудника за сутки (длительность смены)</value></data>
+  <data name="PlanningMinMaxDays" xml:space="preserve"><value>Рабочих дней за месяц: мин. / макс.</value></data>
+  <data name="PlanningMinDays" xml:space="preserve"><value>Минимум рабочих дней за месяц</value></data>
+  <data name="PlanningMaxDays" xml:space="preserve"><value>Максимум рабочих дней за месяц</value></data>
+  <data name="PlanningCyclesTitle" xml:space="preserve"><value>Циклы</value></data>
+  <data name="PlanningCycleEmployee" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="PlanningCycleWorkDays" xml:space="preserve"><value>Рабочих дней</value></data>
+  <data name="PlanningCycleOffDays" xml:space="preserve"><value>Выходных дней</value></data>
+  <data name="PlanningCycleAnchor" xml:space="preserve"><value>Начало цикла</value></data>
+  <data name="PlanningJointTitle" xml:space="preserve"><value>Совместная работа и запрет (в один день)</value></data>
+  <data name="PlanningJointFirst" xml:space="preserve"><value>Первый сотрудник</value></data>
+  <data name="PlanningJointSecond" xml:space="preserve"><value>Второй сотрудник</value></data>
+  <data name="PlanningJointType" xml:space="preserve"><value>Правило</value></data>
+  <data name="PlanningJointTogether" xml:space="preserve"><value>Работают вместе</value></data>
+  <data name="PlanningJointApart" xml:space="preserve"><value>Не работают вместе</value></data>
+  <data name="PlanningPreferencesHint" xml:space="preserve"><value>Пожелания необязательны: пустой список - пожеланий нет. Пожелания всегда мягкие. Для «Выходной в дату» нужна дата, для «Начинать не позже» - время, для «Избегать ночных часов» ни дата, ни время не нужны. Неподходящие поля недоступны.</value></data>
+  <data name="PlanningPreferenceEmployee" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="PlanningPreferenceType" xml:space="preserve"><value>Тип</value></data>
+  <data name="PlanningPrefDayOff" xml:space="preserve"><value>Выходной в дату</value></data>
+  <data name="PlanningPrefLatestStart" xml:space="preserve"><value>Начинать не позже</value></data>
+  <data name="PlanningPrefAvoidNight" xml:space="preserve"><value>Избегать ночных часов</value></data>
+  <data name="PlanningPrefDate" xml:space="preserve"><value>Дата</value></data>
+  <data name="PlanningPrefStart" xml:space="preserve"><value>Время</value></data>
+  <data name="PlanningCriteriaHint" xml:space="preserve"><value>Эти настройки не меняют обязательные правила. Они подсказывают расчёту, какой график считать более удобным. Обычно можно оставить значения по умолчанию.</value></data>
+  <data name="PlanningPriorityWeights" xml:space="preserve"><value>Приоритеты мягких правил</value></data>
+  <data name="PlanningWeightHigh" xml:space="preserve"><value>Высокий приоритет</value></data>
+  <data name="PlanningWeightMedium" xml:space="preserve"><value>Средний приоритет</value></data>
+  <data name="PlanningWeightLow" xml:space="preserve"><value>Низкий приоритет</value></data>
+  <data name="PlanningFairnessWeights" xml:space="preserve"><value>Критерии выбора графика</value></data>
+  <data name="PlanningFairHours" xml:space="preserve"><value>Равномерность рабочих часов</value></data>
+  <data name="PlanningFairNight" xml:space="preserve"><value>Равномерность ночных смен</value></data>
+  <data name="PlanningFairWeekend" xml:space="preserve"><value>Равномерность выходных смен</value></data>
+  <data name="PlanningFairTotal" xml:space="preserve"><value>Минимум рабочих часов</value></data>
+  <data name="PlanningTimeLimit" xml:space="preserve"><value>Лимит времени, секунд</value></data>
+  <data name="PlanningErrorDemandNotConfigured" xml:space="preserve"><value>Рабочие дни не заданы. Отметьте хотя бы один рабочий день недели или рабочее исключение и укажите время смен и численность.</value></data>
+  <data name="PlanningErrorInvalidDemand" xml:space="preserve"><value>Проверьте рабочий день или исключение: время - от 00:00 до 24:00 с шагом 30 минут, окончание позже начала; численность - от 0 до 1000, максимум не меньше минимума.</value></data>
+  <data name="PlanningErrorInvalidPosition" xml:space="preserve"><value>Проверьте минимум по должности: целое число от 0 до 1000.</value></data>
+  <data name="PlanningErrorInvalidPriorityWeights" xml:space="preserve"><value>Веса приоритетов (высокий, средний, низкий) - целые числа от 1 до 1000.</value></data>
+  <data name="PlanningErrorInvalidFairnessWeights" xml:space="preserve"><value>Веса критериев - целые числа от 0 до 1000; 0 отключает критерий.</value></data>
+  <data name="PlanningErrorInvalidTimeLimit" xml:space="preserve"><value>Лимит времени - целое число от 5 до 600 секунд.</value></data>
+  <data name="PlanningErrorInvalidRules" xml:space="preserve"><value>Проверьте правила: максимум дней подряд - от 1 до 60; отдых - от 0 до 7 дней с шагом 30 минут; часы - положительные, кратны 30 минутам; часы за сутки - до 24 часов; дни - от 1 до 31; минимум не больше максимума.</value></data>
+  <data name="PlanningErrorInvalidCycle" xml:space="preserve"><value>Проверьте циклы: сотрудник из состава, рабочих и выходных дней от 1 до 14, дата начала внутри месяца, не более одного цикла на сотрудника.</value></data>
+  <data name="PlanningErrorInvalidJoint" xml:space="preserve"><value>Проверьте совместные правила: два разных сотрудника из состава, тип «вместе» или «не вместе», пары не должны повторяться.</value></data>
+  <data name="PlanningErrorInvalidPreference" xml:space="preserve"><value>Проверьте пожелания: сотрудник из состава, приоритет не «обязательное», дата и время внутри месяца.</value></data>
+  <data name="PlanningErrorInvalidNumber" xml:space="preserve"><value>Проверьте числа: в полях должны быть целые или дробные значения из допустимого диапазона.</value></data>
+  <data name="SoftHoursBelowFormat" xml:space="preserve"><value>{0}: часов {1} меньше минимума {2}</value></data>
+  <data name="SoftHoursAboveFormat" xml:space="preserve"><value>{0}: часов {1} больше максимума {2}</value></data>
+  <data name="SoftDailyHoursBelowFormat" xml:space="preserve"><value>{0} ({1}): часов за сутки {2} меньше минимума {3}</value></data>
+  <data name="SoftDailyHoursAboveFormat" xml:space="preserve"><value>{0} ({1}): часов за сутки {2} больше максимума {3}</value></data>
+  <data name="SoftDaysBelowFormat" xml:space="preserve"><value>{0}: рабочих дней {1} меньше минимума {2}</value></data>
+  <data name="SoftDaysAboveFormat" xml:space="preserve"><value>{0}: рабочих дней {1} больше максимума {2}</value></data>
+  <data name="SoftMaxConsecutiveFormat" xml:space="preserve"><value>{0}: серия рабочих дней {1} больше предела {2} (по {3})</value></data>
+  <data name="SoftRestFormat" xml:space="preserve"><value>{0}: отдых перед сменой {1} ({2}) меньше минимума {3}</value></data>
+  <data name="SoftJointTogetherFormat" xml:space="preserve"><value>{0} и {1}: работают не вместе {2}</value></data>
+  <data name="SoftJointApartFormat" xml:space="preserve"><value>{0} и {1}: работают вместе {2}</value></data>
+  <data name="SoftPrefDayOffFormat" xml:space="preserve"><value>{0}: работает в предпочтительный выходной {1}</value></data>
+  <data name="SoftPrefLatestStartFormat" xml:space="preserve"><value>{0}: смена {1} начинается в {2}, позже предпочтительных {3}</value></data>
+  <data name="SoftPrefAvoidNightFormat" xml:space="preserve"><value>{0}: ночные часы {1} при предпочтении избегать ночь</value></data>
+  <data name="ButtonAiGenerate" xml:space="preserve"><value>Создать по описанию…</value></data>
+  <data name="StatusAiScheduleCreated" xml:space="preserve"><value>График по описанию рассчитан. Это ещё не действующий вариант: проверьте его и нажмите «Утвердить график».</value></data>
+  <data name="StatusAiScheduleDraftOnly" xml:space="preserve"><value>Расчёт не создал вариант графика. Черновик с настройками сохранён. Проверьте «Сотрудники месяца…» и «Условия расчёта…» и запустите «Рассчитать график…».</value></data>
+  <data name="AiWindowTitle" xml:space="preserve"><value>Создать график по описанию</value></data>
+  <data name="AiIntroText" xml:space="preserve"><value>Опишите рабочие дни, время смен и численность. Проверим текст, покажем, как его поняли, и запустим расчёт.</value></data>
+  <data name="AiModelSection" xml:space="preserve"><value>Локальная модель</value></data>
+  <data name="AiButtonOpenSettings" xml:space="preserve"><value>Настройки модели…</value></data>
+  <data name="AiTextLabel" xml:space="preserve"><value>Описание графика</value></data>
+  <data name="AiTextHint" xml:space="preserve"><value>До 4000 символов. Укажите рабочие дни, время смен и численность. Остальное можно добавить.</value></data>
+  <data name="AiTextCounterFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="AiButtonInterpret" xml:space="preserve"><value>Проверить описание</value></data>
+  <data name="AiButtonBackToText" xml:space="preserve"><value>К тексту</value></data>
+  <data name="AiButtonConfirm" xml:space="preserve"><value>Подтвердить и рассчитать</value></data>
+  <data name="AiButtonClose" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="AiButtonCancelOperation" xml:space="preserve"><value>Отменить операцию</value></data>
+  <data name="AiModelStatusNotConfigured" xml:space="preserve"><value>Модель не выбрана. Откройте «Настройки модели…» и укажите или скачайте GGUF-файл.</value></data>
+  <data name="AiModelStatusNotLoaded" xml:space="preserve"><value>Модель готова к загрузке.</value></data>
+  <data name="AiModelStatusLoadingFormat" xml:space="preserve"><value>Загрузка модели… ({0})</value></data>
+  <data name="AiModelStatusWarmingUpFormat" xml:space="preserve"><value>Модель загружена ({0}), выполняется прогрев…</value></data>
+  <data name="AiModelStatusReadyFormat" xml:space="preserve"><value>Модель готова ({0})</value></data>
+  <data name="AiModelStatusFailedFormat" xml:space="preserve"><value>Ошибка модели: {0}</value></data>
+  <data name="AiFailureDetailUnknown" xml:space="preserve"><value>неизвестная ошибка</value></data>
+  <data name="AiFailureDetailModelFileMissing" xml:space="preserve"><value>файл модели не найден</value></data>
+  <data name="AiFailureDetailOutOfMemory" xml:space="preserve"><value>недостаточно памяти</value></data>
+  <data name="AiFailureDetailNativeLoadFailed" xml:space="preserve"><value>не удалось загрузить нативные библиотеки</value></data>
+  <data name="AiFailureDetailWarmupFailed" xml:space="preserve"><value>прогрев не удался, запросы всё равно доступны</value></data>
+  <data name="AiErrorEmptyText" xml:space="preserve"><value>Введите текст описания или команды и повторите проверку.</value></data>
+  <data name="AiErrorTextTooLongFormat" xml:space="preserve"><value>Текст слишком длинный: максимум {0} символов. Сократите его и повторите проверку.</value></data>
+  <data name="AiErrorModelNotConfigured" xml:space="preserve"><value>Модель не выбрана. Откройте «Настройки модели…» и укажите или скачайте файл GGUF.</value></data>
+  <data name="AiErrorModelNotFoundFormat" xml:space="preserve"><value>Файл модели не найден: {0}. Откройте «Настройки модели…» и выберите существующий файл или скачайте модель.</value></data>
+  <data name="AiErrorModelLoadFailedFormat" xml:space="preserve"><value>Не удалось загрузить модель: {0}. Откройте «Настройки модели…», проверьте путь к файлу и бэкенд, затем повторите.</value></data>
+  <data name="AiErrorNativeLoadFailedFormat" xml:space="preserve"><value>Не удалось загрузить нативные библиотеки модели: {0}. Откройте «Настройки модели…», проверьте установку и выберите бэкенд CPU, затем повторите.</value></data>
+  <data name="AiErrorOutOfMemory" xml:space="preserve"><value>Недостаточно памяти для модели. Закройте другие приложения или выберите бэкенд CPU в «Настройках модели…» и повторите.</value></data>
+  <data name="AiErrorContextOverflow" xml:space="preserve"><value>Текст не помещается в контекст модели. Сократите описание или увеличьте размер контекста в «Настройках модели…».</value></data>
+  <data name="AiStatusInterpreting" xml:space="preserve"><value>Разбираем описание…</value></data>
+  <data name="AiStatusInterpretDone" xml:space="preserve"><value>Описание разобрано. Проверьте, что поняла модель.</value></data>
+  <data name="AiStatusGenerating" xml:space="preserve"><value>Идёт расчёт графика…</value></data>
+  <data name="AiStatusGenerationDone" xml:space="preserve"><value>Готово.</value></data>
+  <data name="AiStatusCancelling" xml:space="preserve"><value>Отмена…</value></data>
+  <data name="AiStatusCancelled" xml:space="preserve"><value>Операция отменена.</value></data>
+  <data name="AiSummaryTitle" xml:space="preserve"><value>Как понят текст</value></data>
+  <data name="AiSummaryNoPlan" xml:space="preserve"><value>Не удалось собрать условия: исправьте замечания ниже и проверьте описание снова.</value></data>
+  <data name="AiClarificationsTitle" xml:space="preserve"><value>Что нужно уточнить</value></data>
+  <data name="AiUnsupportedTitle" xml:space="preserve"><value>Так сделать нельзя</value></data>
+  <data name="AiReviewHint" xml:space="preserve"><value>После подтверждения появится месяц, запустится расчёт и создастся черновик графика. Его нужно утвердить в главном окне. Если есть замечания, вернитесь к тексту и исправьте описание.</value></data>
+  <data name="AiSummaryPeriodFormat" xml:space="preserve"><value>Период: {0}</value></data>
+  <data name="AiSummaryDemandTitle" xml:space="preserve"><value>Потребность:</value></data>
+  <data name="AiDemandLineFormat" xml:space="preserve"><value>{0}: {1}-{2}, численность {3}-{4}</value></data>
+  <data name="AiDemandNonWorking" xml:space="preserve"><value>нерабочий</value></data>
+  <data name="AiDemandNonWorkingFormat" xml:space="preserve"><value>Нерабочие дни: {0}</value></data>
+  <data name="AiDemandWorkingFormat" xml:space="preserve"><value>рабочий день {0}-{1}, численность {2}-{3}</value></data>
+  <data name="AiDemandExceptionLineFormat" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="AiSummaryPositionsFormat" xml:space="preserve"><value>Минимум по должностям: {0}</value></data>
+  <data name="AiPositionFormat" xml:space="preserve"><value>{0}: минимум {1}</value></data>
+  <data name="AiSummaryRulesTitle" xml:space="preserve"><value>Правила:</value></data>
+  <data name="AiRuleMaxConsecutiveFormat" xml:space="preserve"><value>не более {0} рабочих дней подряд ({1})</value></data>
+  <data name="AiRuleMinRestFormat" xml:space="preserve"><value>минимальный отдых {0} ({1})</value></data>
+  <data name="AiRuleHoursFormat" xml:space="preserve"><value>рабочих часов на сотрудника: {0} ({1})</value></data>
+  <data name="AiRuleDailyHoursFormat" xml:space="preserve"><value>рабочих часов на сотрудника за сутки: {0} ({1})</value></data>
+  <data name="AiRuleDaysFormat" xml:space="preserve"><value>рабочих дней на сотрудника: {0} ({1})</value></data>
+  <data name="AiRuleRangeFormat" xml:space="preserve"><value>{0}-{1}</value></data>
+  <data name="AiRuleMinOnlyFormat" xml:space="preserve"><value>не менее {0}</value></data>
+  <data name="AiRuleMaxOnlyFormat" xml:space="preserve"><value>не более {0}</value></data>
+  <data name="AiFairnessPartFormat" xml:space="preserve"><value>{0} (вес {1})</value></data>
+  <data name="AiSummaryFairnessFormat" xml:space="preserve"><value>Критерии: {0}</value></data>
+  <data name="AiSummaryFairnessDisabled" xml:space="preserve"><value>Критерии равномерности отключены.</value></data>
+  <data name="AiSummaryTimeLimitFormat" xml:space="preserve"><value>Лимит расчёта: {0} с</value></data>
+  <data name="AiSummaryAbsencesTitle" xml:space="preserve"><value>Отсутствия:</value></data>
+  <data name="AiAbsenceLineFormat" xml:space="preserve"><value>{0}: {1}, {2}-{3}</value></data>
+  <data name="AiSummaryPreferencesTitle" xml:space="preserve"><value>Пожелания:</value></data>
+  <data name="AiPrefDayOffFormat" xml:space="preserve"><value>выходной {0}</value></data>
+  <data name="AiPrefLatestStartFormat" xml:space="preserve"><value>начинать не позже {0}</value></data>
+  <data name="AiPrefAvoidNight" xml:space="preserve"><value>избегать ночных часов</value></data>
+  <data name="AiPrefLineFormat" xml:space="preserve"><value>{0}: {1} ({2})</value></data>
+  <data name="AiSummaryCyclesTitle" xml:space="preserve"><value>Циклы:</value></data>
+  <data name="AiCycleLineFormat" xml:space="preserve"><value>{0}: {1} рабочих / {2} выходных, начало {3}</value></data>
+  <data name="AiSummaryJointTitle" xml:space="preserve"><value>Совместная работа:</value></data>
+  <data name="AiJointTogether" xml:space="preserve"><value>работать вместе</value></data>
+  <data name="AiJointApart" xml:space="preserve"><value>не работать вместе</value></data>
+  <data name="AiJointLineFormat" xml:space="preserve"><value>{0} и {1}: {2} ({3})</value></data>
+  <data name="AiDoneProposalCreated" xml:space="preserve"><value>График рассчитан. Проверьте его и нажмите «Утвердить график» в главном окне.</value></data>
+  <data name="AiDoneDraftSaved" xml:space="preserve"><value>Расчёт не создал вариант графика. Черновик с настройками сохранён. Проверьте «Сотрудники месяца…» и «Условия расчёта…» и запустите «Рассчитать график…» в главном окне.</value></data>
+  <data name="AiDoneCancelled" xml:space="preserve"><value>Расчёт отменён. Черновик с настройками сохранён; новый вариант не создан. Проверьте «Сотрудники месяца…» и «Условия расчёта…» и запустите «Рассчитать график…» в главном окне.</value></data>
+  <data name="SettingsModelDownload" xml:space="preserve"><value>Скачать модель…</value></data>
+  <data name="SettingsModelDetailsFormat" xml:space="preserve"><value>Qwen3.5-9B Q4_K_M, {0} ГиБ. Источник: {1}, ревизия {2}. SHA-256: {3}</value></data>
+  <data name="SettingsModelDownloadFolderTitle" xml:space="preserve"><value>Выберите папку для загрузки модели</value></data>
+  <data name="SettingsDownloadCancel" xml:space="preserve"><value>Отменить загрузку</value></data>
+  <data name="SettingsDownloadRetry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="SettingsDownloadStarting" xml:space="preserve"><value>Подготовка загрузки…</value></data>
+  <data name="SettingsDownloadPhaseDownloadFormat" xml:space="preserve"><value>Загрузка модели… {0} из {1} ({2}%)</value></data>
+  <data name="SettingsDownloadPhaseVerifyFormat" xml:space="preserve"><value>Проверка SHA-256… {0}%</value></data>
+  <data name="SettingsDownloadCompletedFormat" xml:space="preserve"><value>Модель загружена и проверена: {0}</value></data>
+  <data name="SettingsDownloadCancelled" xml:space="preserve"><value>Загрузка модели отменена.</value></data>
+  <data name="SettingsModelDownloadErrorInsufficientSpace" xml:space="preserve"><value>Недостаточно места на диске для модели (нужно около 5,3 ГиБ).</value></data>
+  <data name="SettingsModelDownloadErrorHttpFormat" xml:space="preserve"><value>Сетевая ошибка при загрузке модели ({0}). Проверьте подключение и повторите.</value></data>
+  <data name="SettingsModelDownloadErrorChecksumFormat" xml:space="preserve"><value>SHA-256 загруженного файла не совпадает с ожидаемым ({0}). Файл удалён; повторите загрузку.</value></data>
+  <data name="SettingsModelDownloadErrorExistingMismatch" xml:space="preserve"><value>В выбранной папке уже есть файл модели, но его размер или SHA-256 не совпадают. Укажите другую папку или удалите файл.</value></data>
+  <data name="SettingsModelDownloadErrorIoFormat" xml:space="preserve"><value>Ошибка файловой системы при загрузке модели: {0}</value></data>
+  <data name="SettingsUnitGb" xml:space="preserve"><value>ГиБ</value></data>
+  <data name="SettingsUnitMb" xml:space="preserve"><value>МиБ</value></data>
+  <data name="PeriodStatusRejected" xml:space="preserve"><value>Отклонена</value></data>
+  <data name="PeriodStatusSuperseded" xml:space="preserve"><value>Заменена</value></data>
+  <data name="VersionArchivedStatus" xml:space="preserve"><value>Версия архивная и доступна только для просмотра.</value></data>
+  <data name="ContextAppliedFormat" xml:space="preserve"><value>Учтён график прошлого месяца: {0}, версия {1}.</value></data>
+  <data name="ContextStaleFormat" xml:space="preserve"><value>График прошлого месяца: {0}, версия {1}. Он изменился, график стоит пересчитать.</value></data>
+  <data name="ContextEmpty" xml:space="preserve"><value>Прошлый месяц: утверждённого графика нет, контекст пустой.</value></data>
+  <data name="ContextEmptyAfterCalculation" xml:space="preserve"><value>Прошлый месяц не учтён: в нём нет утверждённого графика.</value></data>
+  <data name="ContextStaleMissingSource" xml:space="preserve"><value>Контекст прошлого месяца недоступен: версия графика не найдена. Пересчитайте график.</value></data>
+  <data name="ContextSourceFormat" xml:space="preserve"><value>Контекст: {0}, версия {1}.</value></data>
+  <data name="CalculationContextTitle" xml:space="preserve"><value>Контекст прошлого месяца</value></data>
+  <data name="CalculationContextWithSourceFormat" xml:space="preserve"><value>Будет учтён действующий график прошлого месяца: {0}, версия {1}.&#10;Переходящие смены, отдых и серии рабочих дней проверяются по нему.</value></data>
+  <data name="CalculationContextEmptyMessage" xml:space="preserve"><value>Утверждённого графика прошлого месяца нет: расчёт будет выполнен без контекста прошлого месяца.</value></data>
+  <data name="StatusCommandAssignmentsAppliedFormat" xml:space="preserve"><value>Правки графика внесены в черновик: {0}.</value></data>
+  <data name="StatusCommandAssignmentsUnchanged" xml:space="preserve"><value>Правки графика не изменили назначения.</value></data>
+  <data name="StatusVersionRejected" xml:space="preserve"><value>Версия отклонена и сохранена в истории.</value></data>
+  <data name="StatusVersionRestored" xml:space="preserve"><value>Версия восстановлена как новая действующая версия.</value></data>
+  <data name="ButtonContinue" xml:space="preserve"><value>Продолжить</value></data>
+  <data name="ButtonEditText" xml:space="preserve"><value>Изменить по описанию…</value></data>
+  <data name="ButtonRegenerate" xml:space="preserve"><value>Пересчитать</value></data>
+  <data name="ButtonReject" xml:space="preserve"><value>Отклонить</value></data>
+  <data name="ButtonRestore" xml:space="preserve"><value>Сделать действующей</value></data>
+  <data name="ButtonCompareVersions" xml:space="preserve"><value>Сравнить версии…</value></data>
+  <data name="ButtonExpandArea" xml:space="preserve"><value>Расширить область</value></data>
+  <data name="RegenerationTitle" xml:space="preserve"><value>Расчёт графика</value></data>
+  <data name="RegenerationContextLabel" xml:space="preserve"><value>Контекст прошлого месяца</value></data>
+  <data name="RegenerationEmployeesLabel" xml:space="preserve"><value>Сотрудники для пересчёта</value></data>
+  <data name="RegenerationDatesLabel" xml:space="preserve"><value>Даты: с … по …</value></data>
+  <data name="RegenerationFromDay" xml:space="preserve"><value>с</value></data>
+  <data name="RegenerationToDay" xml:space="preserve"><value>по</value></data>
+  <data name="RegenerationSummaryLabel" xml:space="preserve"><value>Итог</value></data>
+  <data name="RegenerationSelectEmployeeError" xml:space="preserve"><value>Отметьте хотя бы одного сотрудника или выберите «Весь месяц».</value></data>
+  <data name="FullRegenerationConfirmTitle" xml:space="preserve"><value>Пересчёт всего месяца</value></data>
+  <data name="FullRegenerationConfirmMessage" xml:space="preserve"><value>Вы выбрали всех сотрудников и весь месяц. Это пересчёт всего месяца. Продолжить?</value></data>
+  <data name="BoundaryConflictTitle" xml:space="preserve"><value>Смена на границе области</value></data>
+  <data name="BoundaryConflictLineFormat" xml:space="preserve"><value>{0}: {1}, смена заканчивается на следующий день в {2}</value></data>
+  <data name="BoundaryConflictMessageFormat" xml:space="preserve"><value>Смены на границе области выходят за её пределы:&#10;{0}&#10;&#10;Чтобы не менять их частично, область нужно расширить: {1}.&#10;Расширить область и продолжить пересчёт?</value></data>
+  <data name="RejectVersionTitle" xml:space="preserve"><value>Отклонить черновик</value></data>
+  <data name="RejectVersionMessage" xml:space="preserve"><value>Отклонить этот черновик? Версия останется в истории как отклонённая, будет доступна только для просмотра и её нельзя будет вернуть.</value></data>
+  <data name="RestoreVersionTitle" xml:space="preserve"><value>Сделать действующей</value></data>
+  <data name="RestoreVersionMessageFormat" xml:space="preserve"><value>Сделать версию {0} действующей? Прежний действующий график останется в истории как «Заменена».</value></data>
+  <data name="CompareTitle" xml:space="preserve"><value>Сравнение версий</value></data>
+  <data name="CompareHint" xml:space="preserve"><value>Выберите две версии. Слева - исходная, справа - новая.</value></data>
+  <data name="CompareLeftLabel" xml:space="preserve"><value>Было</value></data>
+  <data name="CompareRightLabel" xml:space="preserve"><value>Стало</value></data>
+  <data name="CompareSettingsTitle" xml:space="preserve"><value>Настройки и состав</value></data>
+  <data name="CompareConfigChanged" xml:space="preserve"><value>изменены условия расчёта (потребность, правила, ночное время, пожелания или критерии)</value></data>
+  <data name="CompareRosterChanged" xml:space="preserve"><value>изменён состав периода или данные сотрудников в снимке</value></data>
+  <data name="CompareNoSettingsChanges" xml:space="preserve"><value>настройки и состав не отличаются</value></data>
+  <data name="CompareAssignmentsTitle" xml:space="preserve"><value>Различия в назначениях</value></data>
+  <data name="CompareNoAssignmentChanges" xml:space="preserve"><value>назначения не отличаются</value></data>
+  <data name="CompareSameVersion" xml:space="preserve"><value>Выбраны одинаковые версии - выберите две разные версии для сравнения.</value></data>
+  <data name="CompareVersionMissing" xml:space="preserve"><value>Не удалось загрузить выбранную версию.</value></data>
+  <data name="AiCommandTitle" xml:space="preserve"><value>Изменить график по описанию</value></data>
+  <data name="AiCommandIntroText" xml:space="preserve"><value>Опишите только то, что хотите изменить. Остальное останется как есть.</value></data>
+  <data name="AiCommandContextLabel" xml:space="preserve"><value>Контекст прошлого месяца</value></data>
+  <data name="AiCommandTextLabel" xml:space="preserve"><value>Текстовая команда</value></data>
+  <data name="AiCommandTextHint" xml:space="preserve"><value>До 4000 символов. Напишите, что изменить: сотрудника, дату, время смены, ограничения часов за месяц или за сутки, число рабочих дней или область пересчёта.</value></data>
+  <data name="AiCommandSummaryTitle" xml:space="preserve"><value>Что будет сделано</value></data>
+  <data name="AiCommandTargetFormat" xml:space="preserve"><value>{0}, версия {1} ({2})</value></data>
+  <data name="AiCommandEditsTitle" xml:space="preserve"><value>Правки графика:</value></data>
+  <data name="AiCommandEditClearFormat" xml:space="preserve"><value>  {0}, {1}: удалить назначение</value></data>
+  <data name="AiCommandEditSetFormat" xml:space="preserve"><value>  {0}, {1}: {2}</value></data>
+  <data name="AiCommandRulesTitle" xml:space="preserve"><value>Изменения условий и потребности:</value></data>
+  <data name="AiCommandRegenTitle" xml:space="preserve"><value>Пересчёт области:</value></data>
+  <data name="AiCommandRegenAreaFormat" xml:space="preserve"><value>Область: {0}</value></data>
+  <data name="AiCommandReviewHint" xml:space="preserve"><value>Если всё верно, выберите одно действие ниже. Правки смен попадут в черновик; для действующего графика создастся новый черновик. Изменение условий и пересчёт обновляют черновик на месте, а у действующего графика создают новый черновик. При уточнениях или «Так сделать нельзя» применение недоступно.</value></data>
+  <data name="AiCommandApplyAssignments" xml:space="preserve"><value>Применить правки к графику</value></data>
+  <data name="AiCommandApplyRules" xml:space="preserve"><value>Пересчитать с новыми условиями…</value></data>
+  <data name="AiCommandApplyRegeneration" xml:space="preserve"><value>Пересчитать выбранную область…</value></data>
+  <data name="AiCommandRulesConfirmTitle" xml:space="preserve"><value>Пересчёт с новыми условиями</value></data>
+  <data name="AiCommandRulesConfirmMessageFormat" xml:space="preserve"><value>Условия и потребность будут изменены в новом черновике и пересчитаны: {0}.
+Действующий график не изменится до утверждения. После утверждения условия станут шаблоном для новых пустых месяцев.
+Подтвердить?</value></data>
+  <data name="AiCommandRulesConfirmButton" xml:space="preserve"><value>Подтвердить пересчёт</value></data>
+  <data name="AiCommandRegenConfirmTitle" xml:space="preserve"><value>Пересчёт выбранной области</value></data>
+  <data name="AiCommandRegenConfirmMessageFormat" xml:space="preserve"><value>Будет создан новый черновик с пересчётом области: {0}.
+Действующий график не изменится до утверждения. Продолжить?</value></data>
+  <data name="AiCommandAssignmentsAppliedFormat" xml:space="preserve"><value>Правки внесены в черновик: {0}.</value></data>
+  <data name="AiCommandAssignmentsUnchanged" xml:space="preserve"><value>Правки не изменили назначения: ячейки уже соответствовали им.</value></data>
+  <data name="AiAreaWholeMonth" xml:space="preserve"><value>весь месяц, все сотрудники</value></data>
+  <data name="AiAreaAllEmployees" xml:space="preserve"><value>все сотрудники</value></data>
+  <data name="AiAreaWholeMonthDates" xml:space="preserve"><value>весь месяц</value></data>
+  <data name="AiAreaEmployeesFormat" xml:space="preserve"><value>сотрудники: {0}</value></data>
+  <data name="AiAreaDatesFormat" xml:space="preserve"><value>{0}-{1}</value></data>
+  <data name="AiAreaFormat" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="AiChangeDemand" xml:space="preserve"><value>потребность (рабочие дни, часы, численность или исключения)</value></data>
+  <data name="AiChangeMaxConsecutiveFormat" xml:space="preserve"><value>максимум рабочих дней подряд: {0} → {1}</value></data>
+  <data name="AiChangeMinRestFormat" xml:space="preserve"><value>минимальный отдых: {0} → {1}</value></data>
+  <data name="AiChangeHoursFormat" xml:space="preserve"><value>рабочие часы на сотрудника: {0} → {1}; приоритет: {2}</value></data>
+  <data name="AiChangeDailyHoursFormat" xml:space="preserve"><value>рабочие часы на сотрудника за сутки: {0} → {1}; приоритет: {2}</value></data>
+  <data name="AiChangeDaysFormat" xml:space="preserve"><value>рабочие дни на сотрудника: {0} → {1}; приоритет: {2}</value></data>
+  <data name="AiChangeFairnessFormat" xml:space="preserve"><value>веса критериев: {0} → {1}</value></data>
+  <data name="AiChangePreferencesAddedFormat" xml:space="preserve"><value>добавлены пожелания: {0}</value></data>
+  <data name="PlanningFairChanges" xml:space="preserve"><value>Минимум изменений графика</value></data>
+  <data name="AiClarifyNothingToApply" xml:space="preserve"><value>В команде нет понятных изменений. Напишите, что поменять, например: «Поставь смену сотруднику 10 апреля с 9:00 до 18:00».</value></data>
+  <data name="ErrorInvalidRegenerationArea" xml:space="preserve"><value>Некорректная область пересчёта. Выберите сотрудников периода и даты внутри выбранного месяца.</value></data>
+  <data name="ErrorRegenerationBoundaryCrossed" xml:space="preserve"><value>Смена на границе области пересчёта выходит за её пределы; требуется расширить область.</value></data>
+  <data name="SettingsAppearanceSection" xml:space="preserve"><value>Оформление</value></data>
+  <data name="SettingsAppearanceHint" xml:space="preserve"><value>Настройки вида сохраняются для пользователя и не записываются в документ. При смене темы цвета графика заменяются палитрой темы; затем их можно изменить.</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Тема</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Светлая</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Тёмная</value></data>
+  <data name="SettingsColorsSection" xml:space="preserve"><value>Цвета графика</value></data>
+  <data name="SettingsColorWorkBackground" xml:space="preserve"><value>Работа: фон</value></data>
+  <data name="SettingsColorWorkForeground" xml:space="preserve"><value>Работа: текст</value></data>
+  <data name="SettingsColorDayOffBackground" xml:space="preserve"><value>Выходной: фон</value></data>
+  <data name="SettingsColorDayOffForeground" xml:space="preserve"><value>Выходной: текст</value></data>
+  <data name="SettingsColorVacationBackground" xml:space="preserve"><value>Отпуск: фон</value></data>
+  <data name="SettingsColorVacationForeground" xml:space="preserve"><value>Отпуск: текст</value></data>
+  <data name="SettingsColorSickLeaveBackground" xml:space="preserve"><value>Больничный: фон</value></data>
+  <data name="SettingsColorSickLeaveForeground" xml:space="preserve"><value>Больничный: текст</value></data>
+  <data name="SettingsColorEmpty" xml:space="preserve"><value>Пустая ячейка: фон</value></data>
+  <data name="SettingsColorEmptyWeekend" xml:space="preserve"><value>Пустая ячейка в выходной: фон</value></data>
+  <data name="SettingsColorConflict" xml:space="preserve"><value>Конфликт: рамка и знак</value></data>
+  <data name="SettingsColorHint" xml:space="preserve"><value>Формат цвета: #RRGGBB. Рамки ячеек вычисляются из фона и текста; цвет конфликта используется для рамки и знака предупреждения.</value></data>
+  <data name="SettingsLayoutSection" xml:space="preserve"><value>Размеры и отображение</value></data>
+  <data name="SettingsRowHeight" xml:space="preserve"><value>Высота строки, пикс.</value></data>
+  <data name="SettingsDayColumnWidth" xml:space="preserve"><value>Ширина дневного столбца, пикс.</value></data>
+  <data name="SettingsEmployeeColumnWidth" xml:space="preserve"><value>Ширина колонки сотрудника, пикс.</value></data>
+  <data name="SettingsCellFontSize" xml:space="preserve"><value>Размер текста ячеек</value></data>
+  <data name="SettingsShowPosition" xml:space="preserve"><value>Показывать должность в первой колонке</value></data>
+  <data name="SettingsHighlightWeekends" xml:space="preserve"><value>Подсвечивать выходные дни</value></data>
+  <data name="SettingsAppearanceReset" xml:space="preserve"><value>Сбросить к теме</value></data>
+  <data name="SettingsErrorInvalidAppearance" xml:space="preserve"><value>Некорректные настройки оформления: проверьте цвета (#RRGGBB) и допустимые размеры.</value></data>
+  <data name="ButtonDescription" xml:space="preserve"><value>Описание графика…</value></data>
+  <data name="DescriptionTitle" xml:space="preserve"><value>Полное описание графика</value></data>
+  <data name="DescriptionIntro" xml:space="preserve"><value>Фактическая сводка формируется приложением без ИИ. Модель может составить по ней связный текст на выбранном языке; при недоступности модели сводку можно скопировать или сохранить.</value></data>
+  <data name="DescriptionTargetFormat" xml:space="preserve"><value>{0}, версия {1} ({2})</value></data>
+  <data name="DescriptionLanguageLabel" xml:space="preserve"><value>Язык описания</value></data>
+  <data name="DescriptionModelSection" xml:space="preserve"><value>Локальная модель</value></data>
+  <data name="DescriptionTextLabel" xml:space="preserve"><value>Текст описания</value></data>
+  <data name="DescriptionFactualHint" xml:space="preserve"><value>Описание всегда содержит фактическую часть (период, сотрудников, назначения, конфликты, контекст, правила и отчёт). Если текст модели недоступен, показывается только фактическая часть.</value></data>
+  <data name="DescriptionButtonGenerate" xml:space="preserve"><value>Составить текст моделью</value></data>
+  <data name="DescriptionButtonStop" xml:space="preserve"><value>Остановить</value></data>
+  <data name="DescriptionButtonCopy" xml:space="preserve"><value>Копировать</value></data>
+  <data name="DescriptionButtonSaveFile" xml:space="preserve"><value>Сохранить в файл…</value></data>
+  <data name="DescriptionGenerating" xml:space="preserve"><value>Модель составляет связный текст…</value></data>
+  <data name="DescriptionFactualReady" xml:space="preserve"><value>Фактическая сводка сформирована.</value></data>
+  <data name="DescriptionNarrativeReady" xml:space="preserve"><value>Связный текст готов и добавлен к фактическим данным.</value></data>
+  <data name="DescriptionModelFailedFormat" xml:space="preserve"><value>Не удалось получить текст модели: {0}. Показана фактическая сводка - её можно скопировать или сохранить.</value></data>
+  <data name="DescriptionSavedFileFormat" xml:space="preserve"><value>Описание сохранено в файл: {0}</value></data>
+  <data name="DescriptionSaveFileErrorFormat" xml:space="preserve"><value>Не удалось сохранить файл: {0}</value></data>
+  <data name="DescriptionCopied" xml:space="preserve"><value>Описание скопировано в буфер обмена.</value></data>
+  <data name="DescriptionCopyFailedFormat" xml:space="preserve"><value>Не удалось скопировать в буфер обмена: {0}</value></data>
+  <data name="DescriptionFileDialogTitle" xml:space="preserve"><value>Сохранить описание в файл</value></data>
+  <data name="DescriptionFileDialogFilter" xml:space="preserve"><value>Текстовые файлы (*.txt)|*.txt|Markdown (*.md)|*.md</value></data>
+  <data name="AiErrorTimeout" xml:space="preserve"><value>Модель не ответила вовремя. Повторите попытку или сократите текст.</value></data>
+  <data name="DescriptionDefaultFileNameFormat" xml:space="preserve"><value>График-{0}-{1:00}-v{2}-{3}.txt</value></data>
+  <data name="SettingsTabGeneral" xml:space="preserve"><value>Общие</value></data>
+  <data name="SettingsColorPickTooltip" xml:space="preserve"><value>Выбрать цвет…</value></data>
+  <data name="SettingsColorDialogTitle" xml:space="preserve"><value>Выбор цвета</value></data>
+  <data name="SettingsColorPickerHint" xml:space="preserve"><value>Введите цвет в формате #RRGGBB или выберите ползунками и палитрой.</value></data>
+  <data name="AiActiveEmployeesTitle" xml:space="preserve"><value>Активные сотрудники</value></data>
+  <data name="AiClarificationOptionFormat" xml:space="preserve"><value>Добавить в текст: «{0}»</value></data>
+  <data name="AiClarifyAbsenceDatesActionFormat" xml:space="preserve"><value>Напишите даты начала и окончания внутри месяца {0}, например: «5-7 апреля».</value></data>
+  <data name="AiClarifyAbsenceOutsideDetailFormat" xml:space="preserve"><value>Отсутствие {0}-{1} не входит в {2}.</value></data>
+  <data name="AiClarifyAbsenceOutsideNamedDetailFormat" xml:space="preserve"><value>Отсутствие сотрудника «{0}»: {1}-{2} не входит в период {3}.</value></data>
+  <data name="AiClarifyAbsenceOutsideTitle" xml:space="preserve"><value>Отсутствие вне выбранного месяца</value></data>
+  <data name="AiClarifyAmbiguousEmployeeAction" xml:space="preserve"><value>Укажите фамилию и имя полностью.</value></data>
+  <data name="AiClarifyAmbiguousEmployeeOptionsActionFormat" xml:space="preserve"><value>Уточните имя. Подходящие варианты: {0}.</value></data>
+  <data name="AiClarifyAmbiguousEmployeeTitle" xml:space="preserve"><value>Неоднозначное имя сотрудника</value></data>
+  <data name="AiClarifyAreaOutsideDetailFormat" xml:space="preserve"><value>Область {0}-{1} не входит в {2}.</value></data>
+  <data name="AiClarifyAreaOutsideTitle" xml:space="preserve"><value>Область пересчёта вне выбранного месяца</value></data>
+  <data name="AiClarifyDateInsidePeriodDetailFormat" xml:space="preserve"><value>Дата должна быть внутри месяца {0}.</value></data>
+  <data name="AiClarifyDemandDateActionFormat" xml:space="preserve"><value>Укажите дату внутри месяца {0}, например: «5 апреля» или «2026-04-05».</value></data>
+  <data name="AiClarifyDemandExceptionDetailFormat" xml:space="preserve"><value>Для даты {0} проверьте время и численность.</value></data>
+  <data name="AiClarifyDemandMissingAction" xml:space="preserve"><value>Напишите рабочие дни, время смен и численность. Например: «По будням с 9:00 до 18:00, минимум 2, максимум 4».</value></data>
+  <data name="AiClarifyDemandMissingDaysAction" xml:space="preserve"><value>Напишите, например: «по будням» или «ежедневно».</value></data>
+  <data name="AiClarifyDemandMissingDaysTitle" xml:space="preserve"><value>Не указаны рабочие дни</value></data>
+  <data name="AiClarifyDemandMissingExceptionActionFormat" xml:space="preserve"><value>Напишите, рабочий ли это день или выходной. Например: «{0} - выходной» или «{0} рабочий, с 9:00 до 18:00, 2-4 человека».</value></data>
+  <data name="AiClarifyDemandMissingExceptionTitle" xml:space="preserve"><value>Не заполнено исключение по дате</value></data>
+  <data name="AiClarifyDemandMissingHoursAction" xml:space="preserve"><value>Напишите начало и конец, например: «с 9:00 до 18:00». Время - с шагом 30 минут, окончание позже начала.</value></data>
+  <data name="AiClarifyDemandMissingHoursTitle" xml:space="preserve"><value>Не указано время смены</value></data>
+  <data name="AiClarifyDemandMissingStaffAction" xml:space="preserve"><value>Напишите минимум и максимум, например: «минимум 2, максимум 4». Если нужно одно число, напишите «2 человека».</value></data>
+  <data name="AiClarifyDemandMissingStaffTitle" xml:space="preserve"><value>Не указана численность</value></data>
+  <data name="AiClarifyDemandMissingTitle" xml:space="preserve"><value>Не хватает данных для расчёта</value></data>
+  <data name="AiClarifyDuplicateDateAction" xml:space="preserve"><value>Оставьте одну запись для этой даты.</value></data>
+  <data name="AiClarifyDuplicateDateDetailFormat" xml:space="preserve"><value>Дата {0} уже встречается в исключениях.</value></data>
+  <data name="AiClarifyDuplicateDateTitle" xml:space="preserve"><value>Дата указана дважды</value></data>
+  <data name="AiClarifyDuplicatePositionAction" xml:space="preserve"><value>Оставьте одно требование для этой должности.</value></data>
+  <data name="AiClarifyDuplicatePositionDetailFormat" xml:space="preserve"><value>Для должности «{0}» указано несколько минимумов.</value></data>
+  <data name="AiClarifyDuplicatePositionTitle" xml:space="preserve"><value>Должность указана дважды</value></data>
+  <data name="AiClarifyEditDateActionFormat" xml:space="preserve"><value>Укажите дату внутри месяца {0}, например: «10 апреля».</value></data>
+  <data name="AiClarifyEditDateRangeActionFormat" xml:space="preserve"><value>Дата окончания должна быть не раньше даты начала и внутри месяца {0}.</value></data>
+  <data name="AiClarifyEditOutsideDetailFormat" xml:space="preserve"><value>Правка на {0}-{1} не входит в {2}.</value></data>
+  <data name="AiClarifyEditOutsideTitle" xml:space="preserve"><value>Правка вне выбранного месяца</value></data>
+  <data name="AiClarifyEmployeeValueDetailFormat" xml:space="preserve"><value>Значение «{0}» подходит нескольким сотрудникам.</value></data>
+  <data name="AiClarifyEmptyCommandAction" xml:space="preserve"><value>Введите команду с изменением. Например: «Поставь смену сотруднику 10 апреля с 9:00 до 18:00».</value></data>
+  <data name="AiClarifyEmptyGenerationAction" xml:space="preserve"><value>Введите описание: рабочие дни, время смен и численность. Например: «По будням с 9:00 до 18:00, 2-4 человека».</value></data>
+  <data name="AiClarifyEmptyTextTitle" xml:space="preserve"><value>Описание пустое</value></data>
+  <data name="AiClarifyInvalidAbsenceAction" xml:space="preserve"><value>Укажите сотрудника, статус «отпуск», «больничный» или «выходной» и даты внутри месяца.</value></data>
+  <data name="AiClarifyInvalidAbsenceDatesTitle" xml:space="preserve"><value>Не распознаны даты отсутствия</value></data>
+  <data name="AiClarifyInvalidAbsenceEmployeeDetailFormat" xml:space="preserve"><value>Сотрудник: {0}.</value></data>
+  <data name="AiClarifyInvalidAbsenceReversedAction" xml:space="preserve"><value>Дата начала не может быть позже даты окончания. Исправьте диапазон.</value></data>
+  <data name="AiClarifyInvalidAbsenceReversedTitle" xml:space="preserve"><value>Даты отсутствия перепутаны</value></data>
+  <data name="AiClarifyInvalidAbsenceStatusAction" xml:space="preserve"><value>Укажите «отпуск», «больничный» или «выходной».</value></data>
+  <data name="AiClarifyInvalidAbsenceStatusTitle" xml:space="preserve"><value>Не распознан статус отсутствия</value></data>
+  <data name="AiClarifyInvalidAbsenceTitle" xml:space="preserve"><value>Не подходит отсутствие</value></data>
+  <data name="AiClarifyInvalidAreaActionFormat" xml:space="preserve"><value>Укажите даты внутри месяца {0}; начало не позже конца.</value></data>
+  <data name="AiClarifyInvalidAreaDetail" xml:space="preserve"><value>Укажите даты начала и конца внутри месяца; начало не позже конца.</value></data>
+  <data name="AiClarifyInvalidAreaTitle" xml:space="preserve"><value>Не подходит область пересчёта</value></data>
+  <data name="AiClarifyInvalidConfigAction" xml:space="preserve"><value>Исправьте текст или проверьте поля вручную в «Условия расчёта…».</value></data>
+  <data name="AiClarifyInvalidConfigCycleDetail" xml:space="preserve"><value>Рабочих и выходных дней - от 1 до 14, дата начала внутри месяца, один цикл на сотрудника.</value></data>
+  <data name="AiClarifyInvalidConfigCycleTitle" xml:space="preserve"><value>Не сходится цикл</value></data>
+  <data name="AiClarifyInvalidConfigDemandDayDetail" xml:space="preserve"><value>Проверьте время и численность: шаг 30 минут, окончание позже начала, максимум не меньше минимума.</value></data>
+  <data name="AiClarifyInvalidConfigDemandDayTitle" xml:space="preserve"><value>Не сходится потребность</value></data>
+  <data name="AiClarifyInvalidConfigDemandDetail" xml:space="preserve"><value>Нужны рабочие дни или рабочее исключение, время смен и численность.</value></data>
+  <data name="AiClarifyInvalidConfigDemandTitle" xml:space="preserve"><value>Потребность не настроена</value></data>
+  <data name="AiClarifyInvalidConfigFairnessWeightsDetail" xml:space="preserve"><value>Веса критериев - целые числа от 0 до 1000, 0 отключает критерий.</value></data>
+  <data name="AiClarifyInvalidConfigFairnessWeightsTitle" xml:space="preserve"><value>Не сходятся веса критериев</value></data>
+  <data name="AiClarifyInvalidConfigGenericDetail" xml:space="preserve"><value>Условия в тексте не сходятся между собой.</value></data>
+  <data name="AiClarifyInvalidConfigJointDetail" xml:space="preserve"><value>Нужны два разных сотрудника и без повторяющихся пар.</value></data>
+  <data name="AiClarifyInvalidConfigJointTitle" xml:space="preserve"><value>Не сходится совместное правило</value></data>
+  <data name="AiClarifyInvalidConfigPositionDetail" xml:space="preserve"><value>Минимум - целое от 0 до 1000, должности не должны повторяться.</value></data>
+  <data name="AiClarifyInvalidConfigPositionTitle" xml:space="preserve"><value>Не сходится минимум по должности</value></data>
+  <data name="AiClarifyInvalidConfigPreferenceDetail" xml:space="preserve"><value>Пожелание мягкое, сотрудник из состава, дата и время внутри месяца.</value></data>
+  <data name="AiClarifyInvalidConfigPreferenceTitle" xml:space="preserve"><value>Не сходится пожелание</value></data>
+  <data name="AiClarifyInvalidConfigPriorityWeightsDetail" xml:space="preserve"><value>Высокий, средний и низкий - целые числа от 1 до 1000.</value></data>
+  <data name="AiClarifyInvalidConfigPriorityWeightsTitle" xml:space="preserve"><value>Не сходятся веса приоритетов</value></data>
+  <data name="AiClarifyInvalidConfigRulesDetail" xml:space="preserve"><value>Дни подряд - от 1 до 60; отдых - до 7 дней с шагом 30 минут; часы кратны 30 минутам; часы за сутки - до 24 часов; минимум не больше максимума.</value></data>
+  <data name="AiClarifyInvalidConfigRulesTitle" xml:space="preserve"><value>Не сходятся правила</value></data>
+  <data name="AiClarifyInvalidConfigSettingsAction" xml:space="preserve"><value>Исправьте текст или задайте значения вручную в «Условия расчёта…».</value></data>
+  <data name="AiClarifyInvalidConfigTimeLimitDetail" xml:space="preserve"><value>Лимит должен быть от 5 до 600 секунд.</value></data>
+  <data name="AiClarifyInvalidConfigTimeLimitTitle" xml:space="preserve"><value>Не подходит лимит времени</value></data>
+  <data name="AiClarifyInvalidConfigTitle" xml:space="preserve"><value>Условия не прошли проверку</value></data>
+  <data name="AiClarifyInvalidCycleAction" xml:space="preserve"><value>Исправьте параметры цикла или уберите его - цикл необязателен.</value></data>
+  <data name="AiClarifyInvalidCycleDetailFormat" xml:space="preserve"><value>Сотрудник: {0}. Рабочих и выходных дней должно быть от 1 до 14, дата начала - внутри месяца, не больше одного цикла на сотрудника.</value></data>
+  <data name="AiClarifyInvalidCycleTitle" xml:space="preserve"><value>Не получается добавить цикл</value></data>
+  <data name="AiClarifyInvalidDemandAction" xml:space="preserve"><value>Время - от 00:00 до 24:00 с шагом 30 минут, окончание позже начала; численность - от 0 до 1000, максимум не меньше минимума.</value></data>
+  <data name="AiClarifyInvalidDemandDayAction" xml:space="preserve"><value>Напишите дни недели, например: «по будням», «пн-пт» или «ежедневно».</value></data>
+  <data name="AiClarifyInvalidDemandDayTitle" xml:space="preserve"><value>Рабочий день не распознан</value></data>
+  <data name="AiClarifyInvalidDemandDetail" xml:space="preserve"><value>Укажите рабочие дни, время смен и численность в допустимом формате.</value></data>
+  <data name="AiClarifyInvalidDemandExceptionAction" xml:space="preserve"><value>Время - от 00:00 до 24:00 с шагом 30 минут, окончание позже начала; численность - от 0 до 1000, максимум не меньше минимума.</value></data>
+  <data name="AiClarifyInvalidDemandExceptionDateTitle" xml:space="preserve"><value>Не распознана дата исключения</value></data>
+  <data name="AiClarifyInvalidDemandExceptionTitle" xml:space="preserve"><value>Не подходят данные исключения</value></data>
+  <data name="AiClarifyInvalidDemandHoursAction" xml:space="preserve"><value>Напишите, например: «с 9:00 до 18:00». Время - от 00:00 до 24:00 с шагом 30 минут.</value></data>
+  <data name="AiClarifyInvalidDemandHoursDetail" xml:space="preserve"><value>Время должно быть в формате ЧЧ:ММ с шагом 30 минут, окончание позже начала и не позже 24:00.</value></data>
+  <data name="AiClarifyInvalidDemandHoursTitle" xml:space="preserve"><value>Не подходит время смены</value></data>
+  <data name="AiClarifyInvalidDemandStaffAction" xml:space="preserve"><value>Напишите, например: «минимум 2, максимум 4». Если нужно одно число, напишите «2 человека».</value></data>
+  <data name="AiClarifyInvalidDemandStaffDetail" xml:space="preserve"><value>Минимум и максимум должны быть целыми от 0 до 1000, максимум не меньше минимума.</value></data>
+  <data name="AiClarifyInvalidDemandStaffTitle" xml:space="preserve"><value>Не подходит численность</value></data>
+  <data name="AiClarifyInvalidDemandTitle" xml:space="preserve"><value>Не подходят данные потребности</value></data>
+  <data name="AiClarifyInvalidDemandValueDetailFormat" xml:space="preserve"><value>Значение «{0}» не подходит.</value></data>
+  <data name="AiClarifyInvalidEditAction" xml:space="preserve"><value>Проверьте имя сотрудника, дату, статус и время (с шагом 30 минут) и исправьте текст.</value></data>
+  <data name="AiClarifyInvalidEditActionAction" xml:space="preserve"><value>Напишите, что сделать: поставить смену или статус или очистить ячейку.</value></data>
+  <data name="AiClarifyInvalidEditActionTitle" xml:space="preserve"><value>Не распознано действие</value></data>
+  <data name="AiClarifyInvalidEditDateTitle" xml:space="preserve"><value>Не распознана дата правки</value></data>
+  <data name="AiClarifyInvalidEditStatusAction" xml:space="preserve"><value>Укажите «работа», «выходной», «отпуск» или «больничный».</value></data>
+  <data name="AiClarifyInvalidEditStatusTitle" xml:space="preserve"><value>Не распознан статус</value></data>
+  <data name="AiClarifyInvalidEditTimeAction" xml:space="preserve"><value>Напишите, например: «с 9:00 до 18:00».</value></data>
+  <data name="AiClarifyInvalidEditTimeDetail" xml:space="preserve"><value>Укажите начало и конец с шагом 30 минут; окончание позже начала; смена не длиннее 24 часов.</value></data>
+  <data name="AiClarifyInvalidEditTimeTitle" xml:space="preserve"><value>Не подходит время смены</value></data>
+  <data name="AiClarifyInvalidEditTitle" xml:space="preserve"><value>Не удалось применить правку назначения</value></data>
+  <data name="AiClarifyInvalidEditToDateTitle" xml:space="preserve"><value>Не подходит конец периода правки</value></data>
+  <data name="AiClarifyInvalidJointAction" xml:space="preserve"><value>Исправьте правило или уберите его - оно необязательно. Пары не должны повторяться.</value></data>
+  <data name="AiClarifyInvalidJointDetail" xml:space="preserve"><value>Укажите двух разных сотрудников из состава, тип «вместе» или «не вместе» и приоритет.</value></data>
+  <data name="AiClarifyInvalidJointDuplicateDetailFormat" xml:space="preserve"><value>Пара {0} уже указана.</value></data>
+  <data name="AiClarifyInvalidJointPriorityDetailFormat" xml:space="preserve"><value>Приоритет «{0}» не подходит. Укажите обязательный, высокий, средний или низкий.</value></data>
+  <data name="AiClarifyInvalidJointSameEmployeeDetail" xml:space="preserve"><value>Нужны два разных сотрудника.</value></data>
+  <data name="AiClarifyInvalidJointTitle" xml:space="preserve"><value>Не получается добавить совместное правило</value></data>
+  <data name="AiClarifyInvalidJointTypeDetailFormat" xml:space="preserve"><value>Значение «{0}» не подходит. Укажите «вместе» или «не вместе».</value></data>
+  <data name="AiClarifyInvalidModelOutputAction" xml:space="preserve"><value>Повторите проверку. Если повторится, сократите текст или упростите формулировки.</value></data>
+  <data name="AiClarifyInvalidModelOutputTitle" xml:space="preserve"><value>Модель вернула непонятный ответ</value></data>
+  <data name="AiClarifyInvalidPreferenceAction" xml:space="preserve"><value>Проверьте сотрудника, тип, дату и время пожелания. Пожелание необязательно - его можно убрать.</value></data>
+  <data name="AiClarifyInvalidPreferenceDateAction" xml:space="preserve"><value>Исправьте дату в тексте. Пожелание необязательно.</value></data>
+  <data name="AiClarifyInvalidPreferenceDateTitle" xml:space="preserve"><value>Не подходит дата пожелания</value></data>
+  <data name="AiClarifyInvalidPreferencePriorityAction" xml:space="preserve"><value>Пожелание не может быть обязательным. Укажите высокий, средний или низкий приоритет.</value></data>
+  <data name="AiClarifyInvalidPreferencePriorityTitle" xml:space="preserve"><value>Не подходит приоритет пожелания</value></data>
+  <data name="AiClarifyInvalidPreferenceTimeAction" xml:space="preserve"><value>Исправьте время или уберите пожелание - оно необязательно.</value></data>
+  <data name="AiClarifyInvalidPreferenceTimeDetail" xml:space="preserve"><value>Укажите время от 00:00 до 23:30 с шагом 30 минут.</value></data>
+  <data name="AiClarifyInvalidPreferenceTimeTitle" xml:space="preserve"><value>Не подходит время пожелания</value></data>
+  <data name="AiClarifyInvalidPreferenceTitle" xml:space="preserve"><value>Не подходит пожелание</value></data>
+  <data name="AiClarifyInvalidPreferenceTypeAction" xml:space="preserve"><value>Укажите тип: выходной в дату, начинать не позже или избегать ночных часов.</value></data>
+  <data name="AiClarifyInvalidPreferenceTypeTitle" xml:space="preserve"><value>Не распознан тип пожелания</value></data>
+  <data name="AiClarifyInvalidRuleAction" xml:space="preserve"><value>Проверьте число и приоритет. Правило необязательно - его можно убрать из текста.</value></data>
+  <data name="AiClarifyInvalidRuleConsecutiveAction" xml:space="preserve"><value>Укажите целое число от 1 до 60. Правило необязательно: исправьте число или уберите его из текста.</value></data>
+  <data name="AiClarifyInvalidRuleConsecutiveTitle" xml:space="preserve"><value>Не подходит максимум дней подряд</value></data>
+  <data name="AiClarifyInvalidRuleDaysDetail" xml:space="preserve"><value>Укажите целые дни от 1 до 31; минимум не должен быть больше максимума.</value></data>
+  <data name="AiClarifyInvalidRuleDaysTitle" xml:space="preserve"><value>Не подходят рабочие дни на сотрудника</value></data>
+  <data name="AiClarifyInvalidRuleHoursDetail" xml:space="preserve"><value>Укажите положительные часы с шагом 30 минут; минимум не должен быть больше максимума.</value></data>
+  <data name="AiClarifyInvalidRuleHoursTitle" xml:space="preserve"><value>Не подходят часы на сотрудника</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursDetail" xml:space="preserve"><value>Укажите положительные часы с шагом 30 минут, не больше 24 часов; минимум не должен быть больше максимума.</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursTitle" xml:space="preserve"><value>Не подходят часы на сотрудника за сутки</value></data>
+  <data name="AiClarifyInvalidRuleMinRestAction" xml:space="preserve"><value>Исправьте значение или уберите правило - оно необязательно.</value></data>
+  <data name="AiClarifyInvalidRuleMinRestDetail" xml:space="preserve"><value>Минимальный отдых между сменами не может быть отрицательным. Укажите число от 0 до 7 дней (до 168 часов) с шагом 30 минут.</value></data>
+  <data name="AiClarifyInvalidRuleMinRestTitle" xml:space="preserve"><value>Не подходит минимальный отдых</value></data>
+  <data name="AiClarifyInvalidRuleOptionalAction" xml:space="preserve"><value>Исправьте значение или уберите правило - оно необязательно.</value></data>
+  <data name="AiClarifyInvalidRulePriorityAction" xml:space="preserve"><value>Укажите приоритет: обязательное, высокий, средний или низкий. Правило можно не указывать.</value></data>
+  <data name="AiClarifyInvalidRulePriorityTitle" xml:space="preserve"><value>Не распознан приоритет</value></data>
+  <data name="AiClarifyInvalidRuleRestUnitAction" xml:space="preserve"><value>Укажите «часы» или «дни».</value></data>
+  <data name="AiClarifyInvalidRuleRestUnitTitle" xml:space="preserve"><value>Не распознана единица отдыха</value></data>
+  <data name="AiClarifyInvalidRuleTitle" xml:space="preserve"><value>Не подходит значение правила</value></data>
+  <data name="AiClarifyModelAction" xml:space="preserve"><value>Дополните описание ответом на вопрос и проверьте описание снова.</value></data>
+  <data name="AiClarifyModelTimeoutAction" xml:space="preserve"><value>Повторите проверку или сократите текст.</value></data>
+  <data name="AiClarifyModelTimeoutTitle" xml:space="preserve"><value>Модель не ответила вовремя</value></data>
+  <data name="AiClarifyModelTitle" xml:space="preserve"><value>Модель просит уточнить</value></data>
+  <data name="AiClarifyNoEmployeesCommandAction" xml:space="preserve"><value>Добавьте их в «Сотрудники месяца…» и повторите.</value></data>
+  <data name="AiClarifyNoEmployeesGenerationAction" xml:space="preserve"><value>Добавьте их в разделе «Сотрудники» и повторите.</value></data>
+  <data name="AiClarifyNoEmployeesTitle" xml:space="preserve"><value>Нет активных сотрудников</value></data>
+  <data name="AiClarifyNothingToApplyAction" xml:space="preserve"><value>Напишите, что поменять, например: «Поставь смену сотруднику 10 апреля с 9:00 до 18:00».</value></data>
+  <data name="AiClarifyNothingToApplyTitle" xml:space="preserve"><value>В команде нет понятных изменений</value></data>
+  <data name="AiClarifyOutsidePeriodAction" xml:space="preserve"><value>Исправьте дату в тексте или выберите другой месяц. Месяц меняется выбором периода, а не «Сотрудники месяца…».</value></data>
+  <data name="AiClarifyOutsidePeriodDetailFormat" xml:space="preserve"><value>Дата {0} не входит в {1}.</value></data>
+  <data name="AiClarifyOutsidePeriodTitle" xml:space="preserve"><value>Дата вне выбранного месяца</value></data>
+  <data name="AiClarifyPositionMinimumAction" xml:space="preserve"><value>Исправьте число или уберите требование по должности - оно необязательно.</value></data>
+  <data name="AiClarifyPositionMinimumDetailFormat" xml:space="preserve"><value>Должность «{0}»: минимум должен быть целым числом от 0 до 1000.</value></data>
+  <data name="AiClarifyPositionMinimumTitle" xml:space="preserve"><value>Не подходит минимум по должности</value></data>
+  <data name="AiClarifyPreferenceOutsideDetailFormat" xml:space="preserve"><value>Пожелание для «{0}» на дату {1} не входит в {2}.</value></data>
+  <data name="AiClarifyPreferenceOutsideTitle" xml:space="preserve"><value>Пожелание вне выбранного месяца</value></data>
+  <data name="AiClarifyTextTooLongTitle" xml:space="preserve"><value>Текст слишком длинный</value></data>
+  <data name="AiClarifyTooLongActionFormat" xml:space="preserve"><value>Сократите текст до {0} символов и повторите проверку.</value></data>
+  <data name="AiClarifyUnknownAction" xml:space="preserve"><value>Проверьте описание и попробуйте ещё раз. Если ошибка повторится, упростите формулировки или сделайте изменение вручную в главном окне.</value></data>
+  <data name="AiClarifyUnknownEmployeeCommandAction" xml:space="preserve"><value>Добавьте его в «Сотрудники месяца…» и повторите команду или исправьте имя.</value></data>
+  <data name="AiClarifyUnknownEmployeeCommandDetailFormat" xml:space="preserve"><value>Сотрудника «{0}» нет в составе этой версии. В версии работают: {1}.</value></data>
+  <data name="AiClarifyUnknownEmployeeCommandEmptyDetailFormat" xml:space="preserve"><value>Сотрудника «{0}» нет в составе этой версии. В составе версии нет сотрудников.</value></data>
+  <data name="AiClarifyUnknownEmployeeDetailFormat" xml:space="preserve"><value>Сотрудника «{0}» нет в списке активных сотрудников.</value></data>
+  <data name="AiClarifyUnknownEmployeeGenerationAction" xml:space="preserve"><value>Проверьте имя или добавьте сотрудника в разделе «Сотрудники». В этом окне состав будущего месяца не выбирается.</value></data>
+  <data name="AiClarifyUnknownEmployeeTitle" xml:space="preserve"><value>Сотрудник не найден</value></data>
+  <data name="AiClarifyUnknownEmployeeWithOptionsActionFormat" xml:space="preserve"><value>Подходящие варианты: {0}. {1}</value></data>
+  <data name="AiClarifyUnknownPositionAction" xml:space="preserve"><value>Проверьте название должности в тексте.</value></data>
+  <data name="AiClarifyUnknownPositionActionWithListFormat" xml:space="preserve"><value>Доступные должности: {0}. Исправьте название в тексте.</value></data>
+  <data name="AiClarifyUnknownPositionDetailFormat" xml:space="preserve"><value>Должности «{0}» нет.</value></data>
+  <data name="AiClarifyUnknownPositionTitle" xml:space="preserve"><value>Должность не найдена</value></data>
+  <data name="AiClarifyUnknownTitle" xml:space="preserve"><value>Не удалось разобрать замечание</value></data>
+  <data name="AiCommandAssignmentConsequence" xml:space="preserve"><value>Правки попадут в этот черновик.</value></data>
+  <data name="AiCommandAssignmentConsequenceActive" xml:space="preserve"><value>Правки создадут новый черновик. Действующий график не изменится до утверждения.</value></data>
+  <data name="AiCommandAssignmentsOptionTitle" xml:space="preserve"><value>Правки смен</value></data>
+  <data name="AiCommandBlockedHint" xml:space="preserve"><value>Сначала исправьте замечания или уберите требование из «Так сделать нельзя» и проверьте описание снова.</value></data>
+  <data name="AiCommandChooseOneAction" xml:space="preserve"><value>Выберите одно действие</value></data>
+  <data name="AiCommandDoneCancelled" xml:space="preserve"><value>Расчёт отменён: новый вариант не создан, открытая версия не изменилась. Проверьте «Сотрудники месяца…» и «Условия расчёта…» и запустите расчёт снова.</value></data>
+  <data name="AiCommandDoneFailed" xml:space="preserve"><value>Расчёт не создал вариант графика, открытая версия не изменилась. Проверьте «Сотрудники месяца…» и «Условия расчёта…» и запустите расчёт снова.</value></data>
+  <data name="AiCommandDoneProposalCreated" xml:space="preserve"><value>График рассчитан. Проверьте его и утвердите в главном окне.</value></data>
+  <data name="AiCommandExample1Effect" xml:space="preserve"><value>Изменит одну смену. Для действующего графика создастся новый черновик.</value></data>
+  <data name="AiCommandExample2Effect" xml:space="preserve"><value>Добавит ограничения и пересчитает график. Для действующего графика создастся новый черновик.</value></data>
+  <data name="AiCommandExample3Effect" xml:space="preserve"><value>Пересчитает выбранные даты. Для действующего графика создастся новый черновик.</value></data>
+  <data name="AiCommandExamplesTitle" xml:space="preserve"><value>Примеры команд</value></data>
+  <data name="AiCommandNoRosterWarning" xml:space="preserve"><value>В версии нет сотрудников. Добавьте их в «Сотрудники месяца…» и повторите команду.</value></data>
+  <data name="AiCommandRegenerationConsequence" xml:space="preserve"><value>Будет создан новый черновик с пересчётом области. Действующий график не изменится до утверждения.</value></data>
+  <data name="AiCommandRegenerationOptionTitle" xml:space="preserve"><value>Пересчёт области</value></data>
+  <data name="AiCommandRulesConsequence" xml:space="preserve"><value>Будет создан новый черновик с новыми условиями и расчётом. Действующий график не изменится до утверждения.</value></data>
+  <data name="AiCommandRulesOptionTitle" xml:space="preserve"><value>Новые условия и пересчёт</value></data>
+  <data name="AiCommandUnsupportedNote" xml:space="preserve"><value>Не поддерживаются: замена или удаление пожеланий, циклов и совместных правил, обмен сменами.</value></data>
+  <data name="AiCommandVisibilityNote" xml:space="preserve"><value>Состав и доступность из «Сотрудники месяца…» командой не меняются. Условия из «Условия расчёта…», включая ночное время и часы на сотрудника за месяц и за сутки, команда учитывает и может изменить.</value></data>
+  <data name="AiCommandVisibilitySection" xml:space="preserve"><value>Что видит ИИ</value></data>
+  <data name="AiConfirmBlockedHint" xml:space="preserve"><value>Исправьте замечания или уберите неподдерживаемые требования и проверьте описание снова.</value></data>
+  <data name="AiDateUnknownPlaceholder" xml:space="preserve"><value>неизвестная дата</value></data>
+  <data name="AiEmployeeLineFormat" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="AiHelpNotSetText" xml:space="preserve"><value>Состав месяца и доступность сотрудников, лимит времени и веса критериев. Это задаётся в «Сотрудники месяца…» и «Условия расчёта…».</value></data>
+  <data name="AiHelpNotSetTitle" xml:space="preserve"><value>Здесь не задаётся</value></data>
+  <data name="AiHelpOptionalText" xml:space="preserve"><value>Отпуска, больничные и выходные, пожелания, требования к должностям, приоритеты, лимиты часов и дней, максимум дней подряд, отдых между сменами, циклы, совместные правила и ночное время. Например: «Иванова работает 2 через 2 с 1 апреля, Петрова со 2 апреля, вместе не работают».</value></data>
+  <data name="AiHelpOptionalTitle" xml:space="preserve"><value>Можно добавить</value></data>
+  <data name="AiHelpRequiredText" xml:space="preserve"><value>Рабочие дни, начало и конец смены (шаг 30 минут, до 24:00) и численность: минимум и максимум или одно число. Месяц и год уже выбраны.</value></data>
+  <data name="AiHelpRequiredTitle" xml:space="preserve"><value>Обязательно</value></data>
+  <data name="AiIssueThreePartFormat" xml:space="preserve"><value>Что не так: {0}&#10;Что именно: {1}&#10;Что сделать: {2}</value></data>
+  <data name="AiIssueTwoPartFormat" xml:space="preserve"><value>Что не так: {0}&#10;Что сделать: {1}</value></data>
+  <data name="AiModelBlockFailedFormat" xml:space="preserve"><value>Модель не загрузилась: {0}. Откройте «Настройки модели…», проверьте файл и бэкенд, затем повторите.</value></data>
+  <data name="AiModelBlockNotConfigured" xml:space="preserve"><value>Модель не выбрана. Откройте «Настройки модели…» и укажите или скачайте файл GGUF.</value></data>
+  <data name="AiNewMonthInfo" xml:space="preserve"><value>• Все активные сотрудники, доступность на весь месяц
+• Ночное время 22:00-06:00
+• Лимит расчёта 30 секунд
+
+Потом это можно изменить в «Сотрудники месяца…» (состав и доступность) и «Условия расчёта…» (остальное).</value></data>
+  <data name="AiNewMonthInfoTitle" xml:space="preserve"><value>Что будет в новом месяце</value></data>
+  <data name="AiPeriodOccupiedFormat" xml:space="preserve"><value>Месяц {0} уже есть в документе. Выберите другой.</value></data>
+  <data name="AiPrecheckLoading" xml:space="preserve"><value>Проверяем данные…</value></data>
+  <data name="AiPrecheckNoEmployeesAction" xml:space="preserve"><value>Нет активных сотрудников. Добавьте их в разделе «Сотрудники» и повторите.</value></data>
+  <data name="AiPrecheckNoEmployeesNotice" xml:space="preserve"><value>Нет активных сотрудников. Добавьте их в разделе «Сотрудники».</value></data>
+  <data name="AiPrecheckTitle" xml:space="preserve"><value>Данные для расчёта</value></data>
+  <data name="AiSourceEmployeeAvailabilityFormat" xml:space="preserve"><value> (доступен {0}-{1})</value></data>
+  <data name="AiSourceParametersFormat" xml:space="preserve"><value>Ночное время {0}-{1}.</value></data>
+  <data name="AiUnsupportedActionHint" xml:space="preserve"><value>Эти требования нельзя описать структурой расчёта. Уберите их из описания или выполните вручную в главном окне после создания графика. Пока они есть, подтверждение и применение недоступны.</value></data>
+  <data name="ButtonCalculateGraph" xml:space="preserve"><value>Рассчитать график…</value></data>
+  <data name="ButtonCreateEmptyMonth" xml:space="preserve"><value>Создать пустой месяц…</value></data>
+  <data name="ButtonRejectDraft" xml:space="preserve"><value>Отклонить черновик</value></data>
+  <data name="CalculateDisabledToolTip" xml:space="preserve"><value>Сначала укажите рабочие дни или рабочее исключение и численность в «Условиях расчёта…»</value></data>
+  <data name="CalculationInProgress" xml:space="preserve"><value>Идёт расчёт…</value></data>
+  <data name="EditGroupArchivedHint" xml:space="preserve"><value>Создаст новый черновик из этой версии. Исходная версия не изменится.</value></data>
+  <data name="EditGroupEditableHint" xml:space="preserve"><value>Клик по ячейке меняет смену. Правка действующего графика создаст новый черновик.</value></data>
+  <data name="ErrorInvalidRosterFormat" xml:space="preserve"><value>Сотрудник «{0}»: доступность {1}-{2} выходит за пределы месяца {3}-{4}. Укажите даты внутри месяца или оставьте поле пустым.</value></data>
+  <data name="ErrorNightRangeFormat" xml:space="preserve"><value>Поле «{0}»: значение {1} совпадает с «{2}» ({3}). Начало и конец ночного времени не должны совпадать.</value></data>
+  <data name="ErrorRemoveWithAssignmentsFormat" xml:space="preserve"><value>Нельзя убрать сотрудника «{0}» со сменами. Сначала очистите его ячейки в таблице графика, затем повторите.</value></data>
+  <data name="ErrorRosterDateRangeFormat" xml:space="preserve"><value>Сотрудник «{0}»: дата начала ({1}) позже даты окончания ({2}). Укажите даты внутри месяца или оставьте поле пустым.</value></data>
+  <data name="GroupCalculationHint" xml:space="preserve"><value>Создаст новый черновик с расчётом. Действующий график не изменится до утверждения.</value></data>
+  <data name="GroupCalculationTitle" xml:space="preserve"><value>Расчёт</value></data>
+  <data name="GroupEditTitle" xml:space="preserve"><value>Изменить график</value></data>
+  <data name="GroupPeopleHint" xml:space="preserve"><value>Здесь задаются сотрудники месяца и условия расчёта. График не изменится, пока вы не запустите расчёт.</value></data>
+  <data name="GroupPeopleTitle" xml:space="preserve"><value>Команда и условия работы</value></data>
+  <data name="GroupReviewHint" xml:space="preserve"><value>Утверждение или восстановление делает версию действующей. Прежний график остаётся в истории как «Заменена».</value></data>
+  <data name="GroupReviewTitle" xml:space="preserve"><value>Проверка и версия</value></data>
+  <data name="ModeActiveEditDescription" xml:space="preserve"><value>Любая правка создаст новый черновик. Действующий график не изменится, пока вы не утвердите черновик.</value></data>
+  <data name="ModeActiveEditTitle" xml:space="preserve"><value>Редактирование графика</value></data>
+  <data name="ModeCreationDescription" xml:space="preserve"><value>График станет действующим только после утверждения.</value></data>
+  <data name="ModeCreationTitle" xml:space="preserve"><value>Создание графика</value></data>
+  <data name="ModeViewDescription" xml:space="preserve"><value>Только просмотр: менять версию нельзя.</value></data>
+  <data name="ModeViewTitle" xml:space="preserve"><value>Просмотр</value></data>
+  <data name="NewGraphSectionTitle" xml:space="preserve"><value>Новый график</value></data>
+  <data name="NewPeriodAfterCreateHint" xml:space="preserve"><value>После создания откроется пустой черновик. Его можно заполнить вручную или настроить и рассчитать.</value></data>
+  <data name="NextStepApproved" xml:space="preserve"><value>Меняйте смены в таблице или через «Изменить по описанию…». Любая правка действующего графика создаст черновик: проверьте его и утвердите. Можно пересчитать график, сравнить версии и открыть описание.</value></data>
+  <data name="NextStepArchived" xml:space="preserve"><value>Версия только для просмотра. Её можно сравнить с другими, открыть описание, сделать действующей или создать из неё черновик для правок.</value></data>
+  <data name="NextStepBusy" xml:space="preserve"><value>Дождитесь завершения операции. Пока она идёт, действия недоступны.</value></data>
+  <data name="NextStepCalculating" xml:space="preserve"><value>Дождитесь окончания расчёта или нажмите «Отменить расчёт». После этого проверьте новый вариант.</value></data>
+  <data name="NextStepDraftNotReady" xml:space="preserve"><value>Заполните смены вручную или укажите рабочие дни, время смен и численность в «Условиях расчёта…» и нажмите «Рассчитать график…». После проверки черновик можно утвердить или отклонить, сравнить с другими версиями или открыть описание.</value></data>
+  <data name="NextStepDraftReady" xml:space="preserve"><value>Нажмите «Рассчитать график…», чтобы подобрать смены автоматически, или заполните их вручную. После проверки черновик можно утвердить или отклонить, сравнить с другими версиями или открыть описание.</value></data>
+  <data name="NextStepRejected" xml:space="preserve"><value>Вернуть версию в работу нельзя. Можно посмотреть её, сравнить с другими и открыть описание.</value></data>
+  <data name="NextStepTitle" xml:space="preserve"><value>Что делать дальше</value></data>
+  <data name="PeriodSettingsAvailabilityHint" xml:space="preserve"><value>Пустые даты означают весь месяц. Значения по умолчанию уже заполнены.</value></data>
+  <data name="PeriodSettingsAvailabilitySection" xml:space="preserve"><value>Когда сотрудник может работать</value></data>
+  <data name="PeriodSettingsChangeNoInheritance" xml:space="preserve"><value>• Состав и доступность сотрудников не переносятся на следующие месяцы.</value></data>
+  <data name="PeriodSettingsTopHint" xml:space="preserve"><value>Обычно здесь ничего менять не нужно: месяц уже заполнен всеми активными сотрудниками, доступность - на весь месяц.</value></data>
+  <data name="PlanningCyclesHint" xml:space="preserve"><value>Пустой список - циклов нет. Рабочих и выходных дней - от 1 до 14, дата начала внутри месяца, не больше одного цикла на сотрудника.</value></data>
+  <data name="PlanningDemandHint" xml:space="preserve"><value>Обязательно: отметьте хотя бы один рабочий день или рабочее исключение, укажите время смен и численность. У нерабочего дня поля времени и численности неактивны. Исключения и минимумы по должностям необязательны.</value></data>
+  <data name="PlanningEndRequired" xml:space="preserve"><value>Конец (обяз.)</value></data>
+  <data name="PlanningErrorCycleAnchorMissingFormat" xml:space="preserve"><value>Цикл {0} ({1}): укажите дату начала внутри месяца.</value></data>
+  <data name="PlanningErrorCycleEmployeeMissingFormat" xml:space="preserve"><value>Цикл {0}: выберите сотрудника.</value></data>
+  <data name="PlanningErrorDaysRangeFieldFormat" xml:space="preserve"><value>Минимум дней ({0}: {1}) больше максимума ({2}: {3}). Укажите минимум не больше максимума или оставьте поле пустым.</value></data>
+  <data name="PlanningErrorExceptionDateMissingFormat" xml:space="preserve"><value>Исключение {0}: укажите дату. Без даты исключение нельзя сохранить.</value></data>
+  <data name="PlanningErrorExceptionFieldFormat" xml:space="preserve"><value>Исключение {0}: {1}</value></data>
+  <data name="PlanningErrorFairChangesField" xml:space="preserve"><value>Минимум изменений графика</value></data>
+  <data name="PlanningErrorFairHoursField" xml:space="preserve"><value>Равномерность рабочих часов</value></data>
+  <data name="PlanningErrorFairNightField" xml:space="preserve"><value>Равномерность ночных смен</value></data>
+  <data name="PlanningErrorFairTotalField" xml:space="preserve"><value>Минимум рабочих часов</value></data>
+  <data name="PlanningErrorFairWeekendField" xml:space="preserve"><value>Равномерность выходных смен</value></data>
+  <data name="PlanningErrorFieldNotNumberFormat" xml:space="preserve"><value>Поле «{0}»: значение «{1}» не подходит. Допустимо: {2}.</value></data>
+  <data name="PlanningErrorFieldOutOfRangeFormat" xml:space="preserve"><value>Поле «{0}»: значение {1} вне допустимого диапазона. Допустимо: {2}.</value></data>
+  <data name="PlanningErrorHoursRangeFieldFormat" xml:space="preserve"><value>Минимум часов ({0}: {1}) больше максимума ({2}: {3}). Укажите минимум не больше максимума или оставьте поле пустым.</value></data>
+  <data name="PlanningErrorHoursRangeHint" xml:space="preserve"><value>положительные часы с шагом 30 минут, не больше 744 часов (минимум не больше максимума), или пустое поле</value></data>
+  <data name="PlanningErrorDailyHoursRangeHint" xml:space="preserve"><value>положительные часы с шагом 30 минут, не больше 24 часов (минимум не больше максимума), или пустое поле</value></data>
+  <data name="PlanningErrorJointEmployeeMissingFormat" xml:space="preserve"><value>Совместное правило {0}: выберите двух сотрудников.</value></data>
+  <data name="PlanningErrorMaxConsecutiveField" xml:space="preserve"><value>Макс. рабочих дней подряд</value></data>
+  <data name="PlanningErrorMaxDaysField" xml:space="preserve"><value>Макс. рабочих дней</value></data>
+  <data name="PlanningErrorMaxDaysLabel" xml:space="preserve"><value>Макс. дней</value></data>
+  <data name="PlanningErrorMaxHoursField" xml:space="preserve"><value>Макс. часов на сотрудника</value></data>
+  <data name="PlanningErrorMaxHoursLabel" xml:space="preserve"><value>Макс. часов</value></data>
+  <data name="PlanningErrorMaxDailyHoursField" xml:space="preserve"><value>Макс. часов на сотрудника за сутки</value></data>
+  <data name="PlanningErrorMaxDailyHoursLabel" xml:space="preserve"><value>Макс. часов в сутки</value></data>
+  <data name="PlanningErrorMaxStaffLabel" xml:space="preserve"><value>Макс. численность</value></data>
+  <data name="PlanningErrorMinDaysField" xml:space="preserve"><value>Мин. рабочих дней</value></data>
+  <data name="PlanningErrorMinDaysLabel" xml:space="preserve"><value>Мин. дней</value></data>
+  <data name="PlanningErrorMinHoursField" xml:space="preserve"><value>Мин. часов на сотрудника</value></data>
+  <data name="PlanningErrorMinHoursLabel" xml:space="preserve"><value>Мин. часов</value></data>
+  <data name="PlanningErrorMinDailyHoursField" xml:space="preserve"><value>Мин. часов на сотрудника за сутки</value></data>
+  <data name="PlanningErrorMinDailyHoursLabel" xml:space="preserve"><value>Мин. часов в сутки</value></data>
+  <data name="PlanningErrorMinRestNegative" xml:space="preserve"><value>Минимальный отдых между сменами не может быть отрицательным. Оставьте поле пустым, если ограничение не нужно, или укажите часы/дни.</value></data>
+  <data name="PlanningErrorMinRestRangeHint" xml:space="preserve"><value>от 0 до 7 дней (до 168 часов) с шагом 30 минут или пустое поле</value></data>
+  <data name="PlanningErrorMinStaffLabel" xml:space="preserve"><value>Мин. численность</value></data>
+  <data name="PlanningErrorPositionFieldFormat" xml:space="preserve"><value>Должность «{0}» - минимум</value></data>
+  <data name="PlanningErrorPreferenceDateMissingFormat" xml:space="preserve"><value>Пожелание {0} ({1}): укажите дату внутри месяца.</value></data>
+  <data name="PlanningErrorPreferenceEmployeeMissingFormat" xml:space="preserve"><value>Пожелание {0}: выберите сотрудника.</value></data>
+  <data name="PlanningErrorPriorityHighField" xml:space="preserve"><value>Вес приоритета «Высокий»</value></data>
+  <data name="PlanningErrorPriorityLowField" xml:space="preserve"><value>Вес приоритета «Низкий»</value></data>
+  <data name="PlanningErrorPriorityMediumField" xml:space="preserve"><value>Вес приоритета «Средний»</value></data>
+  <data name="PlanningErrorStaffRangeFieldFormat" xml:space="preserve"><value>{0}: минимум ({1}) больше максимума ({2}). Максимум не должен быть меньше минимума.</value></data>
+  <data name="PlanningErrorTimeLimitField" xml:space="preserve"><value>Лимит времени расчёта, секунд</value></data>
+  <data name="PlanningErrorTimeOrderFieldFormat" xml:space="preserve"><value>{0}: время начала ({1}) не раньше времени окончания ({2}). Окончание должно быть позже начала.</value></data>
+  <data name="PlanningJointHint" xml:space="preserve"><value>Пустой список - правил нет. Выберите двух разных сотрудников, тип «вместе» или «не вместе»; пары не должны повторяться.</value></data>
+  <data name="PlanningMaxStaffRequired" xml:space="preserve"><value>Макс. чел. (обяз.)</value></data>
+  <data name="PlanningMinStaffRequired" xml:space="preserve"><value>Мин. чел. (обяз.)</value></data>
+  <data name="PlanningPlaceholderNoLimit" xml:space="preserve"><value>Без ограничения</value></data>
+  <data name="PlanningPositionsHint" xml:space="preserve"><value>0 или пустое поле - минимум не задан. Доступный диапазон: 0-1000.</value></data>
+  <data name="PlanningRangeFormat" xml:space="preserve"><value>целое от {0} до {1}</value></data>
+  <data name="PlanningReadinessMissing" xml:space="preserve"><value>Не указаны рабочие дни или исключение</value></data>
+  <data name="PlanningReadinessReady" xml:space="preserve"><value>К расчёту всё готово</value></data>
+  <data name="PlanningSettingsChangeInheritancePending" xml:space="preserve"><value>• В следующие месяцы условия (включая ночное время) переносятся только после утверждения графика.</value></data>
+  <data name="PlanningStartRequired" xml:space="preserve"><value>Начало (обяз.)</value></data>
+  <data name="PlanningTopHint" xml:space="preserve"><value>Для расчёта обязательны только рабочие дни (или рабочее исключение), время смен и численность. Остальное можно не заполнять - пустые правила ничего не ограничивают.</value></data>
+  <data name="PlanningWorkingDayRequired" xml:space="preserve"><value>Рабочий день (обяз.)</value></data>
+  <data name="RegenerationCalculateButton" xml:space="preserve"><value>Рассчитать</value></data>
+  <data name="RegenerationDateRangeErrorFormat" xml:space="preserve"><value>Даты диапазона: начало (день {0}) позже конца (день {1}). Выберите даты внутри месяца.</value></data>
+  <data name="RegenerationIntro" xml:space="preserve"><value>Расчёт создаст новый черновик. Действующий график не изменится до утверждения.</value></data>
+  <data name="RegenerationScopeFullDescription" xml:space="preserve"><value>Заново подобрать все рабочие смены месяца. Отпуска, больничные и выходные останутся как есть.</value></data>
+  <data name="RegenerationScopeFullTitle" xml:space="preserve"><value>Весь месяц</value></data>
+  <data name="RegenerationScopePartialDescription" xml:space="preserve"><value>Пересчитать только выбранных сотрудников и даты. Остальные ячейки, включая пустые, останутся как есть.</value></data>
+  <data name="RegenerationScopePartialTitle" xml:space="preserve"><value>Часть месяца</value></data>
+  <data name="RegenerationScopeTitle" xml:space="preserve"><value>Что пересчитать</value></data>
+  <data name="RegenerationSummaryFormat" xml:space="preserve"><value>Будет пересчитано: {0}</value></data>
+  <data name="RegenerationSummaryNoEmployees" xml:space="preserve"><value>сотрудники не выбраны</value></data>
+  <data name="RegenerationSummaryWholeMonth" xml:space="preserve"><value>весь месяц</value></data>
+  <data name="SettingsChangeBlockTitle" xml:space="preserve"><value>Что изменится после сохранения</value></data>
+  <data name="SettingsChangeNoShiftNoCalc" xml:space="preserve"><value>• График не изменится, пока не будет выполнен расчёт.</value></data>
+  <data name="StatusSettingsNoChanges" xml:space="preserve"><value>Изменений нет.</value></data>
+  <data name="StatusSettingsSavedNoRecalc" xml:space="preserve"><value>Настройки сохранены в черновике. Смены в графике не изменились. Чтобы применить условия, нажмите «Рассчитать график…».</value></data>
+  <data name="VersionApprovedExplanation" xml:space="preserve"><value>Действующий график месяца.</value></data>
+  <data name="VersionArchivedExplanation" xml:space="preserve"><value>Архивная версия.</value></data>
+  <data name="VersionDraftExplanation" xml:space="preserve"><value>Черновик. Заполните смены вручную или выполните расчёт, затем утвердите график.</value></data>
+  <data name="VersionRejectedExplanation" xml:space="preserve"><value>Отклонённая версия.</value></data>
+  <data name="AiClarifyInvalidRuleValueDetailFormat" xml:space="preserve"><value>Значение «{0}» не подходит.</value></data>
+  <data name="PlanningFieldContextFormat" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="AiClarifyNoEmployeesCommandTitle" xml:space="preserve"><value>В составе этой версии нет сотрудников</value></data>
+  <data name="NewGraphAiTooltip" xml:space="preserve"><value>Модель разберёт описание и предложит готовый график. Нужна настроенная модель.</value></data>
+  <data name="NewGraphEmptyTooltip" xml:space="preserve"><value>Создать пустой месяц: смены можно заполнить вручную или настроить расчёт.</value></data>
+  <data name="VersionHelpLayersText" xml:space="preserve"><value>• Сотрудники месяца: состав и доступность. На другие месяцы и новые графики не переносятся.&#10;• Условия расчёта: потребность, ограничения, ночное время, пожелания, веса и лимит времени. Сохранение меняет только условия в черновике: смены не меняются, расчёт не запускается. Условия действующего графика переносятся в новые пустые месяцы, но не в графики по описанию.&#10;• Смены: правки в таблице. Правка действующего графика создаёт новый черновик и вступает в силу после утверждения.</value></data>
+  <data name="VersionHelpLayersTitle" xml:space="preserve"><value>Что где настраивается</value></data>
+  <data name="VersionHelpRulesText" xml:space="preserve"><value>• В месяце один действующий график, новый месяц начинается с черновика.
+• Любая правка действующего графика создаёт новый черновик. Действующий график не меняется до утверждения.
+• Расчёт или пересчёт черновика обновляет этот черновик. Расчёт действующего графика, изменение условий командой ИИ и «Создать черновик для правок» создают новый черновик.
+• Ручная правка смен или условий черновика очищает сохранённый отчёт расчёта.
+• После утверждения или восстановления прежний график остаётся в истории как «Заменена». Отклонённую версию вернуть нельзя, архивную можно сделать действующей.
+• Сравнение и описание статус не меняют.</value></data>
+  <data name="VersionHelpRulesTitle" xml:space="preserve"><value>Как работают версии</value></data>
+  <data name="VersionStatusExplanationFormat" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="PlanningSelectEmployee" xml:space="preserve"><value>Выберите сотрудника</value></data>
+  <data name="PeriodSettingsRuleCleanupWarningFormat" xml:space="preserve"><value>После сохранения будут удалены циклы, совместные правила и пожелания исключённых сотрудников: {0}.</value></data>
+  <data name="ButtonRestoreEmployee" xml:space="preserve"><value>Восстановить</value></data>
+  <data name="EmployeeRestoredStatus" xml:space="preserve"><value>Сотрудник восстановлен</value></data>
+  <data name="CalculationInfeasibleReasonsHeader" xml:space="preserve"><value>Почему не получилось:</value></data>
+  <data name="CalculationInfeasibleUnknownReason" xml:space="preserve"><value>Точную причину определить не удалось. Проверьте потребность, состав месяца, доступность сотрудников, циклы, требования по должностям и обязательные ограничения.</value></data>
+  <data name="InfeasibleEmptyRoster" xml:space="preserve"><value>В составе месяца нет сотрудников, а потребность требует выхода на работу.</value></data>
+  <data name="InfeasibleAvailableBelowDemandFormat" xml:space="preserve"><value>Потребность требует минимум {0} сотрудников, но в некоторые дни доступно только {1} (например, {2}; дней с нехваткой: {3}).</value></data>
+  <data name="InfeasibleCycleLeavesBelowMinStaffFormat" xml:space="preserve"><value>Из-за циклов в некоторые дни доступно меньше сотрудников, чем требует потребность: {0} при минимуме {1} (например, {2}; дней с нехваткой: {3}).</value></data>
+  <data name="InfeasibleCycleForcesWorkAboveMaxStaffFormat" xml:space="preserve"><value>Циклы требуют выхода на работу {0} сотрудников при максимальной численности {1} по потребности (например, {2}; дней с превышением: {3}).</value></data>
+  <data name="InfeasibleCycleRequiresUnavailableWorkFormat" xml:space="preserve"><value>Цикл сотрудника «{0}» требует работать в день, когда сотрудник недоступен, отсутствует или день нерабочий (например, {1}; дней: {2}).</value></data>
+  <data name="InfeasiblePositionRequirementRosterFormat" xml:space="preserve"><value>Для должности «{0}» требуется одновременно не менее {1} человек, а в составе месяца таких сотрудников только {2}.</value></data>
+  <data name="InfeasiblePositionRequirementDateFormat" xml:space="preserve"><value>Для должности «{0}» требуется одновременно не менее {1} человек, но в некоторые дни доступно только {2} (например, {3}; дней с нехваткой: {4}).</value></data>
+  <data name="InfeasibleTotalWorkCapacityFormat" xml:space="preserve"><value>Потребность требует минимум {0} работы за месяц, а сотрудники могут отработать максимум {1} с учётом доступности и обязательных лимитов часов за сутки и за месяц.</value></data>
+  <data name="CalculationInfeasibleParametersHeader" xml:space="preserve"><value>Подробности:</value></data>
+  <data name="InfeasibleParamDemandGroupFormat" xml:space="preserve"><value>Потребность: {0} дн., {1}-{2}, минимум {3}, максимум {4}</value></data>
+  <data name="InfeasibleParamDemandDayFormat" xml:space="preserve"><value>Потребность на {0}: {1}-{2}, минимум {3}, максимум {4}</value></data>
+  <data name="InfeasibleParamRosterCountFormat" xml:space="preserve"><value>Сотрудников в составе месяца: {0}</value></data>
+  <data name="InfeasibleParamMaxHoursRuleFormat" xml:space="preserve"><value>Макс. часов на сотрудника: {0} (приоритет: {1})</value></data>
+  <data name="InfeasibleParamMaxHoursPerDayRuleFormat" xml:space="preserve"><value>Макс. часов на сотрудника за сутки: {0} (приоритет: {1})</value></data>
+  <data name="InfeasibleParamPositionRequirementFormat" xml:space="preserve"><value>Требование по должности «{0}»: минимум {1} человек одновременно</value></data>
+  <data name="InfeasibleParamPositionStaffFormat" xml:space="preserve"><value>Сотрудников должности «{0}» в месяце: {1}</value></data>
+  <data name="InfeasibleParamCycleRuleFormat" xml:space="preserve"><value>Цикл «{0}»: {1} рабочих / {2} выходных, начало {3}</value></data>
+  <data name="InfeasibleParamAvailabilityFormat" xml:space="preserve"><value>Доступность «{0}»: {1}-{2}</value></data>
+  <data name="PlanningMinMaxHours" xml:space="preserve"><value>Часов на сотрудника за месяц: мин. / макс.</value></data>
+  <data name="PlanningMinMaxDailyHours" xml:space="preserve"><value>Часов на сотрудника за сутки: мин. / макс.</value></data>
+  <data name="CalculationTechnicalObjectiveFormat" xml:space="preserve"><value>Целевая оценка: {0}</value></data>
+  <data name="CalculationFairnessEven" xml:space="preserve"><value>Нагрузка распределена равномерно: рабочие часы, ночные и смены в выходные у всех одинаковы.</value></data>
+  <data name="CalculationTechnicalTimeFormat" xml:space="preserve"><value>Время расчёта: {0:F2} с</value></data>
+  <data name="CalculationTechnicalViolationsFormat" xml:space="preserve"><value>Нарушения обязательных ограничений: {0}</value></data>
+  <data name="CalculationTimeLineFormat" xml:space="preserve"><value>Расчёт занял {0:F2} с.</value></data>
+  <data name="CalculationTechnicalBoundFormat" xml:space="preserve"><value>Нижняя граница: {0}</value></data>
+  <data name="CalculationTechnicalErrorFormat" xml:space="preserve"><value>Сообщение ошибки: {0}</value></data>
+  <data name="CalculationTechnicalDetailsHeader" xml:space="preserve"><value>Технические данные расчёта</value></data>
+  <data name="CalculationTechnicalStatusFormat" xml:space="preserve"><value>Статус решателя: {0}</value></data>
+  <data name="CalculationFairnessUnevenFormat" xml:space="preserve"><value>Разница между сотрудниками: рабочие часы {0}, ночные {1}, смены в выходные {2} дн.</value></data>
+  <data name="AiCommandExampleShiftFormat" xml:space="preserve"><value>Поставь смену: {0}, {1}, с 9:00 до 18:00</value></data>
+  <data name="AiCommandExampleRecalcFormat" xml:space="preserve"><value>Пересчитай смены: {0}, {1}</value></data>
+  <data name="AiCommandRosterListTitle" xml:space="preserve"><value>Сотрудники и доступность</value></data>
+  <data name="AiCommandExampleHoursFormat" xml:space="preserve"><value>Для {0}: не более 150 часов, отдых не менее 10 часов</value></data>
+  <data name="AiCommandExamplesHint" xml:space="preserve"><value>Нажмите на пример, чтобы подставить его в поле.</value></data>
+  <data name="AiCommandRosterSummaryFormat" xml:space="preserve"><value>Сотрудников в версии: {0}. {1}</value></data>
+  <data name="AiCommandMissingEmployeeHint" xml:space="preserve"><value>Если нужного сотрудника нет, добавьте его в «Сотрудники месяца…» и повторите команду.</value></data>
+  <data name="ButtonClearConfirm" xml:space="preserve"><value>Очистить</value></data>
+  <data name="ButtonClearAssignments" xml:space="preserve"><value>Очистить все смены</value></data>
+  <data name="ClearAssignmentsTitle" xml:space="preserve"><value>Очистить все смены</value></data>
+  <data name="StatusAssignmentsCleared" xml:space="preserve"><value>Все смены и отметки удалены.</value></data>
+  <data name="ClearAssignmentsMessage" xml:space="preserve"><value>Удалить все смены и отметки в таблице? График станет пустым.</value></data>
+  <data name="ClearAssignmentsActiveMessage" xml:space="preserve"><value>Создать черновик с пустыми сменами? Действующий график останется без изменений, пока вы не утвердите черновик.</value></data>
+  <data name="StatusAssignmentsClearedDraft" xml:space="preserve"><value>Создан новый черновик с пустыми сменами. Действующий график не изменился.</value></data>
+  <data name="StatusSettingsSavedInNewDraft" xml:space="preserve"><value>Настройки сохранены в новом черновике. Действующий график не изменится до утверждения.</value></data>
+  <data name="StatusEditCreatedDraft" xml:space="preserve"><value>Создан черновик с правкой. Действующий график не изменится до утверждения.</value></data>
+  <data name="SettingsChangeCreatesDraft" xml:space="preserve"><value>• Для действующего графика сохранится новый черновик: изменения вступят в силу после утверждения.</value></data>
+  <data name="GroupCalculationReportHint" xml:space="preserve"><value>Сохранённый результат последнего расчёта этой версии.</value></data>
+  <data name="DocumentInfoCopyFailedFormat" xml:space="preserve"><value>Не удалось скопировать путь: {0}</value></data>
+  <data name="DocumentInfoPathCopied" xml:space="preserve"><value>Путь скопирован в буфер обмена.</value></data>
+  <data name="DocumentInfoCopyPath" xml:space="preserve"><value>Копировать путь</value></data>
+  <data name="DocumentInfoWindowTitle" xml:space="preserve"><value>О документе</value></data>
+  <data name="DocumentInfoPathLabel" xml:space="preserve"><value>Файл</value></data>
+  <data name="DocumentInfoStateLabel" xml:space="preserve"><value>Состояние</value></data>
+  <data name="DocumentInfoSizeKilobytesFormat" xml:space="preserve"><value>{0} КБ</value></data>
+  <data name="DocumentInfoSizeLabel" xml:space="preserve"><value>Размер файла</value></data>
+  <data name="DocumentInfoSizeMegabytesFormat" xml:space="preserve"><value>{0} МБ</value></data>
+  <data name="DocumentInfoSizeBytesFormat" xml:space="preserve"><value>{0} Б</value></data>
+  <data name="DocumentInfoOrganizationLabel" xml:space="preserve"><value>Организация</value></data>
+  <data name="AboutDescription" xml:space="preserve"><value>Планировщик графиков работы с локальной моделью ИИ и расчётом OR-Tools CP-SAT.</value></data>
+  <data name="AboutCopyright" xml:space="preserve"><value>© 2026 Yegor Pelykh</value></data>
+  <data name="AboutOsLabel" xml:space="preserve"><value>Операционная система</value></data>
+  <data name="AboutModelLabel" xml:space="preserve"><value>ИИ-модель</value></data>
+  <data name="AboutRuntimeLabel" xml:space="preserve"><value>Среда выполнения</value></data>
+  <data name="CommandAbout" xml:space="preserve"><value>О программе</value></data>
+  <data name="AboutVersionLabel" xml:space="preserve"><value>Версия программы</value></data>
+  <data name="AboutVersionFormat" xml:space="preserve"><value>Версия {0}</value></data>
+  <data name="AboutDataFolderLabel" xml:space="preserve"><value>Папка данных</value></data>
+  <data name="AboutWindowTitle" xml:space="preserve"><value>О программе</value></data>
+  <data name="AboutArchitectureLabel" xml:space="preserve"><value>Архитектура</value></data>
+  <data name="ButtonDelete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="DeleteLastDraftMessage" xml:space="preserve"><value>Удалить черновик? В этом месяце больше нет других версий, поэтому месяц будет удалён из документа. Его можно будет создать заново.</value></data>
+  <data name="StatusLastDraftDeleted" xml:space="preserve"><value>Черновик удалён, месяц можно создать заново.</value></data>
+  <data name="DeleteLastDraftTitle" xml:space="preserve"><value>Удалить черновик</value></data>
+  <data name="MenuUndo" xml:space="preserve"><value>Отменить</value></data>
+  <data name="MenuCut" xml:space="preserve"><value>Вырезать</value></data>
+  <data name="MenuSelectAll" xml:space="preserve"><value>Выделить всё</value></data>
+  <data name="MenuCopy" xml:space="preserve"><value>Копировать</value></data>
+  <data name="MenuRedo" xml:space="preserve"><value>Повторить</value></data>
+  <data name="MenuDelete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="MenuPaste" xml:space="preserve"><value>Вставить</value></data>
+  <data name="ColorPickerPaletteLabel" xml:space="preserve"><value>Палитра</value></data>
+  <data name="ColorPickerOriginalFormat" xml:space="preserve"><value>Исходный цвет: {0}</value></data>
+  <data name="ColorPickerHexLabel" xml:space="preserve"><value>HEX-код</value></data>
+  <data name="ColorPickerChannelsLabel" xml:space="preserve"><value>Каналы RGB</value></data>
+  <data name="LoadingCreateDocumentTitle" xml:space="preserve"><value>Создание документа…</value></data>
+  <data name="LoadingDocumentSubtitle" xml:space="preserve"><value>Подождите, идёт подготовка данных.</value></data>
+  <data name="LoadingOpenDocumentTitle" xml:space="preserve"><value>Открытие документа…</value></data>
+  <data name="AiHelpTitle" xml:space="preserve"><value>Что можно написать</value></data>
+  <data name="AiGenerationExampleVacationFormat" xml:space="preserve"><value>{0}: отпуск с 5 по 6 число.</value></data>
+  <data name="AiGenerationExampleTitle" xml:space="preserve"><value>Пример описания</value></data>
+  <data name="AiGenerationExampleCycleFormat" xml:space="preserve"><value>{0} работает 2 через 2 с 1 числа.</value></data>
+  <data name="AiGenerationExamplePreferenceFormat" xml:space="preserve"><value>{0} просит не ставить смену 10 числа.</value></data>
+  <data name="AiGenerationExampleHint" xml:space="preserve"><value>Нажмите, чтобы вставить пример в поле.</value></data>
+  <data name="AiGenerationExampleTogetherFormat" xml:space="preserve"><value>{0} и {1} не работают вместе.</value></data>
+  <data name="AiGenerationExampleWeekdaySingle" xml:space="preserve"><value>По будням с 9:00 до 18:00, минимум 1, максимум 1.</value></data>
+  <data name="AiGenerationExampleConsecutive" xml:space="preserve"><value>Не больше 5 рабочих дней подряд.</value></data>
+  <data name="AiGenerationExampleLimits" xml:space="preserve"><value>Не больше 160 часов в месяц.</value></data>
+  <data name="AiGenerationExampleDailyRange" xml:space="preserve"><value>Ежедневно с 9:00 до 18:00, минимум 1, максимум 2.</value></data>
+  <data name="AiGenerationExampleRest" xml:space="preserve"><value>Отдых между сменами не меньше 12 часов.</value></data>
+  <data name="AiCommandRulesConsequenceDraft" xml:space="preserve"><value>Условия и потребность изменятся, черновик будет пересчитан.</value></data>
+  <data name="RegenerationIntroDraft" xml:space="preserve"><value>Расчёт обновит смены в этом черновике. Номер версии не изменится.</value></data>
+  <data name="AiCommandRulesConfirmMessageDraftFormat" xml:space="preserve"><value>Условия и потребность будут изменены в этом черновике и пересчитаны: {0}.
+После утверждения условия станут шаблоном для новых пустых месяцев.
+Подтвердить?</value></data>
+  <data name="AiCommandRegenerationConsequenceDraft" xml:space="preserve"><value>Выбранная область будет пересчитана в этом черновике.</value></data>
+  <data name="AiCommandRegenConfirmMessageDraftFormat" xml:space="preserve"><value>Выбранная область будет пересчитана в этом черновике: {0}.
+Продолжить?</value></data>
+  <data name="GroupCalculationDraftHint" xml:space="preserve"><value>Пересчитает смены в этом черновике. Номер версии не изменится.</value></data>
+  <data name="VersionDraftWithReportExplanation" xml:space="preserve"><value>Черновик с готовым расчётом. Проверьте смены и отчёт, затем утвердите график.</value></data>
+  <data name="NextStepDraftCalculated" xml:space="preserve"><value>Проверьте смены, конфликты и «Результат расчёта…». Если всё подходит, нажмите «Утвердить график». Если нет, исправьте данные, пересчитайте график или отклоните черновик. Версии можно сравнить, а описание открыть в любой момент.</value></data>
+  <data name="CompareChangesCountFormat" xml:space="preserve"><value>Изменений: {0}</value></data>
+  <data name="CompareSwapTooltip" xml:space="preserve"><value>Поменять версии местами</value></data>
+  <data name="CompareLoading" xml:space="preserve"><value>Загружаем сравнение…</value></data>
+  <data name="CalculationResultOpenPlanningSettings" xml:space="preserve"><value>Условия расчёта…</value></data>
+  <data name="CalculationResultOpenPeriodSettings" xml:space="preserve"><value>Сотрудники месяца…</value></data>
+  <data name="CalculationResultFixHint" xml:space="preserve"><value>Изменить условия можно в разделах «Условия расчёта…» и «Сотрудники месяца…».</value></data>
+  <data name="FailureAnalysisTitle" xml:space="preserve"><value>Разбор с помощью ИИ</value></data>
+  <data name="FailureAnalysisIntro" xml:space="preserve"><value>Локальная модель разберёт причины неудачи и предложит варианты исправления. Она только советует и не меняет данные.</value></data>
+  <data name="FailureAnalysisButtonAnalyze" xml:space="preserve"><value>Разобрать с помощью ИИ</value></data>
+  <data name="FailureAnalysisButtonRepeat" xml:space="preserve"><value>Повторить разбор</value></data>
+  <data name="FailureAnalysisAnalyzing" xml:space="preserve"><value>Модель анализирует расчёт…</value></data>
+  <data name="FailureAnalysisCancelling" xml:space="preserve"><value>Отмена…</value></data>
+  <data name="FailureAnalysisCancelled" xml:space="preserve"><value>Анализ отменён.</value></data>
+  <data name="FailureAnalysisReady" xml:space="preserve"><value>Разбор готов.</value></data>
+  <data name="FailureAnalysisFailedFormat" xml:space="preserve"><value>Не удалось получить разбор от модели: {0}. Отчёт решателя остаётся доступным.</value></data>
+  <data name="FailureAnalysisCausesTitle" xml:space="preserve"><value>Вероятные причины</value></data>
+  <data name="FailureAnalysisSuggestionsTitle" xml:space="preserve"><value>Как исправить</value></data>
+  <data name="FailureAnalysisRecommendedBadge" xml:space="preserve"><value>Рекомендуется</value></data>
+  <data name="FailureAnalysisDisclaimer" xml:space="preserve"><value>Разбор построен моделью по фактическим данным расчёта и может быть неточным. Проверяйте рекомендации перед изменением условий.</value></data>
+  <data name="FailureAnalysisOpenButton" xml:space="preserve"><value>Подробный разбор и советы…</value></data>
+  <data name="AiCommandEditsWillApply" xml:space="preserve"><value>Правки расписания из описания также будут применены.</value></data>
+  <data name="AiCommandScheduleUnchanged" xml:space="preserve"><value>Назначения не изменились: текущие условия уже выполнялись или описание не изменило условия расчёта.</value></data>
+  <data name="AiCommandDoneUnchangedTitle" xml:space="preserve"><value>Расчёт выполнен, назначения не изменились</value></data>
+  <data name="AiCommandDoneCancelledWithEdits" xml:space="preserve"><value>Расчёт отменён: изменения расписания или условий применены, но новый вариант графика не создан.</value></data>
+  <data name="AiCommandDoneFailedWithEdits" xml:space="preserve"><value>Расчёт не создал вариант графика: изменения расписания или условий применены. Проверьте условия и попробуйте снова.</value></data>
+  <data name="StatusCalculationUnchanged" xml:space="preserve"><value>Расчёт выполнен, но назначения не изменились.</value></data>
+  <data name="AiChangeCycleFormat" xml:space="preserve"><value>цикл: {0} - {1} рабочих / {2} выходных, начало {3}</value></data>
+  <data name="AiChangePositionFormat" xml:space="preserve"><value>требование по должности «{0}»: минимум {1} сотрудников одновременно</value></data>
+  <data name="AiChangePositionRemovedFormat" xml:space="preserve"><value>требование по должности «{0}» удалено</value></data>
+  <data name="AiChangeJointFormat" xml:space="preserve"><value>совместное правило: {0} / {1} - {2} ({3})</value></data>
+  <data name="AiCommandExampleDailyHoursFormat" xml:space="preserve"><value>Для {0}: смена не меньше 8 и не больше 12 часов в сутки</value></data>
+  <data name="AiCommandExampleDailyHoursEffect" xml:space="preserve"><value>Добавит ограничение часов на сотрудника за сутки и пересчитает график. Для действующего графика создастся новый черновик.</value></data>
+  <data name="PlanningNightTitle" xml:space="preserve"><value>Ночное время</value></data>
+  <data name="PlanningNightStart" xml:space="preserve"><value>Начало ночного времени</value></data>
+  <data name="PlanningNightEnd" xml:space="preserve"><value>Конец ночного времени</value></data>
+  <data name="PlanningNightHint" xml:space="preserve"><value>Обычно менять не нужно. По умолчанию ночное время с 22:00 до 06:00.</value></data>
+  <data name="PlanningErrorInvalidNightWindow" xml:space="preserve"><value>Проверьте ночное время: начало и конец должны быть кратны 30 минутам и не совпадать.</value></data>
+  <data name="AiClarifyInvalidNightWindowTitle" xml:space="preserve"><value>Не подходит ночное время</value></data>
+  <data name="AiClarifyInvalidNightWindowDetail" xml:space="preserve"><value>Укажите начало и конец ночного времени с шагом 30 минут; они не должны совпадать.</value></data>
+  <data name="AiClarifyInvalidNightWindowAction" xml:space="preserve"><value>Исправьте ночное время в формате ЧЧ:ММ, например 22:00 и 06:00, или уберите его из описания.</value></data>
+  <data name="AiChangeNightWindowFormat" xml:space="preserve"><value>ночное время: {0}-{1} → {2}-{3}</value></data>
+  <data name="AiSummaryNightWindowFormat" xml:space="preserve"><value>Ночное время: {0}-{1}</value></data>
+  <data name="PlanningPriorityWeightsHint" xml:space="preserve"><value>Чем больше вес, тем важнее расчёт считает правило с этим приоритетом. Обязательные правила всегда жёсткие и от весов не зависят. Целые числа от 1 до 1000; по умолчанию 100, 10 и 1.</value></data>
+  <data name="PlanningFairnessWeightsHint" xml:space="preserve"><value>Веса показывают, насколько расчёт должен стремиться к каждому результату. 0 отключает критерий. Целые числа от 0 до 1000; по умолчанию 10, 5, 5, 1 и 1.</value></data>
+  <data name="PlanningTimeLimitTitle" xml:space="preserve"><value>Время на расчёт</value></data>
+  <data name="PlanningTimeLimitHint" xml:space="preserve"><value>От 5 до 600 секунд. По умолчанию 30 секунд. Больше времени - больше шансов найти удачный график, но дольше расчёт.</value></data>
+  <data name="PlanningPrefNotNeeded" xml:space="preserve"><value>Не требуется</value></data>
+  <data name="HomeRecentMissing" xml:space="preserve"><value>Файл не найден</value></data>
+  <data name="HomeRecentRemoveToolTip" xml:space="preserve"><value>Убрать из последних документов</value></data>
+  <data name="StatusRecentDocumentRemovedFormat" xml:space="preserve"><value>Документ «{0}» убран из последних.</value></data>
+  <data name="PlanningErrorExceptionDateOutsideFormat" xml:space="preserve"><value>Исключение {0}: дата {1} вне месяца {2}. Выберите дату внутри месяца.</value></data>
+  <data name="PlanningErrorCycleAnchorOutsideFormat" xml:space="preserve"><value>Цикл {0} ({1}): дата начала {2} вне месяца {3}. Выберите дату внутри месяца.</value></data>
+  <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Пожелание {0} ({1}): дата {2} вне месяца {3}. Выберите дату внутри месяца.</value></data>
+  <data name="AiErrorGenerationFailed" xml:space="preserve"><value>Модель вернула неполный или некорректный ответ. Повторите попытку или сократите текст.</value></data>
+  <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Нет данных</value></data>
+</root>

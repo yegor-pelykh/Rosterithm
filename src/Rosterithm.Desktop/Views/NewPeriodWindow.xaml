@@ -1,0 +1,48 @@
+<Window x:Class="Rosterithm.Desktop.Views.NewPeriodWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+        Title="{loc:Loc NewPeriodTitle}"
+        Width="420"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="{StaticResource PagePadding}">
+            <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc NewPeriodTitle}" />
+            <TextBlock Margin="0,8,0,0"
+                       Style="{StaticResource HintTextStyle}"
+                       Text="{loc:Loc NewPeriodAfterCreateHint}" />
+            <TextBlock Margin="0,16,0,6"
+                       Style="{StaticResource FieldLabelStyle}"
+                       Text="{loc:Loc PeriodMonthLabel}" />
+            <ComboBox DisplayMemberPath="DisplayName"
+                      ItemsSource="{Binding Months}"
+                      SelectedItem="{Binding SelectedMonth}" />
+            <TextBlock Margin="0,14,0,6"
+                       Style="{StaticResource FieldLabelStyle}"
+                       Text="{loc:Loc PeriodYearLabel}" />
+            <ComboBox ItemsSource="{Binding Years}" SelectedItem="{Binding SelectedYear}" />
+            <StackPanel Margin="{StaticResource FooterSpacing}"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                <Button MinWidth="100"
+                        Command="{Binding CancelCommand}"
+                        Content="{loc:Loc ButtonCancel}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button MinWidth="120"
+                        Margin="{StaticResource ButtonGap}"
+                        Command="{Binding SaveCommand}"
+                        Content="{loc:Loc ButtonCreate}"
+                        IsDefault="True"
+                        Style="{StaticResource PrimaryButtonStyle}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

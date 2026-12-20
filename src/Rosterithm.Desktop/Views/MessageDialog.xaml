@@ -1,0 +1,63 @@
+<Window x:Class="Rosterithm.Desktop.Views.MessageDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+        xmlns:views="clr-namespace:Rosterithm.Desktop.Views"
+        Title="Rosterithm"
+        MinWidth="360"
+        MaxWidth="640"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="{StaticResource FontSizeBody}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <views:ResultStatusIcon x:Name="StatusIcon"
+                                        Grid.Column="0"
+                                        Margin="0,0,12,0"
+                                        VerticalAlignment="Top" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="MessageText"
+                               MaxWidth="560"
+                               Margin="0,0,8,0"
+                               FontSize="{StaticResource FontSizeBody}"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               LineHeight="21"
+                               TextWrapping="Wrap" />
+                    <Expander x:Name="DetailsExpander"
+                              Margin="0,12,8,0"
+                              Header="{loc:Loc CalculationTechnicalDetailsHeader}"
+                              Style="{StaticResource DetailsExpanderStyle}"
+                              Visibility="Collapsed">
+                        <TextBlock x:Name="DetailsText"
+                                   FontSize="{StaticResource FontSizeCaption}"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   LineHeight="18"
+                                   TextWrapping="Wrap" />
+                    </Expander>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <StackPanel x:Name="ButtonsPanel"
+                    Grid.Row="1"
+                    Margin="{StaticResource FooterSpacing}"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal" />
+    </Grid>
+</Window>

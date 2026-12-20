@@ -1,0 +1,63 @@
+name: Feature request
+description: Suggest an improvement or a new capability for Rosterithm
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the scheduling problem and the workflow you expect. Concrete examples and clear scope help evaluate the idea.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-checks
+      options:
+        - label: I searched existing issues and did not find a similar request.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or limitation
+      description: What task is hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it work from the user's point of view?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Current workarounds or other designs you thought about.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Related area
+      multiple: true
+      options:
+        - Documents and saving
+        - Employees and periods
+        - Manual schedule grid
+        - Demand and rules
+        - Solver and calculation report
+        - Local model and AI interpretation
+        - Text commands
+        - Recalculation and versions
+        - Full description
+        - Appearance and themes
+        - Localization
+        - Installer or packaging
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Examples, mockups or links to similar tools. Do not include personal data.
