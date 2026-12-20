@@ -34,7 +34,7 @@ The page will be available at:
 
 `https://yegor-pelykh.github.io/Rosterithm/donate/`
 
-Put that URL in the repository's **Website** field if you want a direct link from the About section. The README and GitHub funding link point to `DONATE.md` instead, so they keep working even if Pages is disabled.
+Put that URL in the repository's **Website** field if you want a direct link from the About section. The README links to both this page and `DONATE.md`, while the GitHub funding link points to `DONATE.md` so the Sponsor button keeps working even if Pages is disabled.
 
 ## Changing an address later
 

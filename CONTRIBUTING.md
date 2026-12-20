@@ -112,6 +112,7 @@ The interface supports Russian (`ru`), Ukrainian (`uk`) and English (`en`). The 
 - Use an ASCII hyphen `-` instead of em dash or en dash. This rule applies to README, documentation, code comments and UI strings.
 - Keep commands copyable and specify PowerShell syntax where the repository uses PowerShell scripts.
 - Keep [README.md](README.md) updated when behavior or build steps change.
+- The static donation page lives in `docs/donate/` and is published at <https://yegor-pelykh.github.io/Rosterithm/donate/>. See [docs/donate/README.md](docs/donate/README.md) for publishing and QR code regeneration.
 - Do not edit [CHANGELOG.md](CHANGELOG.md) by hand. The release workflow regenerates it from Conventional Commits with `git-cliff` and uses the same entries for GitHub release notes.
 
 ## Commit messages

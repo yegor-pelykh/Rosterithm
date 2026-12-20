@@ -10,6 +10,8 @@ It is BSD-2-Clause-licensed. There are no ads, no telemetry, no "pro" tier, and 
 
 If Rosterithm saved you an afternoon - or a scheduling headache - you can send a few dollars in crypto. It is optional, one-time, and does not buy features, priority, or influence. Rosterithm stays free for everyone.
 
+Prefer a web page? The [donation page](https://yegor-pelykh.github.io/Rosterithm/donate/) has the same addresses with copy buttons and QR codes.
+
 ## What the money goes to
 
 I’m not going to pretend there are server bills. The money buys time:

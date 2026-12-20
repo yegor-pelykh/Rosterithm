@@ -235,7 +235,7 @@ See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for the full list, including supp
 
 ## Support the project
 
-Rosterithm is maintained by one person with no company, ads, paid tier or telemetry. If it saves you time, you can chip in with crypto. Donations are optional, one-time and do not buy features, priority or influence; Rosterithm stays free for everyone. See [Ways to donate, QR codes, and a few honest answers](DONATE.md) or the static [donation page](docs/donate/index.html). `.github/FUNDING.yml` points the GitHub Sponsor button to `DONATE.md`.
+Rosterithm is maintained by one person with no company, ads, paid tier or telemetry. If it saves you time, you can chip in with crypto. Donations are optional, one-time and do not buy features, priority or influence; Rosterithm stays free for everyone. See [Ways to donate, QR codes, and a few honest answers](DONATE.md), or open the [donation page](https://yegor-pelykh.github.io/Rosterithm/donate/) for the same addresses with copy buttons and QR codes. `.github/FUNDING.yml` points the GitHub Sponsor button to `DONATE.md`.
 
 Not planning to donate? A star, a bug report, or sharing the project helps too.
 
@@ -252,7 +252,7 @@ Bug reports, feature suggestions, documentation improvements and focused pull re
 | [Limitations](docs/LIMITATIONS.md) | Detailed scheduling, AI, text-command and packaging limitations |
 | [Changelog](CHANGELOG.md) | Release history generated from Conventional Commits |
 | [Third-Party Notices](THIRD_PARTY_NOTICES.md) | Dependency versions, licenses and upstream projects |
-| [Donation page](docs/donate/index.html) | Static crypto donation page with QR codes |
+| [Donation page](https://yegor-pelykh.github.io/Rosterithm/donate/) | Web page with crypto addresses, copy buttons and QR codes |
 | [Donation guide](docs/donate/README.md) | How the donation page is published and maintained, including QR code regeneration |
 
 ## License
