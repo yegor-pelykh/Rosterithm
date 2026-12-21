@@ -7,7 +7,7 @@
         MinWidth="480"
         MaxHeight="640"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -23,9 +23,9 @@
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal">
-            <Image Width="48"
-                   Height="48"
-                   Margin="0,0,14,0"
+            <Image Width="{StaticResource IconBadgeSizeLarge}"
+                   Height="{StaticResource IconBadgeSizeLarge}"
+                   Margin="{StaticResource SpacingRight14}"
                    VerticalAlignment="Center"
                    RenderOptions.BitmapScalingMode="HighQuality"
                    RenderOptions.EdgeMode="Unspecified"
@@ -35,7 +35,7 @@
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc AppTitle}" />
                 <TextBlock x:Name="VersionSubtitleText"
-                           Margin="0,2,0,0"
+                           Margin="{StaticResource SpacingTop2}"
                            Foreground="{DynamicResource SecondaryTextBrush}" />
             </StackPanel>
         </StackPanel>
@@ -48,7 +48,7 @@
                            Text="{loc:Loc AboutDescription}"
                            TextWrapping="Wrap" />
                 <Border Height="1"
-                        Margin="0,14,0,12"
+                        Margin="{StaticResource SpacingTop14Bottom12}"
                         Background="{DynamicResource BorderBrush}" />
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -66,60 +66,60 @@
 
                     <TextBlock Grid.Row="0"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc AboutVersionLabel}" />
                     <TextBlock x:Name="VersionTextBlock"
                                Grid.Row="0"
                                Grid.Column="1"
-                               Margin="0,0,0,8" />
+                               Margin="{StaticResource SpacingBottom8}" />
 
                     <TextBlock Grid.Row="1"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc AboutRuntimeLabel}" />
                     <TextBlock x:Name="RuntimeTextBlock"
                                Grid.Row="1"
                                Grid.Column="1"
-                               Margin="0,0,0,8"
+                               Margin="{StaticResource SpacingBottom8}"
                                TextWrapping="Wrap" />
 
                     <TextBlock Grid.Row="2"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc AboutOsLabel}" />
                     <TextBlock x:Name="OsTextBlock"
                                Grid.Row="2"
                                Grid.Column="1"
-                               Margin="0,0,0,8"
+                               Margin="{StaticResource SpacingBottom8}"
                                TextWrapping="Wrap" />
 
                     <TextBlock Grid.Row="3"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc AboutArchitectureLabel}" />
                     <TextBlock x:Name="ArchitectureTextBlock"
                                Grid.Row="3"
                                Grid.Column="1"
-                               Margin="0,0,0,8" />
+                               Margin="{StaticResource SpacingBottom8}" />
 
                     <TextBlock Grid.Row="4"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc AboutModelLabel}" />
                     <TextBlock x:Name="ModelTextBlock"
                                Grid.Row="4"
                                Grid.Column="1"
-                               Margin="0,0,0,8"
+                               Margin="{StaticResource SpacingBottom8}"
                                TextWrapping="Wrap" />
 
                     <TextBlock Grid.Row="5"
                                Grid.Column="0"
-                               Margin="0,0,12,0"
+                               Margin="{StaticResource SpacingRight12}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc AboutDataFolderLabel}" />
                     <TextBlock x:Name="DataFolderTextBlock"

@@ -10,7 +10,7 @@
         MinWidth="680"
         MinHeight="420"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -25,7 +25,7 @@
 
         <StackPanel>
             <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc DescriptionTitle}" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc DescriptionIntro}" />
             <TextBlock Margin="{StaticResource FieldSpacing}"
@@ -45,7 +45,7 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Margin="0,0,10,0"
+                            <TextBlock Margin="{StaticResource SpacingRight10}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc DescriptionLanguageLabel}" />
@@ -60,7 +60,7 @@
                         <TextBlock Margin="{StaticResource FieldSpacing}"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Text="{loc:Loc DescriptionModelSection}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Text="{Binding ModelStatusText}"
                                    TextWrapping="Wrap" />
                         <Button Margin="{StaticResource FieldSpacing}"
@@ -68,9 +68,9 @@
                                 Command="{Binding OpenModelSettingsCommand}"
                                 Style="{StaticResource SecondaryButtonStyle}">
                             <StackPanel Orientation="Horizontal">
-                                <views:AiIcon Width="16"
-                                              Height="16"
-                                              Margin="0,0,8,0"
+                                <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                              Height="{StaticResource IconSizeMedium}"
+                                              Margin="{StaticResource InlineSpacing}"
                                               VerticalAlignment="Center"
                                               Glyph="ModelSettings" />
                                 <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiButtonOpenSettings}" />
@@ -93,14 +93,14 @@
                             <StackPanel Grid.Column="1"
                                         VerticalAlignment="Center"
                                         Orientation="Horizontal">
-                                <Button Margin="0,0,4,0"
+                                <Button Margin="{StaticResource SpacingRight4}"
                                         AutomationProperties.Name="{loc:Loc DescriptionButtonCopy}"
                                         Command="{Binding CopyCommand}"
                                         Style="{StaticResource IconToolbarButtonStyle}"
                                         ToolTip="{loc:Loc DescriptionButtonCopy}">
-                                    <Viewbox Width="18" Height="18">
-                                        <Path Width="16"
-                                              Height="16"
+                                    <Viewbox Width="{StaticResource IconSizeLarge}" Height="{StaticResource IconSizeLarge}">
+                                        <Path Width="{StaticResource IconSizeMedium}"
+                                              Height="{StaticResource IconSizeMedium}"
                                               Data="M 5,5 H 14 V 14 H 5 Z M 2,11 V 2 H 11"
                                               Fill="Transparent"
                                               Stretch="Uniform"
@@ -108,17 +108,17 @@
                                               StrokeEndLineCap="Round"
                                               StrokeLineJoin="Round"
                                               StrokeStartLineCap="Round"
-                                              StrokeThickness="1.5" />
+                                              StrokeThickness="{StaticResource StrokeThicknessDefault}" />
                                     </Viewbox>
                                 </Button>
-                                <Button Margin="0,0,4,0"
+                                <Button Margin="{StaticResource SpacingRight4}"
                                         AutomationProperties.Name="{loc:Loc DescriptionButtonSaveFile}"
                                         Command="{Binding SaveToFileCommand}"
                                         Style="{StaticResource IconToolbarButtonStyle}"
                                         ToolTip="{loc:Loc DescriptionButtonSaveFile}">
-                                    <Viewbox Width="18" Height="18">
-                                        <Path Width="16"
-                                              Height="16"
+                                    <Viewbox Width="{StaticResource IconSizeLarge}" Height="{StaticResource IconSizeLarge}">
+                                        <Path Width="{StaticResource IconSizeMedium}"
+                                              Height="{StaticResource IconSizeMedium}"
                                               Data="M 8,2 V 10 M 4.5,6.5 L 8,10 L 11.5,6.5 M 2.5,13.5 H 13.5"
                                               Fill="Transparent"
                                               Stretch="Uniform"
@@ -126,12 +126,12 @@
                                               StrokeEndLineCap="Round"
                                               StrokeLineJoin="Round"
                                               StrokeStartLineCap="Round"
-                                              StrokeThickness="1.5" />
+                                              StrokeThickness="{StaticResource StrokeThicknessDefault}" />
                                     </Viewbox>
                                 </Button>
                                 <Border Width="1"
                                         Height="22"
-                                        Margin="6,0,8,0"
+                                        Margin="{StaticResource SpacingLeft6Right8}"
                                         VerticalAlignment="Center"
                                         Background="{DynamicResource BorderBrush}" />
                                 <Button MinWidth="110"
@@ -140,11 +140,11 @@
                                         Style="{StaticResource SecondaryButtonStyle}"
                                         Visibility="{Binding IsGenerating, Converter={StaticResource BoolToVis}}">
                                     <StackPanel Orientation="Horizontal">
-                                        <Viewbox Width="14"
-                                                 Height="14"
-                                                 Margin="0,0,7,0">
-                                            <Path Width="16"
-                                                  Height="16"
+                                        <Viewbox Width="{StaticResource IconSizeSmall}"
+                                                 Height="{StaticResource IconSizeSmall}"
+                                                 Margin="{StaticResource SpacingRight7}">
+                                            <Path Width="{StaticResource IconSizeMedium}"
+                                                  Height="{StaticResource IconSizeMedium}"
                                                   Data="M 4,4 H 12 V 12 H 4 Z"
                                                   Fill="Transparent"
                                                   Stretch="Uniform"
@@ -152,7 +152,7 @@
                                                   StrokeEndLineCap="Round"
                                                   StrokeLineJoin="Round"
                                                   StrokeStartLineCap="Round"
-                                                  StrokeThickness="1.6" />
+                                                  StrokeThickness="{StaticResource StrokeThicknessDefault}" />
                                         </Viewbox>
                                         <TextBlock VerticalAlignment="Center" Text="{loc:Loc DescriptionButtonStop}" />
                                     </StackPanel>
@@ -162,9 +162,9 @@
                                         Style="{StaticResource PrimaryButtonStyle}"
                                         Visibility="{Binding IsNotGenerating, Converter={StaticResource BoolToVis}}">
                                     <StackPanel Orientation="Horizontal">
-                                        <views:AiIcon Width="16"
-                                                      Height="16"
-                                                      Margin="0,0,8,0"
+                                        <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                                      Height="{StaticResource IconSizeMedium}"
+                                                      Margin="{StaticResource InlineSpacing}"
                                                       VerticalAlignment="Center"
                                                       Glyph="ComposeText"
                                                       SparkleBrush="{DynamicResource OnAccentTextBrush}" />
@@ -173,12 +173,12 @@
                                 </Button>
                             </StackPanel>
                         </Grid>
-                        <Border Margin="0,8,0,0"
-                                Padding="10,8"
+                        <Border Margin="{StaticResource SpacingTop8}"
+                                Padding="{StaticResource PaddingCompact}"
                                 Background="{DynamicResource PanelBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6"
+                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                CornerRadius="{StaticResource CornerRadiusMedium}"
                                 Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -188,9 +188,9 @@
                                 <Border Grid.Column="0"
                                         Width="20"
                                         Height="20"
-                                        Margin="0,1,8,0"
+                                        Margin="{StaticResource StatusIconMargin}"
                                         VerticalAlignment="Top"
-                                        CornerRadius="10">
+                                        CornerRadius="{StaticResource CornerRadiusCard}">
                                     <Border.Style>
                                         <Style TargetType="Border">
                                             <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
@@ -209,7 +209,7 @@
                                     </Border.Style>
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               FontSize="12"
+                                               FontSize="{StaticResource FontSizeCaption}"
                                                FontWeight="Bold"
                                                Foreground="{DynamicResource OnAccentTextBrush}"
                                                Text="{Binding StatusGlyph}" />
@@ -217,12 +217,12 @@
                                 <TextBlock Grid.Column="1"
                                            VerticalAlignment="Center"
                                            Foreground="{DynamicResource PrimaryTextBrush}"
-                                           LineHeight="19"
+                                           LineHeight="{StaticResource LineHeightBody}"
                                            Text="{Binding StatusText}"
                                            TextWrapping="Wrap" />
                             </Grid>
                         </Border>
-                        <TextBlock Margin="0,6,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop6}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc DescriptionFactualHint}" />
                         <TextBox Height="440"
@@ -230,7 +230,7 @@
                                  VerticalContentAlignment="Top"
                                  AcceptsReturn="True"
                                  Background="{DynamicResource WindowBackgroundBrush}"
-                                 BorderThickness="0"
+                                 BorderThickness="{StaticResource ThicknessZero}"
                                  IsReadOnly="True"
                                  Text="{Binding DescriptionText, Mode=OneWay}"
                                  TextWrapping="Wrap"

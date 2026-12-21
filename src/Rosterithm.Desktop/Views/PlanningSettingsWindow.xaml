@@ -8,7 +8,7 @@
         MinWidth="680"
         MinHeight="420"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -42,7 +42,7 @@
                             <MenuItem Command="{Binding PlacementTarget.DataContext.ExportSettingsCommand, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}" Header="{loc:Loc SettingsMenuExport}" />
                         </ContextMenu>
                     </Button.ContextMenu>
-                    <Canvas Width="16" Height="16">
+                    <Canvas Width="{StaticResource IconSizeMedium}" Height="{StaticResource IconSizeMedium}">
                         <Ellipse Canvas.Left="1.5"
                                  Canvas.Top="6.75"
                                  Width="2.5"
@@ -61,25 +61,25 @@
                     </Canvas>
                 </Button>
             </Grid>
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        FontSize="{StaticResource FontSizeEmphasis}"
                        FontWeight="SemiBold"
                        Text="{Binding PeriodTitle}" />
-            <TextBlock Margin="0,2,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop2}"
                        Foreground="{DynamicResource SecondaryTextBrush}"
                        Text="{Binding VersionSummaryText}" />
-            <TextBlock Margin="0,8,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop8}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc PlanningTopHint}" />
-            <Border Margin="0,8,0,0"
-                    Padding="10,6"
+            <Border Margin="{StaticResource SpacingTop8}"
+                    Padding="{StaticResource PaddingDenseTab}"
                     Background="{DynamicResource PanelBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="6">
+                    BorderThickness="{StaticResource BorderThicknessThin}"
+                    CornerRadius="{StaticResource CornerRadiusMedium}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc SettingsChangeBlockTitle}" />
-                    <TextBlock Margin="0,3,0,0"
+                    <TextBlock Margin="{StaticResource SpacingTop3}"
                                Text="{Binding ChangeNoticeText}"
                                TextWrapping="Wrap" />
                 </StackPanel>
@@ -92,14 +92,14 @@
             <TabItem Header="{loc:Loc PlanningTabDemand}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="{StaticResource DensePadding}">
-                        <Border Margin="0,0,0,12"
-                                Padding="10"
+                        <Border Margin="{StaticResource SpacingBottom12}"
+                                Padding="{StaticResource Padding10}"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="6">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock Style="{StaticResource HintTextStyle}" Text="{loc:Loc PlanningDemandHint}" />
                         </Border>
                         <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc PlanningWeekdaysTitle}" />
-                        <DataGrid Margin="0,8,0,0"
+                        <DataGrid Margin="{StaticResource SpacingTop8}"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   CanUserDeleteRows="False"
@@ -178,10 +178,10 @@
                             </DataGrid.Columns>
                         </DataGrid>
 
-                        <TextBlock Margin="0,18,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop18}"
                                    Style="{StaticResource SectionTitleStyle}"
                                    Text="{loc:Loc PlanningNightTitle}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc PlanningNightHint}" />
                         <Grid Margin="{StaticResource FieldSpacing}">
@@ -189,8 +189,8 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,12,0">
-                                <TextBlock Margin="0,0,0,6"
+                            <StackPanel Margin="{StaticResource SpacingRight12}">
+                                <TextBlock Margin="{StaticResource SpacingBottom6}"
                                            Style="{StaticResource FieldLabelStyle}"
                                            Text="{loc:Loc PlanningNightStart}" />
                                 <ComboBox DisplayMemberPath="DisplayText"
@@ -198,7 +198,7 @@
                                           SelectedItem="{Binding SelectedNightStart}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1">
-                                <TextBlock Margin="0,0,0,6"
+                                <TextBlock Margin="{StaticResource SpacingBottom6}"
                                            Style="{StaticResource FieldLabelStyle}"
                                            Text="{loc:Loc PlanningNightEnd}" />
                                 <ComboBox DisplayMemberPath="DisplayText"
@@ -210,10 +210,10 @@
                         <TextBlock Margin="{StaticResource CardSpacing}"
                                    Style="{StaticResource SectionTitleStyle}"
                                    Text="{loc:Loc PlanningPositionsTitle}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc PlanningPositionsHint}" />
-                        <DataGrid Margin="0,8,0,0"
+                        <DataGrid Margin="{StaticResource SpacingTop8}"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   CanUserDeleteRows="False"
@@ -245,7 +245,7 @@
                         <TextBlock Margin="{StaticResource CardSpacing}"
                                    Style="{StaticResource SectionTitleStyle}"
                                    Text="{loc:Loc PlanningExceptionsTitle}" />
-                        <DataGrid Margin="0,8,0,0"
+                        <DataGrid Margin="{StaticResource SpacingTop8}"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   CanUserDeleteRows="False"
@@ -328,7 +328,7 @@
                                 </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
-                        <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource SpacingTop8}" Orientation="Horizontal">
                             <Button Command="{Binding AddExceptionCommand}"
                                     Content="{loc:Loc PlanningAddException}"
                                     Style="{StaticResource SecondaryButtonStyle}" />
@@ -344,10 +344,10 @@
             <TabItem Header="{loc:Loc PlanningTabRules}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="{StaticResource DensePadding}">
-                        <Border Margin="0,0,0,12"
-                                Padding="10"
+                        <Border Margin="{StaticResource SpacingBottom12}"
+                                Padding="{StaticResource Padding10}"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="6">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock Style="{StaticResource HintTextStyle}" Text="{loc:Loc PlanningRulesHint}" />
                         </Border>
                         <Grid Margin="{StaticResource FieldSpacing}">
@@ -364,96 +364,96 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <TextBlock Margin="0,0,0,8"
+                            <TextBlock Margin="{StaticResource SpacingBottom8}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc PlanningMaxConsecutive}" />
                             <TextBox Grid.Column="1"
-                                     Margin="0,0,8,8"
+                                     Margin="{StaticResource SpacingRight8Bottom8}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MaxConsecutiveText, UpdateSourceTrigger=PropertyChanged}" />
                             <ComboBox Grid.Column="3"
-                                      Margin="0,0,0,8"
+                                      Margin="{StaticResource SpacingBottom8}"
                                       DisplayMemberPath="DisplayName"
                                       IsEnabled="{Binding HasMaxConsecutiveValue}"
                                       ItemsSource="{Binding PriorityOptions}"
                                       SelectedItem="{Binding SelectedMaxConsecutivePriority}" />
 
                             <TextBlock Grid.Row="1"
-                                       Margin="0,0,0,8"
+                                       Margin="{StaticResource SpacingBottom8}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc PlanningMinRest}" />
                             <TextBox Grid.Row="1"
                                      Grid.Column="1"
-                                     Margin="0,0,8,8"
+                                     Margin="{StaticResource SpacingRight8Bottom8}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MinRestValueText, UpdateSourceTrigger=PropertyChanged}" />
                             <ComboBox Grid.Row="1"
                                       Grid.Column="2"
-                                      Margin="0,0,8,8"
+                                      Margin="{StaticResource SpacingRight8Bottom8}"
                                       DisplayMemberPath="DisplayName"
                                       ItemsSource="{Binding RestUnitOptions}"
                                       SelectedItem="{Binding SelectedRestUnit}" />
                             <ComboBox Grid.Row="1"
                                       Grid.Column="3"
-                                      Margin="0,0,0,8"
+                                      Margin="{StaticResource SpacingBottom8}"
                                       DisplayMemberPath="DisplayName"
                                       IsEnabled="{Binding HasMinRestValue}"
                                       ItemsSource="{Binding PriorityOptions}"
                                       SelectedItem="{Binding SelectedMinRestPriority}" />
 
                             <TextBlock Grid.Row="2"
-                                       Margin="0,0,0,8"
+                                       Margin="{StaticResource SpacingBottom8}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc PlanningMinMaxHours}" />
                             <TextBox Grid.Row="2"
                                      Grid.Column="1"
-                                     Margin="0,0,8,8"
+                                     Margin="{StaticResource SpacingRight8Bottom8}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MinHoursText, UpdateSourceTrigger=PropertyChanged}"
                                      ToolTip="{loc:Loc PlanningMinHours}" />
                             <TextBox Grid.Row="2"
                                      Grid.Column="2"
-                                     Margin="0,0,8,8"
+                                     Margin="{StaticResource SpacingRight8Bottom8}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MaxHoursText, UpdateSourceTrigger=PropertyChanged}"
                                      ToolTip="{loc:Loc PlanningMaxHours}" />
                             <ComboBox Grid.Row="2"
                                       Grid.Column="3"
-                                      Margin="0,0,0,8"
+                                      Margin="{StaticResource SpacingBottom8}"
                                       DisplayMemberPath="DisplayName"
                                       IsEnabled="{Binding HasHoursValue}"
                                       ItemsSource="{Binding PriorityOptions}"
                                       SelectedItem="{Binding SelectedHoursPriority}" />
 
                             <TextBlock Grid.Row="3"
-                                       Margin="0,0,0,8"
+                                       Margin="{StaticResource SpacingBottom8}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc PlanningMinMaxDailyHours}" />
                             <TextBox Grid.Row="3"
                                      Grid.Column="1"
-                                     Margin="0,0,8,8"
+                                     Margin="{StaticResource SpacingRight8Bottom8}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MinDailyHoursText, UpdateSourceTrigger=PropertyChanged}"
                                      ToolTip="{loc:Loc PlanningMinDailyHours}" />
                             <TextBox Grid.Row="3"
                                      Grid.Column="2"
-                                     Margin="0,0,8,8"
+                                     Margin="{StaticResource SpacingRight8Bottom8}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MaxDailyHoursText, UpdateSourceTrigger=PropertyChanged}"
                                      ToolTip="{loc:Loc PlanningMaxDailyHours}" />
                             <ComboBox Grid.Row="3"
                                       Grid.Column="3"
-                                      Margin="0,0,0,8"
+                                      Margin="{StaticResource SpacingBottom8}"
                                       DisplayMemberPath="DisplayName"
                                       IsEnabled="{Binding HasDailyHoursValue}"
                                       ItemsSource="{Binding PriorityOptions}"
@@ -465,14 +465,14 @@
                                        Text="{loc:Loc PlanningMinMaxDays}" />
                             <TextBox Grid.Row="4"
                                      Grid.Column="1"
-                                     Margin="0,0,8,0"
+                                     Margin="{StaticResource InlineSpacing}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MinDaysText, UpdateSourceTrigger=PropertyChanged}"
                                      ToolTip="{loc:Loc PlanningMinDays}" />
                             <TextBox Grid.Row="4"
                                      Grid.Column="2"
-                                     Margin="0,0,8,0"
+                                     Margin="{StaticResource InlineSpacing}"
                                      Style="{StaticResource PlaceholderTextBoxStyle}"
                                      Tag="{loc:Loc PlanningPlaceholderNoLimit}"
                                      Text="{Binding MaxDaysText, UpdateSourceTrigger=PropertyChanged}"
@@ -488,10 +488,10 @@
                         <TextBlock Margin="{StaticResource CardSpacing}"
                                    Style="{StaticResource SectionTitleStyle}"
                                    Text="{loc:Loc PlanningCyclesTitle}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc PlanningCyclesHint}" />
-                        <DataGrid Margin="0,8,0,0"
+                        <DataGrid Margin="{StaticResource SpacingTop8}"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   CanUserDeleteRows="False"
@@ -515,7 +515,7 @@
                                                           ItemsSource="{Binding DataContext.Employees, RelativeSource={RelativeSource AncestorType=Window}}"
                                                           SelectedItem="{Binding Employee, UpdateSourceTrigger=PropertyChanged}"
                                                           Style="{StaticResource GridEditorComboBoxStyle}" />
-                                                <TextBlock Margin="10,0,30,0"
+                                                <TextBlock Margin="{StaticResource IndentedBlockMargin}"
                                                            VerticalAlignment="Center"
                                                            FontSize="{StaticResource FontSizeBody}"
                                                            Foreground="{DynamicResource SecondaryTextBrush}"
@@ -565,7 +565,7 @@
                                 </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
-                        <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource SpacingTop8}" Orientation="Horizontal">
                             <Button Command="{Binding AddCycleCommand}"
                                     Content="{loc:Loc PlanningAdd}"
                                     Style="{StaticResource SecondaryButtonStyle}" />
@@ -578,10 +578,10 @@
                         <TextBlock Margin="{StaticResource CardSpacing}"
                                    Style="{StaticResource SectionTitleStyle}"
                                    Text="{loc:Loc PlanningJointTitle}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc PlanningJointHint}" />
-                        <DataGrid Margin="0,8,0,0"
+                        <DataGrid Margin="{StaticResource SpacingTop8}"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   CanUserDeleteRows="False"
@@ -605,7 +605,7 @@
                                                           ItemsSource="{Binding DataContext.Employees, RelativeSource={RelativeSource AncestorType=Window}}"
                                                           SelectedItem="{Binding FirstEmployee, UpdateSourceTrigger=PropertyChanged}"
                                                           Style="{StaticResource GridEditorComboBoxStyle}" />
-                                                <TextBlock Margin="10,0,30,0"
+                                                <TextBlock Margin="{StaticResource IndentedBlockMargin}"
                                                            VerticalAlignment="Center"
                                                            FontSize="{StaticResource FontSizeBody}"
                                                            Foreground="{DynamicResource SecondaryTextBrush}"
@@ -637,7 +637,7 @@
                                                           ItemsSource="{Binding DataContext.Employees, RelativeSource={RelativeSource AncestorType=Window}}"
                                                           SelectedItem="{Binding SecondEmployee, UpdateSourceTrigger=PropertyChanged}"
                                                           Style="{StaticResource GridEditorComboBoxStyle}" />
-                                                <TextBlock Margin="10,0,30,0"
+                                                <TextBlock Margin="{StaticResource IndentedBlockMargin}"
                                                            VerticalAlignment="Center"
                                                            FontSize="{StaticResource FontSizeBody}"
                                                            Foreground="{DynamicResource SecondaryTextBrush}"
@@ -684,7 +684,7 @@
                                 </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
-                        <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource SpacingTop8}" Orientation="Horizontal">
                             <Button Command="{Binding AddJointRuleCommand}"
                                     Content="{loc:Loc PlanningAdd}"
                                     Style="{StaticResource SecondaryButtonStyle}" />
@@ -725,7 +725,7 @@
                                                           ItemsSource="{Binding DataContext.Employees, RelativeSource={RelativeSource AncestorType=Window}}"
                                                           SelectedItem="{Binding Employee, UpdateSourceTrigger=PropertyChanged}"
                                                           Style="{StaticResource GridEditorComboBoxStyle}" />
-                                                <TextBlock Margin="10,0,30,0"
+                                                <TextBlock Margin="{StaticResource IndentedBlockMargin}"
                                                            VerticalAlignment="Center"
                                                            FontSize="{StaticResource FontSizeBody}"
                                                            Foreground="{DynamicResource SecondaryTextBrush}"
@@ -775,7 +775,7 @@
                                                         </Style>
                                                     </DatePicker.Style>
                                                 </DatePicker>
-                                                <TextBlock Margin="10,0"
+                                                <TextBlock Margin="{StaticResource SpacingHorizontal10}"
                                                            VerticalAlignment="Center"
                                                            FontSize="{StaticResource FontSizeCaption}"
                                                            Foreground="{DynamicResource SecondaryTextBrush}"
@@ -816,7 +816,7 @@
                                                         </Style>
                                                     </ComboBox.Style>
                                                 </ComboBox>
-                                                <TextBlock Margin="10,0"
+                                                <TextBlock Margin="{StaticResource SpacingHorizontal10}"
                                                            VerticalAlignment="Center"
                                                            FontSize="{StaticResource FontSizeCaption}"
                                                            Foreground="{DynamicResource SecondaryTextBrush}"
@@ -852,7 +852,7 @@
                                 </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
-                        <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource SpacingTop8}" Orientation="Horizontal">
                             <Button Command="{Binding AddPreferenceCommand}"
                                     Content="{loc:Loc PlanningAdd}"
                                     Style="{StaticResource SecondaryButtonStyle}" />
@@ -868,22 +868,22 @@
             <TabItem Header="{loc:Loc PlanningTabCriteria}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="{StaticResource DensePadding}">
-                        <Border Margin="0,0,0,12"
-                                Padding="10"
+                        <Border Margin="{StaticResource SpacingBottom12}"
+                                Padding="{StaticResource Padding10}"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="6">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock Style="{StaticResource HintTextStyle}" Text="{loc:Loc PlanningCriteriaHint}" />
                         </Border>
 
-                        <Border Margin="0,0,0,12"
-                                Padding="12"
+                        <Border Margin="{StaticResource SpacingBottom12}"
+                                Padding="{StaticResource DensePadding}"
                                 Background="{DynamicResource PanelBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
+                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc PlanningPriorityWeights}" />
-                                <TextBlock Margin="0,4,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop4}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{loc:Loc PlanningPriorityWeightsHint}" />
                                 <Grid Margin="{StaticResource FieldSpacing}">
@@ -892,8 +892,8 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Margin="0,0,0,4"
+                                    <StackPanel Margin="{StaticResource SpacingRight12}">
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningWeightHigh}"
                                                    TextWrapping="Wrap" />
@@ -901,8 +901,8 @@
                                                  HorizontalAlignment="Left"
                                                  Text="{Binding PriorityHighText, UpdateSourceTrigger=PropertyChanged}" />
                                     </StackPanel>
-                                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
-                                        <TextBlock Margin="0,0,0,4"
+                                    <StackPanel Grid.Column="1" Margin="{StaticResource SpacingRight12}">
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningWeightMedium}"
                                                    TextWrapping="Wrap" />
@@ -911,7 +911,7 @@
                                                  Text="{Binding PriorityMediumText, UpdateSourceTrigger=PropertyChanged}" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="2">
-                                        <TextBlock Margin="0,0,0,4"
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningWeightLow}"
                                                    TextWrapping="Wrap" />
@@ -923,15 +923,15 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Margin="0,0,0,12"
-                                Padding="12"
+                        <Border Margin="{StaticResource SpacingBottom12}"
+                                Padding="{StaticResource DensePadding}"
                                 Background="{DynamicResource PanelBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
+                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc PlanningFairnessWeights}" />
-                                <TextBlock Margin="0,4,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop4}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{loc:Loc PlanningFairnessWeightsHint}" />
                                 <Grid Margin="{StaticResource FieldSpacing}">
@@ -944,8 +944,8 @@
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
-                                    <StackPanel Margin="0,0,12,12">
-                                        <TextBlock Margin="0,0,0,4"
+                                    <StackPanel Margin="{StaticResource SpacingRight12Bottom12}">
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningFairHours}"
                                                    TextWrapping="Wrap" />
@@ -953,8 +953,8 @@
                                                  HorizontalAlignment="Left"
                                                  Text="{Binding FairHoursText, UpdateSourceTrigger=PropertyChanged}" />
                                     </StackPanel>
-                                    <StackPanel Grid.Column="1" Margin="0,0,12,12">
-                                        <TextBlock Margin="0,0,0,4"
+                                    <StackPanel Grid.Column="1" Margin="{StaticResource SpacingRight12Bottom12}">
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningFairNight}"
                                                    TextWrapping="Wrap" />
@@ -962,8 +962,8 @@
                                                  HorizontalAlignment="Left"
                                                  Text="{Binding FairNightText, UpdateSourceTrigger=PropertyChanged}" />
                                     </StackPanel>
-                                    <StackPanel Grid.Column="2" Margin="0,0,0,12">
-                                        <TextBlock Margin="0,0,0,4"
+                                    <StackPanel Grid.Column="2" Margin="{StaticResource SpacingBottom12}">
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningFairWeekend}"
                                                    TextWrapping="Wrap" />
@@ -971,8 +971,8 @@
                                                  HorizontalAlignment="Left"
                                                  Text="{Binding FairWeekendText, UpdateSourceTrigger=PropertyChanged}" />
                                     </StackPanel>
-                                    <StackPanel Grid.Row="1" Margin="0,0,12,0">
-                                        <TextBlock Margin="0,0,0,4"
+                                    <StackPanel Grid.Row="1" Margin="{StaticResource SpacingRight12}">
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningFairTotal}"
                                                    TextWrapping="Wrap" />
@@ -982,8 +982,8 @@
                                     </StackPanel>
                                     <StackPanel Grid.Row="1"
                                                 Grid.Column="1"
-                                                Margin="0,0,12,0">
-                                        <TextBlock Margin="0,0,0,4"
+                                                Margin="{StaticResource SpacingRight12}">
+                                        <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                    Style="{StaticResource FieldLabelStyle}"
                                                    Text="{loc:Loc PlanningFairChanges}"
                                                    TextWrapping="Wrap" />
@@ -995,18 +995,18 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Padding="12"
+                        <Border Padding="{StaticResource DensePadding}"
                                 Background="{DynamicResource PanelBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="6">
+                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc PlanningTimeLimitTitle}" />
-                                <TextBlock Margin="0,4,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop4}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{loc:Loc PlanningTimeLimitHint}" />
                                 <StackPanel Margin="{StaticResource FieldSpacing}">
-                                    <TextBlock Margin="0,0,0,4"
+                                    <TextBlock Margin="{StaticResource SpacingBottom4}"
                                                Style="{StaticResource FieldLabelStyle}"
                                                Text="{loc:Loc PlanningTimeLimit}" />
                                     <TextBox Width="140"

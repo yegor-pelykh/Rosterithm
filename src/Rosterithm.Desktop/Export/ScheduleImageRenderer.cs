@@ -39,18 +39,20 @@ public static class ScheduleImageRenderer
     private const double MinBodyFontPoints = 6.0;
 
     private static readonly Typeface RegularTypeface = new(
-        new FontFamily("Segoe UI"),
+        new FontFamily(AppTypography.DefaultFontFamily),
         FontStyles.Normal,
         FontWeights.Normal,
         FontStretches.Normal
     );
 
     private static readonly Typeface BoldTypeface = new(
-        new FontFamily("Segoe UI"),
+        new FontFamily(AppTypography.DefaultFontFamily),
         FontStyles.Normal,
         FontWeights.SemiBold,
         FontStretches.Normal
     );
+
+    private static readonly Brush TextMeasureBrush = ParseBrush(AppColors.LightPrimaryText);
 
     public static ScheduleImageLayoutInfo Estimate(ScheduleExportDocument document, ExportPaperSize paperSize)
     {
@@ -94,7 +96,7 @@ public static class ScheduleImageRenderer
         var pixelHeight = (int)Math.Round(layout.ContentHeight * Dpi / DipPerInch);
         var pixelsPerDip = Dpi / DipPerInch;
 
-        var white = AppThemeService.CreateBrush(Colors.White);
+        var pageBrush = ParseBrush(AppColors.LightSurface);
         var titleBrush = ParseBrush(document.PrimaryText);
         var headerBrush = ParseBrush(document.HeaderBackground);
         var weekendHeaderBrush = ParseBrush(document.HeaderWeekendBackground);
@@ -112,7 +114,7 @@ public static class ScheduleImageRenderer
         var visual = new DrawingVisual();
         using (var dc = visual.RenderOpen())
         {
-            dc.DrawRectangle(white, null, new Rect(-2, -2, pageWidth + 4, layout.ContentHeight + 4));
+            dc.DrawRectangle(pageBrush, null, new Rect(-2, -2, pageWidth + 4, layout.ContentHeight + 4));
             dc.DrawText(titleText, new Point(layout.Margin, layout.Margin));
 
             dc.PushTransform(new TranslateTransform(layout.GridLeft, layout.GridTop));
@@ -605,7 +607,7 @@ public static class ScheduleImageRenderer
             FlowDirection.LeftToRight,
             typeface,
             fontSize,
-            Brushes.Black,
+            TextMeasureBrush,
             pixelsPerDip
         );
         return Math.Max(formatted.Width, formatted.WidthIncludingTrailingWhitespace);
@@ -619,7 +621,7 @@ public static class ScheduleImageRenderer
             FlowDirection.LeftToRight,
             bold ? BoldTypeface : typeface,
             fontSize,
-            Brushes.Black,
+            TextMeasureBrush,
             pixelsPerDip
         );
         return formatted.Height;
@@ -627,7 +629,15 @@ public static class ScheduleImageRenderer
 
     private static Brush ParseBrush(string? hex)
     {
-        return AppThemeService.TryParseColor(hex, out var color) ? AppThemeService.CreateBrush(color) : Brushes.Black;
+        if (
+            !AppThemeService.TryParseColor(hex, out var color)
+            && !AppThemeService.TryParseColor(AppColors.LightPrimaryText, out color)
+        )
+        {
+            return Brushes.Transparent;
+        }
+
+        return AppThemeService.CreateBrush(color);
     }
 
     private static double GetPageWidthDip(ExportPaperSize paperSize)

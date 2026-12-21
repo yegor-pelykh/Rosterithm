@@ -8,7 +8,7 @@
         MinWidth="640"
         MinHeight="460"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -31,18 +31,18 @@
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc SettingsLanguage}" />
                         <ComboBox MinWidth="220"
                                   MaxWidth="280"
-                                  Margin="0,6,0,0"
+                                  Margin="{StaticResource SpacingTop6}"
                                   HorizontalAlignment="Left"
                                   DisplayMemberPath="DisplayName"
                                   ItemsSource="{Binding Languages}"
                                   SelectedItem="{Binding SelectedLanguage}" />
 
                         <Border Height="1"
-                                Margin="0,16"
+                                Margin="{StaticResource SpacingVertical16}"
                                 Background="{DynamicResource BorderBrush}" />
 
                         <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc SettingsHardwareSection}" />
-                        <TextBlock Margin="0,8,0,12"
+                        <TextBlock Margin="{StaticResource SpacingTop8Bottom12}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{Binding HardwareSummary}" />
 
@@ -57,33 +57,33 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <TextBlock Margin="0,0,12,10"
+                            <TextBlock Margin="{StaticResource SpacingRight12Bottom10}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc SettingsContextSize}" />
                             <ComboBox Grid.Row="0"
                                       Grid.Column="1"
                                       MinWidth="180"
-                                      Margin="0,0,0,10"
+                                      Margin="{StaticResource SpacingBottom10}"
                                       HorizontalAlignment="Left"
                                       ItemsSource="{Binding ContextSizes}"
                                       SelectedItem="{Binding SelectedContextSize}" />
 
                             <TextBlock Grid.Row="1"
-                                       Margin="0,0,12,10"
+                                       Margin="{StaticResource SpacingRight12Bottom10}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc SettingsThreads}" />
                             <ComboBox Grid.Row="1"
                                       Grid.Column="1"
                                       MinWidth="180"
-                                      Margin="0,0,0,10"
+                                      Margin="{StaticResource SpacingBottom10}"
                                       HorizontalAlignment="Left"
                                       ItemsSource="{Binding ThreadChoices}"
                                       SelectedItem="{Binding SelectedThreads}" />
 
                             <TextBlock Grid.Row="2"
-                                       Margin="0,0,12,0"
+                                       Margin="{StaticResource SpacingRight12}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc SettingsBackend}" />
@@ -103,42 +103,42 @@
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="{StaticResource CardPadding}">
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc SettingsModelPath}" />
-                        <TextBox Margin="0,6,0,0"
+                        <TextBox Margin="{StaticResource SpacingTop6}"
                                  VerticalContentAlignment="Center"
                                  Text="{Binding ModelPath, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Margin="0,8,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop8}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc SettingsModelHint}" />
-                        <WrapPanel Margin="0,8,0,0">
-                            <Button Margin="0,0,8,8"
+                        <WrapPanel Margin="{StaticResource SpacingTop8}">
+                            <Button Margin="{StaticResource SpacingRight8Bottom8}"
                                     Command="{Binding BrowseModelCommand}"
                                     Content="{loc:Loc ButtonBrowse}"
                                     Style="{StaticResource SecondaryButtonStyle}" />
-                            <Button Margin="0,0,8,8"
+                            <Button Margin="{StaticResource SpacingRight8Bottom8}"
                                     Command="{Binding DownloadModelCommand}"
                                     Content="{loc:Loc SettingsModelDownload}"
                                     Style="{StaticResource SecondaryButtonStyle}" />
-                            <Button Margin="0,0,8,8"
+                            <Button Margin="{StaticResource SpacingRight8Bottom8}"
                                     Command="{Binding RetryDownloadCommand}"
                                     Content="{loc:Loc SettingsDownloadRetry}"
                                     Style="{StaticResource SecondaryButtonStyle}"
                                     Visibility="{Binding CanRetryDownload, Converter={StaticResource BoolToVis}}" />
-                            <Button Margin="0,0,8,8"
+                            <Button Margin="{StaticResource SpacingRight8Bottom8}"
                                     Command="{Binding CancelDownloadCommand}"
                                     Content="{loc:Loc SettingsDownloadCancel}"
                                     Style="{StaticResource SecondaryButtonStyle}"
                                     Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}" />
                         </WrapPanel>
                         <ProgressBar Height="10"
-                                     Margin="0,4,0,0"
+                                     Margin="{StaticResource SpacingTop4}"
                                      Maximum="100"
                                      Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}"
                                      Value="{Binding DownloadPercent}" />
-                        <TextBlock Margin="0,8,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop8}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{Binding DownloadStatusText}"
                                    Visibility="{Binding HasDownloadStatus, Converter={StaticResource BoolToVis}}" />
-                        <TextBlock Margin="0,12,0,0"
+                        <TextBlock Margin="{StaticResource FieldSpacing}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{Binding ModelDetailsText}" />
                     </StackPanel>
@@ -148,7 +148,7 @@
             <TabItem Header="{loc:Loc SettingsAppearanceSection}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="{StaticResource CardPadding}">
-                        <Border Padding="18"
+                        <Border Padding="{StaticResource Padding18}"
                                 Background="{DynamicResource PanelBrush}"
                                 Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
@@ -165,13 +165,13 @@
                                             Content="{loc:Loc SettingsAppearanceReset}"
                                             Style="{StaticResource SecondaryButtonStyle}" />
                                 </Grid>
-                                <TextBlock Margin="0,6,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop6}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{loc:Loc SettingsAppearanceHint}" />
-                                <ListBox Margin="0,12,0,0"
-                                         Padding="0"
+                                <ListBox Margin="{StaticResource FieldSpacing}"
+                                         Padding="{StaticResource ThicknessZero}"
                                          Background="Transparent"
-                                         BorderThickness="0"
+                                         BorderThickness="{StaticResource ThicknessZero}"
                                          ItemsSource="{Binding Themes}"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                          ScrollViewer.VerticalScrollBarVisibility="Disabled"
@@ -193,9 +193,9 @@
                                                 <Border Height="86"
                                                         Background="{Binding PreviewWindowBrush}"
                                                         BorderBrush="{Binding PreviewBorderBrush}"
-                                                        BorderThickness="1"
+                                                        BorderThickness="{StaticResource BorderThicknessThin}"
                                                         ClipToBounds="True"
-                                                        CornerRadius="6">
+                                                        CornerRadius="{StaticResource CornerRadiusMedium}">
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="46" />
@@ -203,61 +203,61 @@
                                                         </Grid.ColumnDefinitions>
                                                         <Border Background="{Binding PreviewPanelBrush}"
                                                                 BorderBrush="{Binding PreviewBorderBrush}"
-                                                                BorderThickness="0,0,1,0" />
-                                                        <StackPanel Margin="9,11">
+                                                                BorderThickness="{StaticResource BorderThicknessRight}" />
+                                                        <StackPanel Margin="{StaticResource SettingsPreviewMargin}">
                                                             <Border Width="26"
                                                                     Height="5"
                                                                     HorizontalAlignment="Left"
                                                                     Background="{Binding PreviewAccentBrush}"
-                                                                    CornerRadius="2" />
+                                                                    CornerRadius="{StaticResource CornerRadiusTiny}" />
                                                             <Border Width="30"
                                                                     Height="4"
-                                                                    Margin="0,7,0,0"
+                                                                    Margin="{StaticResource SpacingTop7}"
                                                                     HorizontalAlignment="Left"
                                                                     Background="{Binding PreviewSecondaryTextBrush}"
-                                                                    CornerRadius="2"
-                                                                    Opacity="0.7" />
+                                                                    CornerRadius="{StaticResource CornerRadiusTiny}"
+                                                                    Opacity="{StaticResource OpacityMedium}" />
                                                             <Border Width="22"
                                                                     Height="4"
-                                                                    Margin="0,5,0,0"
+                                                                    Margin="{StaticResource SpacingTop5}"
                                                                     HorizontalAlignment="Left"
                                                                     Background="{Binding PreviewSecondaryTextBrush}"
-                                                                    CornerRadius="2"
-                                                                    Opacity="0.5" />
+                                                                    CornerRadius="{StaticResource CornerRadiusTiny}"
+                                                                    Opacity="{StaticResource OpacityHalf}" />
                                                         </StackPanel>
-                                                        <StackPanel Grid.Column="1" Margin="9,10,9,8">
+                                                        <StackPanel Grid.Column="1" Margin="{StaticResource SettingsPreviewHeaderMargin}">
                                                             <Border Width="54"
                                                                     Height="6"
                                                                     HorizontalAlignment="Left"
                                                                     Background="{Binding PreviewSecondaryTextBrush}"
-                                                                    CornerRadius="2"
-                                                                    Opacity="0.55" />
-                                                            <Border Margin="0,7,0,0"
-                                                                    Padding="4"
+                                                                    CornerRadius="{StaticResource CornerRadiusTiny}"
+                                                                    Opacity="{StaticResource OpacityMuted}" />
+                                                            <Border Margin="{StaticResource SpacingTop7}"
+                                                                    Padding="{StaticResource Padding4}"
                                                                     Background="{Binding PreviewSurfaceBrush}"
                                                                     BorderBrush="{Binding PreviewBorderBrush}"
-                                                                    BorderThickness="1"
-                                                                    CornerRadius="5">
+                                                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                                                    CornerRadius="{StaticResource CornerRadiusMedium}">
                                                                 <UniformGrid Columns="4" Rows="1">
                                                                     <Border Height="18"
-                                                                            Margin="1"
+                                                                            Margin="{StaticResource SpacingAll1}"
                                                                             Background="{Binding PreviewWorkBrush}"
-                                                                            CornerRadius="2" />
+                                                                            CornerRadius="{StaticResource CornerRadiusTiny}" />
                                                                     <Border Height="18"
-                                                                            Margin="1"
+                                                                            Margin="{StaticResource SpacingAll1}"
                                                                             Background="{Binding PreviewDayOffBrush}"
-                                                                            CornerRadius="2" />
+                                                                            CornerRadius="{StaticResource CornerRadiusTiny}" />
                                                                     <Border Height="18"
-                                                                            Margin="1"
+                                                                            Margin="{StaticResource SpacingAll1}"
                                                                             Background="{Binding PreviewVacationBrush}"
-                                                                            CornerRadius="2" />
+                                                                            CornerRadius="{StaticResource CornerRadiusTiny}" />
                                                                     <Border Height="18"
-                                                                            Margin="1"
+                                                                            Margin="{StaticResource SpacingAll1}"
                                                                             Background="{Binding PreviewSickBrush}"
-                                                                            CornerRadius="2" />
+                                                                            CornerRadius="{StaticResource CornerRadiusTiny}" />
                                                                 </UniformGrid>
                                                             </Border>
-                                                            <Grid Margin="0,6,0,0">
+                                                            <Grid Margin="{StaticResource SpacingTop6}">
                                                                 <Grid.ColumnDefinitions>
                                                                     <ColumnDefinition Width="Auto" />
                                                                     <ColumnDefinition Width="*" />
@@ -266,20 +266,20 @@
                                                                         Height="12"
                                                                         Background="{Binding PreviewEmptyBrush}"
                                                                         BorderBrush="{Binding PreviewConflictBrush}"
-                                                                        BorderThickness="1.5"
-                                                                        CornerRadius="2" />
+                                                                        BorderThickness="{StaticResource BorderThicknessFocus}"
+                                                                        CornerRadius="{StaticResource CornerRadiusTiny}" />
                                                                 <Border Grid.Column="1"
                                                                         Height="4"
-                                                                        Margin="6,0,0,0"
+                                                                        Margin="{StaticResource SpacingLeft6}"
                                                                         VerticalAlignment="Center"
                                                                         Background="{Binding PreviewSecondaryTextBrush}"
-                                                                        CornerRadius="2"
-                                                                        Opacity="0.45" />
+                                                                        CornerRadius="{StaticResource CornerRadiusTiny}"
+                                                                        Opacity="{StaticResource OpacityDisabled}" />
                                                             </Grid>
                                                         </StackPanel>
                                                     </Grid>
                                                 </Border>
-                                                <TextBlock Margin="0,7,0,1"
+                                                <TextBlock Margin="{StaticResource SettingsPreviewLabelMargin}"
                                                            HorizontalAlignment="Center"
                                                            FontWeight="SemiBold"
                                                            Text="{Binding DisplayName}" />
@@ -290,16 +290,16 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Margin="0,12,0,0"
-                                Padding="18"
+                        <Border Margin="{StaticResource FieldSpacing}"
+                                Padding="{StaticResource Padding18}"
                                 Background="{DynamicResource PanelBrush}"
                                 Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
                                 <TextBlock Style="{StaticResource EmphasisTextStyle}" Text="{loc:Loc SettingsColorsSection}" />
-                                <TextBlock Margin="0,6,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop6}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{loc:Loc SettingsColorHint}" />
-                                <ItemsControl Margin="0,12,0,-10" ItemsSource="{Binding ColorItems}">
+                                <ItemsControl Margin="{StaticResource ColorListMargin}" ItemsSource="{Binding ColorItems}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
                                             <UniformGrid Columns="2" />
@@ -307,12 +307,12 @@
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Margin="0,0,12,10"
-                                                    Padding="10"
+                                            <Border Margin="{StaticResource SpacingRight12Bottom10}"
+                                                    Padding="{StaticResource Padding10}"
                                                     Background="{DynamicResource SurfaceBrush}"
                                                     BorderBrush="{DynamicResource BorderBrush}"
-                                                    BorderThickness="1"
-                                                    CornerRadius="8">
+                                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                                    CornerRadius="{StaticResource CornerRadiusLarge}">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto" />
@@ -321,7 +321,7 @@
                                                     <Button Grid.Column="0"
                                                             Width="40"
                                                             Height="40"
-                                                            Margin="0,0,12,0"
+                                                            Margin="{StaticResource SpacingRight12}"
                                                             VerticalAlignment="Center"
                                                             AutomationProperties.Name="{Binding Name}"
                                                             Background="{Binding PreviewBrush}"
@@ -336,12 +336,12 @@
                                                                    ToolTip="{Binding Name}" />
                                                         <TextBox Width="96"
                                                                  MinHeight="28"
-                                                                 Margin="0,6,0,0"
-                                                                 Padding="7,2"
+                                                                 Margin="{StaticResource SpacingTop6}"
+                                                                 Padding="{StaticResource PaddingChip}"
                                                                  HorizontalAlignment="Left"
                                                                  VerticalContentAlignment="Center"
                                                                  CharacterCasing="Upper"
-                                                                 FontFamily="Consolas"
+                                                                 FontFamily="{StaticResource AppMonospaceFontFamily}"
                                                                  FontSize="{StaticResource FontSizeCaption}"
                                                                  MaxLength="7"
                                                                  Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}">
@@ -383,70 +383,70 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <TextBlock Margin="0,0,12,10"
+                            <TextBlock Margin="{StaticResource SpacingRight12Bottom10}"
                                        VerticalAlignment="Center"
                                        Text="{loc:Loc SettingsRowHeight}" />
                             <TextBox Grid.Column="1"
                                      Width="110"
                                      MinHeight="30"
-                                     Margin="0,0,0,10"
-                                     Padding="6,2"
+                                     Margin="{StaticResource SpacingBottom10}"
+                                     Padding="{StaticResource PaddingTight}"
                                      HorizontalAlignment="Left"
                                      Text="{Binding RowHeight, UpdateSourceTrigger=PropertyChanged}" />
 
                             <TextBlock Grid.Row="1"
-                                       Margin="0,0,12,10"
+                                       Margin="{StaticResource SpacingRight12Bottom10}"
                                        VerticalAlignment="Center"
                                        Text="{loc:Loc SettingsDayColumnWidth}" />
                             <TextBox Grid.Row="1"
                                      Grid.Column="1"
                                      Width="110"
                                      MinHeight="30"
-                                     Margin="0,0,0,10"
-                                     Padding="6,2"
+                                     Margin="{StaticResource SpacingBottom10}"
+                                     Padding="{StaticResource PaddingTight}"
                                      HorizontalAlignment="Left"
                                      Text="{Binding DayColumnWidth, UpdateSourceTrigger=PropertyChanged}" />
 
                             <TextBlock Grid.Row="2"
-                                       Margin="0,0,12,10"
+                                       Margin="{StaticResource SpacingRight12Bottom10}"
                                        VerticalAlignment="Center"
                                        Text="{loc:Loc SettingsEmployeeColumnWidth}" />
                             <TextBox Grid.Row="2"
                                      Grid.Column="1"
                                      Width="110"
                                      MinHeight="30"
-                                     Margin="0,0,0,10"
-                                     Padding="6,2"
+                                     Margin="{StaticResource SpacingBottom10}"
+                                     Padding="{StaticResource PaddingTight}"
                                      HorizontalAlignment="Left"
                                      Text="{Binding EmployeeColumnWidth, UpdateSourceTrigger=PropertyChanged}" />
 
                             <TextBlock Grid.Row="3"
-                                       Margin="0,0,12,0"
+                                       Margin="{StaticResource SpacingRight12}"
                                        VerticalAlignment="Center"
                                        Text="{loc:Loc SettingsCellFontSize}" />
                             <TextBox Grid.Row="3"
                                      Grid.Column="1"
                                      Width="110"
                                      MinHeight="30"
-                                     Padding="6,2"
+                                     Padding="{StaticResource PaddingTight}"
                                      HorizontalAlignment="Left"
                                      Text="{Binding CellFontSize, UpdateSourceTrigger=PropertyChanged}" />
                         </Grid>
 
                         <Border Height="1"
-                                Margin="0,16,0,14"
+                                Margin="{StaticResource SpacingTop16Bottom14}"
                                 Background="{DynamicResource BorderBrush}" />
 
-                        <CheckBox Margin="0,0,0,0"
+                        <CheckBox Margin="{StaticResource ThicknessZero}"
                                   Content="{loc:Loc SettingsShowShiftTime}"
                                   IsChecked="{Binding ShowShiftTime}" />
-                        <CheckBox Margin="0,8,0,0"
+                        <CheckBox Margin="{StaticResource SpacingTop8}"
                                   Content="{loc:Loc SettingsShowShiftDuration}"
                                   IsChecked="{Binding ShowShiftDuration}" />
-                        <CheckBox Margin="0,8,0,0"
+                        <CheckBox Margin="{StaticResource SpacingTop8}"
                                   Content="{loc:Loc SettingsShowPosition}"
                                   IsChecked="{Binding ShowPosition}" />
-                        <CheckBox Margin="0,8,0,0"
+                        <CheckBox Margin="{StaticResource SpacingTop8}"
                                   Content="{loc:Loc SettingsHighlightWeekends}"
                                   IsChecked="{Binding HighlightWeekends}" />
                     </StackPanel>

@@ -8,7 +8,7 @@
         MinWidth="760"
         MinHeight="480"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -24,18 +24,18 @@
 
         <StackPanel>
             <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc CompareTitle}" />
-            <TextBlock Margin="0,4,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop4}"
                        FontSize="{StaticResource FontSizeEmphasis}"
                        FontWeight="SemiBold"
                        Text="{Binding PeriodTitle}" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc CompareHint}" />
         </StackPanel>
 
         <Border Grid.Row="1"
                 Margin="{StaticResource FieldSpacing}"
-                Padding="16"
+                Padding="{StaticResource Padding16}"
                 Style="{StaticResource CardBorderStyle}">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -45,7 +45,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc CompareLeftLabel}" />
-                    <ComboBox Margin="0,6,0,0"
+                    <ComboBox Margin="{StaticResource SpacingTop6}"
                               DisplayMemberPath="DisplayText"
                               ItemsSource="{Binding Options}"
                               SelectedItem="{Binding SelectedLeft}" />
@@ -55,16 +55,16 @@
                         Height="34"
                         MinWidth="34"
                         MinHeight="34"
-                        Margin="12,0"
-                        Padding="0"
+                        Margin="{StaticResource SpacingHorizontal12}"
+                        Padding="{StaticResource ThicknessZero}"
                         VerticalAlignment="Bottom"
                         AutomationProperties.Name="{loc:Loc CompareSwapTooltip}"
                         Command="{Binding SwapCommand}"
                         Style="{StaticResource IconToolbarButtonStyle}"
                         ToolTip="{loc:Loc CompareSwapTooltip}">
-                    <Viewbox Width="18" Height="18">
-                        <Path Width="16"
-                              Height="16"
+                    <Viewbox Width="{StaticResource IconSizeLarge}" Height="{StaticResource IconSizeLarge}">
+                        <Path Width="{StaticResource IconSizeMedium}"
+                              Height="{StaticResource IconSizeMedium}"
                               Data="M 2.5,5.5 H 13.5 M 10.5,2.5 L 13.5,5.5 L 10.5,8.5 M 13.5,10.5 H 2.5 M 5.5,7.5 L 2.5,10.5 L 5.5,13.5"
                               Fill="Transparent"
                               Stretch="Uniform"
@@ -72,12 +72,12 @@
                               StrokeEndLineCap="Round"
                               StrokeLineJoin="Round"
                               StrokeStartLineCap="Round"
-                              StrokeThickness="1.5" />
+                              StrokeThickness="{StaticResource StrokeThicknessDefault}" />
                     </Viewbox>
                 </Button>
                 <StackPanel Grid.Column="2">
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc CompareRightLabel}" />
-                    <ComboBox Margin="0,6,0,0"
+                    <ComboBox Margin="{StaticResource SpacingTop6}"
                               DisplayMemberPath="DisplayText"
                               ItemsSource="{Binding Options}"
                               SelectedItem="{Binding SelectedRight}" />
@@ -85,7 +85,7 @@
             </Grid>
         </Border>
 
-        <Grid Grid.Row="2" Margin="0,12,0,0">
+        <Grid Grid.Row="2" Margin="{StaticResource FieldSpacing}">
             <Border Style="{StaticResource CardBorderStyle}" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
                 <TextBlock HorizontalAlignment="Center"
                            VerticalAlignment="Center"
@@ -95,7 +95,7 @@
 
             <Border Style="{StaticResource CardBorderStyle}" Visibility="{Binding HasMessage, Converter={StaticResource BoolToVis}}">
                 <TextBlock MaxWidth="540"
-                           Margin="24"
+                           Margin="{StaticResource DialogContentMargin}"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            Style="{StaticResource LeadTextStyle}"
@@ -110,19 +110,19 @@
                     <Border Style="{StaticResource CardBorderStyle}">
                         <StackPanel Margin="{StaticResource CardPadding}">
                             <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc CompareSettingsTitle}" />
-                            <ItemsControl Margin="0,10,0,0"
+                            <ItemsControl Margin="{StaticResource SpacingTop10}"
                                           ItemsSource="{Binding SettingsChanges}"
                                           Visibility="{Binding HasSettingsChanges, Converter={StaticResource BoolToVis}}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid Margin="0,0,0,6">
+                                        <Grid Margin="{StaticResource SpacingBottom6}">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
                                             <Ellipse Width="6"
                                                      Height="6"
-                                                     Margin="0,7,10,0"
+                                                     Margin="{StaticResource CompareChangeItemMargin}"
                                                      VerticalAlignment="Top"
                                                      Fill="{DynamicResource AccentBrush}" />
                                             <TextBlock Grid.Column="1"
@@ -132,7 +132,7 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <TextBlock Margin="0,10,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop10}"
                                        Style="{StaticResource HintTextStyle}"
                                        Text="{loc:Loc CompareNoSettingsChanges}"
                                        Visibility="{Binding HasNoSettingsChanges, Converter={StaticResource BoolToVis}}" />
@@ -148,12 +148,12 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc CompareAssignmentsTitle}" />
                                 <Border Grid.Column="1"
-                                        Padding="10,3"
+                                        Padding="{StaticResource PaddingTinyBadge}"
                                         VerticalAlignment="Center"
                                         Background="{DynamicResource PanelBrush}"
                                         BorderBrush="{DynamicResource BorderBrush}"
-                                        BorderThickness="1"
-                                        CornerRadius="10"
+                                        BorderThickness="{StaticResource BorderThicknessThin}"
+                                        CornerRadius="{StaticResource CornerRadiusCard}"
                                         Visibility="{Binding HasAssignmentDifferences, Converter={StaticResource BoolToVis}}">
                                     <TextBlock FontSize="{StaticResource FontSizeCaption}"
                                                FontWeight="SemiBold"
@@ -162,23 +162,23 @@
                                 </Border>
                             </Grid>
 
-                            <ItemsControl Margin="0,12,0,0" ItemsSource="{Binding AssignmentGroups}">
+                            <ItemsControl Margin="{StaticResource FieldSpacing}" ItemsSource="{Binding AssignmentGroups}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Margin="0,0,0,10"
-                                                Padding="12"
+                                        <Border Margin="{StaticResource SpacingBottom10}"
+                                                Padding="{StaticResource DensePadding}"
                                                 Background="{DynamicResource PanelBrush}"
                                                 BorderBrush="{DynamicResource BorderBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="8">
+                                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                                CornerRadius="{StaticResource CornerRadiusLarge}">
                                             <StackPanel>
                                                 <TextBlock FontWeight="SemiBold"
                                                            Text="{Binding EmployeeName}"
                                                            TextWrapping="Wrap" />
-                                                <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Changes}">
+                                                <ItemsControl Margin="{StaticResource SpacingTop8}" ItemsSource="{Binding Changes}">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <Grid Margin="0,0,0,6">
+                                                            <Grid Margin="{StaticResource SpacingBottom6}">
                                                                 <Grid.ColumnDefinitions>
                                                                     <ColumnDefinition Width="112" />
                                                                     <ColumnDefinition Width="*" />
@@ -191,11 +191,11 @@
                                                                            Text="{Binding DateText}"
                                                                            TextWrapping="Wrap" />
                                                                 <Border Grid.Column="1"
-                                                                        Padding="8,4"
+                                                                        Padding="{StaticResource PaddingSmallButton}"
                                                                         Background="{DynamicResource SurfaceBrush}"
                                                                         BorderBrush="{DynamicResource BorderBrush}"
-                                                                        BorderThickness="1"
-                                                                        CornerRadius="5">
+                                                                        BorderThickness="{StaticResource BorderThicknessThin}"
+                                                                        CornerRadius="{StaticResource CornerRadiusMedium}">
                                                                     <TextBlock Text="{Binding LeftText}" TextWrapping="Wrap" />
                                                                 </Border>
                                                                 <TextBlock Grid.Column="2"
@@ -204,11 +204,11 @@
                                                                            Foreground="{DynamicResource SecondaryTextBrush}"
                                                                            Text="→" />
                                                                 <Border Grid.Column="3"
-                                                                        Padding="8,4"
+                                                                        Padding="{StaticResource PaddingSmallButton}"
                                                                         Background="{DynamicResource StatusBackgroundBrush}"
                                                                         BorderBrush="{DynamicResource BorderBrush}"
-                                                                        BorderThickness="1"
-                                                                        CornerRadius="5">
+                                                                        BorderThickness="{StaticResource BorderThicknessThin}"
+                                                                        CornerRadius="{StaticResource CornerRadiusMedium}">
                                                                     <TextBlock FontWeight="SemiBold"
                                                                                Text="{Binding RightText}"
                                                                                TextWrapping="Wrap" />
@@ -223,7 +223,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                            <TextBlock Margin="0,10,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop10}"
                                        Style="{StaticResource HintTextStyle}"
                                        Text="{loc:Loc CompareNoAssignmentChanges}"
                                        Visibility="{Binding HasNoAssignmentDifferences, Converter={StaticResource BoolToVis}}" />

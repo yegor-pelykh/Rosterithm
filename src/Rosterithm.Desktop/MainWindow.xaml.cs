@@ -197,13 +197,15 @@ public partial class MainWindow : Window
         return builder.ToString();
     }
 
-    private static Style CreateCellStyle(Brush accentBrush, Brush primaryBrush)
+    private Style CreateCellStyle(Brush accentBrush, Brush primaryBrush)
     {
+        var zero = (Thickness)FindResource("ThicknessZero");
+        var thin = (Thickness)FindResource("BorderThicknessThin");
         var style = new Style(typeof(DataGridCell));
         style.Setters.Add(new Setter(FocusVisualStyleProperty, null));
         style.Setters.Add(new Setter(BackgroundProperty, Brushes.Transparent));
-        style.Setters.Add(new Setter(BorderThicknessProperty, new Thickness(0)));
-        style.Setters.Add(new Setter(PaddingProperty, new Thickness(3)));
+        style.Setters.Add(new Setter(BorderThicknessProperty, zero));
+        style.Setters.Add(new Setter(PaddingProperty, (Thickness)FindResource("DataGridCellPadding")));
         style.Setters.Add(new Setter(HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch));
         style.Setters.Add(new Setter(VerticalContentAlignmentProperty, VerticalAlignment.Stretch));
         style.Setters.Add(new Setter(ForegroundProperty, primaryBrush));
@@ -211,18 +213,18 @@ public partial class MainWindow : Window
         var selectedTrigger = new Trigger { Property = DataGridCell.IsSelectedProperty, Value = true };
         selectedTrigger.Setters.Add(new Setter(BackgroundProperty, Brushes.Transparent));
         selectedTrigger.Setters.Add(new Setter(BorderBrushProperty, accentBrush));
-        selectedTrigger.Setters.Add(new Setter(BorderThicknessProperty, new Thickness(1)));
+        selectedTrigger.Setters.Add(new Setter(BorderThicknessProperty, thin));
         selectedTrigger.Setters.Add(new Setter(ForegroundProperty, primaryBrush));
         style.Triggers.Add(selectedTrigger);
 
         var focusedTrigger = new Trigger { Property = IsKeyboardFocusWithinProperty, Value = true };
         focusedTrigger.Setters.Add(new Setter(BorderBrushProperty, accentBrush));
-        focusedTrigger.Setters.Add(new Setter(BorderThicknessProperty, new Thickness(1)));
+        focusedTrigger.Setters.Add(new Setter(BorderThicknessProperty, thin));
         style.Triggers.Add(focusedTrigger);
         return style;
     }
 
-    private static Style CreateHeaderStyle(
+    private Style CreateHeaderStyle(
         Color background,
         Brush foreground,
         Brush borderBrush,
@@ -233,8 +235,10 @@ public partial class MainWindow : Window
         style.Setters.Add(new Setter(BackgroundProperty, new SolidColorBrush(background)));
         style.Setters.Add(new Setter(ForegroundProperty, foreground));
         style.Setters.Add(new Setter(BorderBrushProperty, borderBrush));
-        style.Setters.Add(new Setter(BorderThicknessProperty, new Thickness(0, 0, 1, 1)));
-        style.Setters.Add(new Setter(PaddingProperty, new Thickness(6, 7, 6, 7)));
+        style.Setters.Add(
+            new Setter(BorderThicknessProperty, (Thickness)FindResource("DataGridHeaderBorderThickness"))
+        );
+        style.Setters.Add(new Setter(PaddingProperty, (Thickness)FindResource("DataGridHeaderPadding")));
         style.Setters.Add(new Setter(HorizontalContentAlignmentProperty, alignment));
         return style;
     }

@@ -7,7 +7,7 @@
         MinWidth="360"
         MaxWidth="640"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -30,25 +30,25 @@
                 </Grid.ColumnDefinitions>
                 <views:ResultStatusIcon x:Name="StatusIcon"
                                         Grid.Column="0"
-                                        Margin="0,0,12,0"
+                                        Margin="{StaticResource SpacingRight12}"
                                         VerticalAlignment="Top" />
                 <StackPanel Grid.Column="1">
                     <TextBlock x:Name="MessageText"
                                MaxWidth="560"
-                               Margin="0,0,8,0"
+                               Margin="{StaticResource InlineSpacing}"
                                FontSize="{StaticResource FontSizeBody}"
                                Foreground="{DynamicResource PrimaryTextBrush}"
-                               LineHeight="21"
+                               LineHeight="{StaticResource LineHeightBody}"
                                TextWrapping="Wrap" />
                     <Expander x:Name="DetailsExpander"
-                              Margin="0,12,8,0"
+                              Margin="{StaticResource DialogMessageMargin}"
                               Header="{loc:Loc CalculationTechnicalDetailsHeader}"
                               Style="{StaticResource DetailsExpanderStyle}"
                               Visibility="Collapsed">
                         <TextBlock x:Name="DetailsText"
                                    FontSize="{StaticResource FontSizeCaption}"
                                    Foreground="{DynamicResource SecondaryTextBrush}"
-                                   LineHeight="18"
+                                   LineHeight="{StaticResource LineHeightCaption}"
                                    TextWrapping="Wrap" />
                     </Expander>
                 </StackPanel>

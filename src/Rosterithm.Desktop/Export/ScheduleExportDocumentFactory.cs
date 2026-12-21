@@ -8,8 +8,6 @@ namespace Rosterithm.Desktop.Export;
 
 public static class ScheduleExportDocumentFactory
 {
-    private const double BorderBlendAmount = 0.22;
-
     public static ScheduleExportDocument Create(
         ScheduleVersionView view,
         AppearanceSettings appearance,
@@ -208,7 +206,7 @@ public static class ScheduleExportDocumentFactory
                     displayText = string.Join("\n", displayLines);
                     background = palette.WorkBackground;
                     foreground = palette.WorkForeground;
-                    border = Blend(background, foreground, BorderBlendAmount);
+                    border = Blend(background, foreground, AppColors.BorderBlendAmount);
                     kind = ScheduleExportCellKind.Work;
                     break;
                 }
@@ -217,7 +215,7 @@ public static class ScheduleExportDocumentFactory
                     displayText = cellText;
                     background = palette.DayOffBackground;
                     foreground = palette.DayOffForeground;
-                    border = Blend(background, foreground, BorderBlendAmount);
+                    border = Blend(background, foreground, AppColors.BorderBlendAmount);
                     kind = ScheduleExportCellKind.DayOff;
                     break;
                 case AssignmentStatus.Vacation:
@@ -225,7 +223,7 @@ public static class ScheduleExportDocumentFactory
                     displayText = cellText;
                     background = palette.VacationBackground;
                     foreground = palette.VacationForeground;
-                    border = Blend(background, foreground, BorderBlendAmount);
+                    border = Blend(background, foreground, AppColors.BorderBlendAmount);
                     kind = ScheduleExportCellKind.Vacation;
                     break;
                 case AssignmentStatus.SickLeave:
@@ -233,7 +231,7 @@ public static class ScheduleExportDocumentFactory
                     displayText = cellText;
                     background = palette.SickLeaveBackground;
                     foreground = palette.SickLeaveForeground;
-                    border = Blend(background, foreground, BorderBlendAmount);
+                    border = Blend(background, foreground, AppColors.BorderBlendAmount);
                     kind = ScheduleExportCellKind.SickLeave;
                     break;
             }
@@ -296,7 +294,7 @@ public static class ScheduleExportDocumentFactory
                 string.Join("\n", workSampleLines),
                 palette.WorkBackground,
                 palette.WorkForeground,
-                Blend(palette.WorkBackground, palette.WorkForeground, BorderBlendAmount),
+                Blend(palette.WorkBackground, palette.WorkForeground, AppColors.BorderBlendAmount),
                 false
             ),
             new ScheduleExportLegendItem(
@@ -305,7 +303,7 @@ public static class ScheduleExportDocumentFactory
                 text["StatusDayOff"],
                 palette.DayOffBackground,
                 palette.DayOffForeground,
-                Blend(palette.DayOffBackground, palette.DayOffForeground, BorderBlendAmount),
+                Blend(palette.DayOffBackground, palette.DayOffForeground, AppColors.BorderBlendAmount),
                 false
             ),
             new ScheduleExportLegendItem(
@@ -314,7 +312,7 @@ public static class ScheduleExportDocumentFactory
                 text["StatusVacation"],
                 palette.VacationBackground,
                 palette.VacationForeground,
-                Blend(palette.VacationBackground, palette.VacationForeground, BorderBlendAmount),
+                Blend(palette.VacationBackground, palette.VacationForeground, AppColors.BorderBlendAmount),
                 false
             ),
             new ScheduleExportLegendItem(
@@ -323,7 +321,7 @@ public static class ScheduleExportDocumentFactory
                 text["StatusSickLeave"],
                 palette.SickLeaveBackground,
                 palette.SickLeaveForeground,
-                Blend(palette.SickLeaveBackground, palette.SickLeaveForeground, BorderBlendAmount),
+                Blend(palette.SickLeaveBackground, palette.SickLeaveForeground, AppColors.BorderBlendAmount),
                 false
             ),
             new ScheduleExportLegendItem(

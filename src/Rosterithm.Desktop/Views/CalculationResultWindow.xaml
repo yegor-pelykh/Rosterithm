@@ -9,7 +9,7 @@
         MinWidth="680"
         MinHeight="420"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -24,7 +24,7 @@
 
         <StackPanel>
             <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc CalculationReportTitle}" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        FontSize="{StaticResource FontSizeEmphasis}"
                        FontWeight="SemiBold"
                        Text="{Binding PeriodTitle}" />
@@ -43,56 +43,56 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <views:ResultStatusIcon Grid.Column="0"
-                                                    Margin="0,0,12,0"
+                                                    Margin="{StaticResource SpacingRight12}"
                                                     VerticalAlignment="Top"
                                                     Status="{Binding Status}" />
                             <StackPanel Grid.Column="1">
                                 <TextBlock Style="{StaticResource SectionTitleStyle}"
                                            Text="{Binding StatusText}"
                                            TextWrapping="Wrap" />
-                                <TextBlock Margin="0,6,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop6}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{Binding TimeText}" />
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock Margin="0,12,0,0"
+                        <TextBlock Margin="{StaticResource FieldSpacing}"
                                    FontWeight="SemiBold"
                                    Foreground="{DynamicResource ErrorBrush}"
                                    Text="{Binding VerificationSummaryText}"
                                    TextWrapping="Wrap"
                                    Visibility="{Binding HasVerificationFindings, Converter={StaticResource BoolToVis}}" />
 
-                        <TextBlock Margin="0,16,0,0"
-                                   LineHeight="20"
+                        <TextBlock Margin="{StaticResource SpacingTop16}"
+                                   LineHeight="{StaticResource LineHeightBody}"
                                    Text="{Binding SummaryText}"
                                    TextWrapping="Wrap"
                                    Visibility="{Binding HasSummaryText, Converter={StaticResource BoolToVis}}" />
 
-                        <StackPanel Margin="0,16,0,0" Visibility="{Binding ShowInfeasibleReasons, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Margin="{StaticResource SpacingTop16}" Visibility="{Binding ShowInfeasibleReasons, Converter={StaticResource BoolToVis}}">
                             <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc CalculationInfeasibleReasonsHeader}" />
-                            <ItemsControl Margin="0,8,0,0"
+                            <ItemsControl Margin="{StaticResource SpacingTop8}"
                                           ItemsSource="{Binding Reasons}"
                                           Visibility="{Binding HasReasons, Converter={StaticResource BoolToVis}}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Margin="0,0,0,8"
-                                                Padding="12"
+                                        <Border Margin="{StaticResource SpacingBottom8}"
+                                                Padding="{StaticResource DensePadding}"
                                                 Background="{DynamicResource PanelBrush}"
                                                 BorderBrush="{DynamicResource BorderBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="6">
+                                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                                CornerRadius="{StaticResource CornerRadiusMedium}">
                                             <StackPanel>
-                                                <TextBlock LineHeight="19"
+                                                <TextBlock LineHeight="{StaticResource LineHeightBody}"
                                                            Text="{Binding Text}"
                                                            TextWrapping="Wrap" />
-                                                <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Details}">
+                                                <ItemsControl Margin="{StaticResource SpacingTop6}" ItemsSource="{Binding Details}">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <TextBlock Margin="0,2,0,0"
+                                                            <TextBlock Margin="{StaticResource SpacingTop2}"
                                                                        FontSize="{StaticResource FontSizeCaption}"
                                                                        Foreground="{DynamicResource SecondaryTextBrush}"
-                                                                       LineHeight="18"
+                                                                       LineHeight="{StaticResource LineHeightCaption}"
                                                                        TextWrapping="Wrap">
                                                                 <Run Text="- " />
                                                                 <Run Text="{Binding Mode=OneWay}" />
@@ -105,19 +105,19 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <TextBlock LineHeight="19"
+                            <TextBlock LineHeight="{StaticResource LineHeightBody}"
                                        Text="{Binding UnknownReasonText}"
                                        TextWrapping="Wrap"
                                        Visibility="{Binding ShowUnknownReason, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
 
-                        <Expander Margin="0,16,0,0"
+                        <Expander Margin="{StaticResource SpacingTop16}"
                                   Header="{loc:Loc CalculationTechnicalDetailsHeader}"
                                   Style="{StaticResource DetailsExpanderStyle}"
                                   Visibility="{Binding HasTechnicalDetails, Converter={StaticResource BoolToVis}}">
                             <TextBlock FontSize="{StaticResource FontSizeCaption}"
                                        Foreground="{DynamicResource SecondaryTextBrush}"
-                                       LineHeight="18"
+                                       LineHeight="{StaticResource LineHeightCaption}"
                                        Text="{Binding TechnicalDetailsText}"
                                        TextWrapping="Wrap" />
                         </Expander>
@@ -133,7 +133,7 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0"
-                       Margin="0,0,16,0"
+                       Margin="{StaticResource SpacingRight16}"
                        VerticalAlignment="Center"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc CalculationResultFixHint}"

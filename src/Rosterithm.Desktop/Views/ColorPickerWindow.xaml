@@ -5,7 +5,7 @@
         Title="{loc:Loc SettingsColorDialogTitle}"
         Width="540"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -40,8 +40,8 @@
                                     VerticalAlignment="Center"
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="5" />
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusMedium}" />
                             <Track x:Name="PART_Track" VerticalAlignment="Center">
                                 <Track.DecreaseRepeatButton>
                                     <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource ColorChannelRepeatButtonStyle}" />
@@ -74,14 +74,14 @@
 
         <StackPanel>
             <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc SettingsColorDialogTitle}" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc SettingsColorPickerHint}" />
         </StackPanel>
 
         <StackPanel Grid.Row="1">
             <Border Margin="{StaticResource CardSpacing}"
-                    Padding="16"
+                    Padding="{StaticResource Padding16}"
                     Style="{StaticResource CardBorderStyle}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -93,33 +93,33 @@
                             Height="104"
                             Background="{DynamicResource SurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8" />
+                            BorderThickness="{StaticResource BorderThicknessThin}"
+                            CornerRadius="{StaticResource CornerRadiusLarge}" />
                     <StackPanel Grid.Column="1"
-                                Margin="20,0,0,0"
+                                Margin="{StaticResource SpacingLeft20}"
                                 VerticalAlignment="Center">
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc ColorPickerHexLabel}" />
                         <TextBox x:Name="HexBox"
                                  Width="160"
-                                 Margin="0,6,0,0"
+                                 Margin="{StaticResource SpacingTop6}"
                                  HorizontalAlignment="Left"
                                  CharacterCasing="Upper"
-                                 FontFamily="Consolas"
-                                 FontSize="16"
+                                 FontFamily="{StaticResource AppMonospaceFontFamily}"
+                                 FontSize="{StaticResource FontSizeEmphasis}"
                                  FontWeight="SemiBold"
                                  GotKeyboardFocus="HexBox_GotKeyboardFocus"
                                  MaxLength="7"
                                  TextChanged="HexBox_TextChanged" />
-                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource SpacingTop10}" Orientation="Horizontal">
                             <Border x:Name="OriginalPreviewBorder"
                                     Width="18"
                                     Height="18"
                                     VerticalAlignment="Center"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4" />
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}" />
                             <TextBlock x:Name="OriginalHexText"
-                                       Margin="8,0,0,0"
+                                       Margin="{StaticResource ButtonGap}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource CaptionTextStyle}" />
                         </StackPanel>
@@ -127,12 +127,12 @@
                 </Grid>
             </Border>
 
-            <Border Margin="0,12,0,0"
-                    Padding="16"
+            <Border Margin="{StaticResource FieldSpacing}"
+                    Padding="{StaticResource Padding16}"
                     Style="{StaticResource CardBorderStyle}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc ColorPickerChannelsLabel}" />
-                    <Grid Margin="0,10,0,0">
+                    <Grid Margin="{StaticResource SpacingTop10}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="28" />
                             <ColumnDefinition Width="*" />
@@ -149,7 +149,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="5">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        FontSize="{StaticResource FontSizeCaption}"
@@ -159,7 +159,7 @@
                         </Border>
                         <Slider x:Name="RedSlider"
                                 Grid.Column="1"
-                                Margin="10,0"
+                                Margin="{StaticResource SpacingHorizontal10}"
                                 IsSnapToTickEnabled="True"
                                 LargeChange="16"
                                 Maximum="255"
@@ -172,7 +172,7 @@
                                 Height="26"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="5">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock x:Name="RedValue"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
@@ -185,7 +185,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="5">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        FontSize="{StaticResource FontSizeCaption}"
@@ -196,7 +196,7 @@
                         <Slider x:Name="GreenSlider"
                                 Grid.Row="1"
                                 Grid.Column="1"
-                                Margin="10,0"
+                                Margin="{StaticResource SpacingHorizontal10}"
                                 IsSnapToTickEnabled="True"
                                 LargeChange="16"
                                 Maximum="255"
@@ -210,7 +210,7 @@
                                 Height="26"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="5">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock x:Name="GreenValue"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
@@ -223,7 +223,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="5">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        FontSize="{StaticResource FontSizeCaption}"
@@ -234,7 +234,7 @@
                         <Slider x:Name="BlueSlider"
                                 Grid.Row="2"
                                 Grid.Column="1"
-                                Margin="10,0"
+                                Margin="{StaticResource SpacingHorizontal10}"
                                 IsSnapToTickEnabled="True"
                                 LargeChange="16"
                                 Maximum="255"
@@ -248,7 +248,7 @@
                                 Height="26"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource PanelBrush}"
-                                CornerRadius="5">
+                                CornerRadius="{StaticResource CornerRadiusMedium}">
                             <TextBlock x:Name="BlueValue"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
@@ -258,13 +258,13 @@
                 </StackPanel>
             </Border>
 
-            <Border Margin="0,12,0,0"
-                    Padding="16"
+            <Border Margin="{StaticResource FieldSpacing}"
+                    Padding="{StaticResource Padding16}"
                     Style="{StaticResource CardBorderStyle}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc ColorPickerPaletteLabel}" />
                     <UniformGrid x:Name="PresetGrid"
-                                 Margin="0,10,0,0"
+                                 Margin="{StaticResource SpacingTop10}"
                                  Columns="10" />
                 </StackPanel>
             </Border>

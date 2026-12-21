@@ -5,7 +5,7 @@
         Title="{loc:Loc NewPeriodTitle}"
         Width="420"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -16,16 +16,16 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="{StaticResource PagePadding}">
             <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc NewPeriodTitle}" />
-            <TextBlock Margin="0,8,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop8}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc NewPeriodAfterCreateHint}" />
-            <TextBlock Margin="0,16,0,6"
+            <TextBlock Margin="{StaticResource SpacingTop16Bottom6}"
                        Style="{StaticResource FieldLabelStyle}"
                        Text="{loc:Loc PeriodMonthLabel}" />
             <ComboBox DisplayMemberPath="DisplayName"
                       ItemsSource="{Binding Months}"
                       SelectedItem="{Binding SelectedMonth}" />
-            <TextBlock Margin="0,14,0,6"
+            <TextBlock Margin="{StaticResource SpacingTop14Bottom6}"
                        Style="{StaticResource FieldLabelStyle}"
                        Text="{loc:Loc PeriodYearLabel}" />
             <ComboBox ItemsSource="{Binding Years}" SelectedItem="{Binding SelectedYear}" />

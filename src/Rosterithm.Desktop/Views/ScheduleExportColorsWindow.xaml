@@ -8,7 +8,7 @@
         MinWidth="640"
         MinHeight="480"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -24,7 +24,7 @@
 
         <StackPanel>
             <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc ExportColorsWindowTitle}" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc ExportColorsWindowIntro}"
                        TextWrapping="Wrap" />
@@ -32,11 +32,11 @@
 
         <Border Grid.Row="1"
                 Margin="{StaticResource CardSpacing}"
-                Padding="18"
+                Padding="{StaticResource Padding18}"
                 Background="{DynamicResource PanelBrush}"
                 Style="{StaticResource CardBorderStyle}">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                <ItemsControl Margin="0,0,0,-10" ItemsSource="{Binding ColorItems}">
+                <ItemsControl Margin="{StaticResource ListBottomOverlap}" ItemsSource="{Binding ColorItems}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <UniformGrid Columns="2" />
@@ -44,12 +44,12 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Margin="0,0,12,10"
-                                    Padding="10"
+                            <Border Margin="{StaticResource SpacingRight12Bottom10}"
+                                    Padding="{StaticResource Padding10}"
                                     Background="{DynamicResource SurfaceBrush}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="8">
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusLarge}">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
@@ -58,7 +58,7 @@
                                     <Button Grid.Column="0"
                                             Width="40"
                                             Height="40"
-                                            Margin="0,0,12,0"
+                                            Margin="{StaticResource SpacingRight12}"
                                             VerticalAlignment="Center"
                                             AutomationProperties.Name="{Binding Name}"
                                             Background="{Binding PreviewBrush}"
@@ -73,12 +73,12 @@
                                                    ToolTip="{Binding Name}" />
                                         <TextBox Width="96"
                                                  MinHeight="28"
-                                                 Margin="0,6,0,0"
-                                                 Padding="7,2"
+                                                 Margin="{StaticResource SpacingTop6}"
+                                                 Padding="{StaticResource PaddingChip}"
                                                  HorizontalAlignment="Left"
                                                  VerticalContentAlignment="Center"
                                                  CharacterCasing="Upper"
-                                                 FontFamily="Consolas"
+                                                 FontFamily="{StaticResource AppMonospaceFontFamily}"
                                                  FontSize="{StaticResource FontSizeCaption}"
                                                  MaxLength="7"
                                                  Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}">

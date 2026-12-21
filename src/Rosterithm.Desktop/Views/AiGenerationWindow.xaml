@@ -9,7 +9,7 @@
         MinWidth="820"
         MinHeight="460"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -25,7 +25,7 @@
 
         <StackPanel>
             <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc AiWindowTitle}" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc AiIntroText}" />
         </StackPanel>
@@ -51,7 +51,7 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
                                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc PeriodMonthLabel}" />
-                                    <ComboBox Margin="0,6,0,0"
+                                    <ComboBox Margin="{StaticResource SpacingTop6}"
                                               DisplayMemberPath="DisplayName"
                                               IsEnabled="{Binding CanSelectPeriod}"
                                               ItemsSource="{Binding Months}"
@@ -59,24 +59,24 @@
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc PeriodYearLabel}" />
-                                    <ComboBox Margin="0,6,0,0"
+                                    <ComboBox Margin="{StaticResource SpacingTop6}"
                                               IsEnabled="{Binding CanSelectPeriod}"
                                               ItemsSource="{Binding Years}"
                                               SelectedItem="{Binding SelectedYear}" />
                                 </StackPanel>
                             </Grid>
-                            <TextBlock Margin="0,8,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop8}"
                                        Foreground="{DynamicResource ErrorBrush}"
                                        Text="{Binding PeriodWarningText}"
                                        TextWrapping="Wrap"
                                        Visibility="{Binding HasPeriodWarning, Converter={StaticResource BoolToVis}}" />
 
-                            <TextBlock Margin="0,16,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop16}"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc AiTextLabel}" />
                             <TextBox x:Name="SourceTextBox"
                                      Height="250"
-                                     Margin="0,6,0,0"
+                                     Margin="{StaticResource SpacingTop6}"
                                      VerticalContentAlignment="Top"
                                      AcceptsReturn="True"
                                      IsEnabled="{Binding IsInput}"
@@ -84,8 +84,8 @@
                                      Text="{Binding SourceText, UpdateSourceTrigger=PropertyChanged}"
                                      TextWrapping="Wrap"
                                      VerticalScrollBarVisibility="Auto" />
-                            <DockPanel Margin="0,6,0,0">
-                                <TextBlock Margin="12,0,0,0"
+                            <DockPanel Margin="{StaticResource SpacingTop6}">
+                                <TextBlock Margin="{StaticResource SpacingLeft12}"
                                            DockPanel.Dock="Right"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{Binding TextCounterText}" />
@@ -99,24 +99,24 @@
                             Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}">
                         <StackPanel Margin="{StaticResource CardPadding}">
                             <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiHelpTitle}" />
-                            <TextBlock Margin="0,10,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop10}"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc AiHelpRequiredTitle}" />
-                            <TextBlock Margin="0,4,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop4}"
                                        Style="{StaticResource HintTextStyle}"
                                        Text="{loc:Loc AiHelpRequiredText}" />
                             <Border Height="1"
-                                    Margin="0,10"
+                                    Margin="{StaticResource SpacingVertical10}"
                                     Background="{DynamicResource BorderBrush}" />
                             <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiHelpOptionalTitle}" />
-                            <TextBlock Margin="0,4,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop4}"
                                        Style="{StaticResource HintTextStyle}"
                                        Text="{loc:Loc AiHelpOptionalText}" />
                             <Border Height="1"
-                                    Margin="0,10"
+                                    Margin="{StaticResource SpacingVertical10}"
                                     Background="{DynamicResource BorderBrush}" />
                             <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiHelpNotSetTitle}" />
-                            <TextBlock Margin="0,4,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop4}"
                                        Style="{StaticResource HintTextStyle}"
                                        Text="{loc:Loc AiHelpNotSetText}" />
                         </StackPanel>
@@ -126,8 +126,8 @@
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel Margin="{StaticResource CardPadding}">
                                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc AiSummaryTitle}" />
-                                <TextBlock Margin="0,8,0,0"
-                                           LineHeight="20"
+                                <TextBlock Margin="{StaticResource SpacingTop8}"
+                                           LineHeight="{StaticResource LineHeightBody}"
                                            Text="{Binding SummaryText}"
                                            TextWrapping="Wrap" />
                                 <TextBlock Margin="{StaticResource FieldSpacing}"
@@ -143,10 +143,10 @@
                                 <TextBlock Foreground="{DynamicResource ErrorBrush}"
                                            Style="{StaticResource SectionTitleStyle}"
                                            Text="{loc:Loc AiClarificationsTitle}" />
-                                <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Clarifications}">
+                                <ItemsControl Margin="{StaticResource SpacingTop8}" ItemsSource="{Binding Clarifications}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <StackPanel Margin="0,0,0,10">
+                                            <StackPanel Margin="{StaticResource SpacingBottom10}">
                                                 <TextBlock FontWeight="SemiBold"
                                                            Text="{Binding Message}"
                                                            TextWrapping="Wrap" />
@@ -159,8 +159,8 @@
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
                                                             <Button MinHeight="30"
-                                                                    Margin="0,6,8,0"
-                                                                    Padding="10,4"
+                                                                    Margin="{StaticResource SpacingTop6Right8}"
+                                                                    Padding="{StaticResource PaddingCompactControl}"
                                                                     Command="{Binding DataContext.ChooseOptionCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                                     CommandParameter="{Binding Value}"
                                                                     Content="{Binding Label}"
@@ -182,17 +182,17 @@
                                 <TextBlock Foreground="{DynamicResource ErrorBrush}"
                                            Style="{StaticResource SectionTitleStyle}"
                                            Text="{loc:Loc AiUnsupportedTitle}" />
-                                <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Unsupported}">
+                                <ItemsControl Margin="{StaticResource SpacingTop8}" ItemsSource="{Binding Unsupported}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Margin="0,0,0,4" TextWrapping="Wrap">
+                                            <TextBlock Margin="{StaticResource SpacingBottom4}" TextWrapping="Wrap">
                                                 <Run Text="- " />
                                                 <Run Text="{Binding Mode=OneWay}" />
                                             </TextBlock>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <TextBlock Margin="0,6,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop6}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{loc:Loc AiUnsupportedActionHint}" />
                             </StackPanel>
@@ -221,7 +221,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <views:ResultStatusIcon Grid.Column="0"
-                                                        Margin="0,0,10,0"
+                                                        Margin="{StaticResource SpacingRight10}"
                                                         VerticalAlignment="Center"
                                                         Status="{Binding ReportStatus}" />
                                 <TextBlock Grid.Column="1"
@@ -235,18 +235,18 @@
                                      VerticalContentAlignment="Top"
                                      AcceptsReturn="True"
                                      Background="{DynamicResource WindowBackgroundBrush}"
-                                     BorderThickness="0"
+                                     BorderThickness="{StaticResource ThicknessZero}"
                                      IsReadOnly="True"
                                      Text="{Binding ReportText, Mode=OneWay}"
                                      TextWrapping="Wrap"
                                      VerticalScrollBarVisibility="Auto" />
-                            <Expander Margin="0,10,0,0"
+                            <Expander Margin="{StaticResource SpacingTop10}"
                                       Header="{loc:Loc CalculationTechnicalDetailsHeader}"
                                       Style="{StaticResource DetailsExpanderStyle}"
                                       Visibility="{Binding HasReportDetails, Converter={StaticResource BoolToVis}}">
                                 <TextBlock FontSize="{StaticResource FontSizeCaption}"
                                            Foreground="{DynamicResource SecondaryTextBrush}"
-                                           LineHeight="18"
+                                           LineHeight="{StaticResource LineHeightCaption}"
                                            Text="{Binding ReportDetails}"
                                            TextWrapping="Wrap" />
                             </Expander>
@@ -259,31 +259,31 @@
             </ScrollViewer>
 
             <Border Grid.Column="2"
-                    Padding="14"
+                    Padding="{StaticResource Padding14}"
                     Background="{DynamicResource PanelBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="8">
+                    BorderThickness="{StaticResource BorderThicknessThin}"
+                    CornerRadius="{StaticResource CornerRadiusLarge}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiModelSection}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{Binding ModelStatusText}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    FontWeight="SemiBold"
                                    Foreground="{DynamicResource ErrorBrush}"
                                    Text="{Binding ModelBlockReasonText}"
                                    TextWrapping="Wrap"
                                    Visibility="{Binding HasModelBlockReason, Converter={StaticResource BoolToVis}}" />
-                        <Button Margin="0,8,0,0"
+                        <Button Margin="{StaticResource SpacingTop8}"
                                 HorizontalAlignment="Left"
                                 Command="{Binding OpenModelSettingsCommand}"
                                 Style="{StaticResource SecondaryButtonStyle}">
                             <StackPanel Orientation="Horizontal">
-                                <views:AiIcon Width="16"
-                                              Height="16"
-                                              Margin="0,0,8,0"
+                                <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                              Height="{StaticResource IconSizeMedium}"
+                                              Margin="{StaticResource InlineSpacing}"
                                               VerticalAlignment="Center"
                                               Glyph="ModelSettings" />
                                 <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiButtonOpenSettings}" />
@@ -291,20 +291,20 @@
                         </Button>
 
                         <Border Height="1"
-                                Margin="0,12"
+                                Margin="{StaticResource SpacingVertical12}"
                                 Background="{DynamicResource BorderBrush}" />
 
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiPrecheckTitle}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc AiPrecheckLoading}"
                                    Visibility="{Binding IsPrechecking, Converter={StaticResource BoolToVis}}" />
-                        <TextBlock Margin="0,4,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop4}"
                                    Foreground="{DynamicResource ErrorBrush}"
                                    Text="{loc:Loc AiPrecheckNoEmployeesNotice}"
                                    TextWrapping="Wrap"
                                    Visibility="{Binding HasNoActiveEmployees, Converter={StaticResource BoolToVis}}" />
-                        <Expander Margin="0,8,0,0"
+                        <Expander Margin="{StaticResource SpacingTop8}"
                                   Header="{loc:Loc AiActiveEmployeesTitle}"
                                   Style="{StaticResource DetailsExpanderStyle}"
                                   Visibility="{Binding HasActiveEmployees, Converter={StaticResource BoolToVis}}">
@@ -312,7 +312,7 @@
                                 <ItemsControl ItemsSource="{Binding ActiveEmployees}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Margin="0,1"
+                                            <TextBlock Margin="{StaticResource SpacingVertical1}"
                                                        FontSize="{StaticResource FontSizeCaption}"
                                                        Foreground="{DynamicResource SecondaryTextBrush}"
                                                        Text="{Binding}"
@@ -324,26 +324,26 @@
                         </Expander>
 
                         <StackPanel Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}">
-                            <StackPanel Margin="0,12,0,0" Visibility="{Binding HasExample, Converter={StaticResource BoolToVis}}">
+                            <StackPanel Margin="{StaticResource FieldSpacing}" Visibility="{Binding HasExample, Converter={StaticResource BoolToVis}}">
                                 <Border Height="1"
-                                        Margin="0,0,0,12"
+                                        Margin="{StaticResource SpacingBottom12}"
                                         Background="{DynamicResource BorderBrush}" />
                                 <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiGenerationExampleTitle}" />
-                                <TextBlock Margin="0,4,0,0"
+                                <TextBlock Margin="{StaticResource SpacingTop4}"
                                            Style="{StaticResource HintTextStyle}"
                                            Text="{loc:Loc AiGenerationExampleHint}" />
-                                <Button Margin="0,8,0,0"
+                                <Button Margin="{StaticResource SpacingTop8}"
                                         HorizontalAlignment="Stretch"
                                         Command="{Binding InsertExampleCommand}"
                                         Style="{StaticResource SuggestionButtonStyle}">
-                                    <TextBlock LineHeight="18"
+                                    <TextBlock LineHeight="{StaticResource LineHeightCaption}"
                                                Text="{Binding ExampleText}"
                                                TextWrapping="Wrap" />
                                 </Button>
                             </StackPanel>
                         </StackPanel>
 
-                        <Expander Margin="0,10,0,0"
+                        <Expander Margin="{StaticResource SpacingTop10}"
                                   Header="{loc:Loc AiNewMonthInfoTitle}"
                                   Style="{StaticResource DetailsExpanderStyle}">
                             <TextBlock Style="{StaticResource HintTextStyle}" Text="{loc:Loc AiNewMonthInfo}" />
@@ -371,9 +371,9 @@
                     ToolTipService.ShowOnDisabled="True"
                     Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}">
                 <StackPanel Orientation="Horizontal">
-                    <views:AiIcon Width="16"
-                                  Height="16"
-                                  Margin="0,0,8,0"
+                    <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                  Height="{StaticResource IconSizeMedium}"
+                                  Margin="{StaticResource InlineSpacing}"
                                   VerticalAlignment="Center"
                                   Glyph="Interpret"
                                   SparkleBrush="{DynamicResource OnAccentTextBrush}" />
@@ -397,9 +397,9 @@
                     ToolTipService.ShowOnDisabled="True"
                     Visibility="{Binding ShowConfirmButton, Converter={StaticResource BoolToVis}}">
                 <StackPanel Orientation="Horizontal">
-                    <views:AiIcon Width="16"
-                                  Height="16"
-                                  Margin="0,0,8,0"
+                    <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                  Height="{StaticResource IconSizeMedium}"
+                                  Margin="{StaticResource InlineSpacing}"
                                   VerticalAlignment="Center"
                                   Glyph="ConfirmCalculate"
                                   SparkleBrush="{DynamicResource OnAccentTextBrush}" />

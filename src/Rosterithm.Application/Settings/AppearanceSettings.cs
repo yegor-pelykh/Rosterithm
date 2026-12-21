@@ -32,13 +32,13 @@ public sealed record AppearanceSettings
 
     public string ConflictColor { get; init; } = AppColors.LightConflict;
 
-    public double RowHeight { get; init; } = 64;
+    public double RowHeight { get; init; } = AppearanceSettingsPolicy.DefaultRowHeight;
 
-    public double DayColumnWidth { get; init; } = 124;
+    public double DayColumnWidth { get; init; } = AppearanceSettingsPolicy.DefaultDayColumnWidth;
 
-    public double EmployeeColumnWidth { get; init; } = 232;
+    public double EmployeeColumnWidth { get; init; } = AppearanceSettingsPolicy.DefaultEmployeeColumnWidth;
 
-    public double CellFontSize { get; init; } = 12.5;
+    public double CellFontSize { get; init; } = AppearanceSettingsPolicy.DefaultCellFontSize;
 
     public bool ShowShiftTime { get; init; } = true;
 
@@ -51,6 +51,10 @@ public sealed record AppearanceSettings
 
 public static class AppearanceSettingsPolicy
 {
+    public const double DefaultRowHeight = 64;
+    public const double DefaultDayColumnWidth = 124;
+    public const double DefaultEmployeeColumnWidth = 232;
+    public const double DefaultCellFontSize = 12.5;
     public const double MinRowHeight = 40;
     public const double MaxRowHeight = 140;
     public const double MinDayColumnWidth = 60;
@@ -77,10 +81,10 @@ public static class AppearanceSettingsPolicy
             EmptyBackground = AppColors.DarkEmptyBackground,
             EmptyWeekendBackground = AppColors.DarkEmptyWeekendBackground,
             ConflictColor = AppColors.DarkConflict,
-            RowHeight = 64,
-            DayColumnWidth = 124,
-            EmployeeColumnWidth = 232,
-            CellFontSize = 12.5,
+            RowHeight = DefaultRowHeight,
+            DayColumnWidth = DefaultDayColumnWidth,
+            EmployeeColumnWidth = DefaultEmployeeColumnWidth,
+            CellFontSize = DefaultCellFontSize,
             ShowShiftTime = true,
             ShowShiftDuration = true,
             ShowPosition = true,

@@ -68,7 +68,7 @@ public partial class EmployeeManagementWindow : Window
         AdornerLayer? adornerLayer = null;
         try
         {
-            sourceItem.Opacity = 0.45;
+            sourceItem.Opacity = (double)FindResource("OpacityDisabled");
             var preview = CreateDragPreview(source, sourceItem.ActualWidth);
             adornerLayer = AdornerLayer.GetAdornerLayer(EmployeesList);
             if (adornerLayer is not null)
@@ -232,8 +232,10 @@ public partial class EmployeeManagementWindow : Window
 
     private FrameworkElement CreateDragPreview(EmployeeRowViewModel employee, double width)
     {
-        var grid = new Grid { Margin = new Thickness(12) };
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
+        var grid = new Grid { Margin = (Thickness)FindResource("DensePadding") };
+        grid.ColumnDefinitions.Add(
+            new ColumnDefinition { Width = new GridLength((double)FindResource("DragHandleWidth")) }
+        );
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
@@ -248,7 +250,7 @@ public partial class EmployeeManagementWindow : Window
 
         var employeeInfo = new StackPanel
         {
-            Margin = new Thickness(4, 0, 12, 0),
+            Margin = (Thickness)FindResource("SpacingLeft4Right12"),
             VerticalAlignment = VerticalAlignment.Center,
         };
         employeeInfo.Children.Add(
@@ -263,7 +265,7 @@ public partial class EmployeeManagementWindow : Window
         employeeInfo.Children.Add(
             new TextBlock
             {
-                Margin = new Thickness(0, 2, 0, 0),
+                Margin = (Thickness)FindResource("SpacingTop2"),
                 Text = employee.Position,
                 FontSize = (double)FindResource("FontSizeCaption"),
                 Foreground = (Brush)FindResource("SecondaryTextBrush"),
@@ -285,12 +287,12 @@ public partial class EmployeeManagementWindow : Window
 
         return new Border
         {
-            Width = Math.Max(180, width),
+            Width = Math.Max((double)FindResource("DragPreviewMinWidth"), width),
             Background = (Brush)FindResource("SurfaceBrush"),
             BorderBrush = (Brush)FindResource("AccentBrush"),
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(6),
-            Opacity = 0.95,
+            BorderThickness = (Thickness)FindResource("BorderThicknessThin"),
+            CornerRadius = (CornerRadius)FindResource("CornerRadiusMedium"),
+            Opacity = (double)FindResource("OpacityDragPreview"),
             IsHitTestVisible = false,
             Child = grid,
         };
@@ -311,7 +313,8 @@ public partial class EmployeeManagementWindow : Window
 
         public void Move(Point cursorPosition)
         {
-            _position = new Point(cursorPosition.X + 12, cursorPosition.Y + 12);
+            var offset = (double)FindResource("Spacing12");
+            _position = new Point(cursorPosition.X + offset, cursorPosition.Y + offset);
             InvalidateArrange();
         }
 

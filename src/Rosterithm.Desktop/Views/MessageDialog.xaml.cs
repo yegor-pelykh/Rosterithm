@@ -37,8 +37,8 @@ public partial class MessageDialog : Window
             var button = new Button
             {
                 Content = definition.Label,
-                MinWidth = 96,
-                Margin = new Thickness(8, 0, 0, 0),
+                MinWidth = (double)FindResource("DialogButtonMinWidth"),
+                Margin = (Thickness)FindResource("ButtonGap"),
                 IsDefault = definition.IsDefault,
                 IsCancel = definition.IsCancel,
                 Style = (Style)FindResource(definition.IsPrimary ? "PrimaryButtonStyle" : "SecondaryButtonStyle"),

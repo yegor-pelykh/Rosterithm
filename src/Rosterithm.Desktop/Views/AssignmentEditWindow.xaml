@@ -5,7 +5,7 @@
         Title="{loc:Loc AssignmentEditTitle}"
         Width="460"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -29,31 +29,31 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <TextBlock Margin="0,0,0,12"
+                <TextBlock Margin="{StaticResource SpacingBottom12}"
                            Style="{StaticResource FieldLabelStyle}"
                            Text="{loc:Loc AssignmentEmployeeLabel}" />
                 <TextBlock Grid.Column="1"
-                           Margin="0,0,0,12"
+                           Margin="{StaticResource SpacingBottom12}"
                            FontWeight="SemiBold"
                            Text="{Binding EmployeeDisplayName}" />
 
                 <TextBlock Grid.Row="1"
-                           Margin="0,0,0,12"
+                           Margin="{StaticResource SpacingBottom12}"
                            Style="{StaticResource FieldLabelStyle}"
                            Text="{loc:Loc AssignmentDateLabel}" />
                 <TextBlock Grid.Row="1"
                            Grid.Column="1"
-                           Margin="0,0,0,12"
+                           Margin="{StaticResource SpacingBottom12}"
                            Text="{Binding DateText}" />
 
                 <TextBlock Grid.Row="2"
-                           Margin="0,0,0,12"
+                           Margin="{StaticResource SpacingBottom12}"
                            VerticalAlignment="Center"
                            Style="{StaticResource FieldLabelStyle}"
                            Text="{loc:Loc AssignmentStatusLabel}" />
                 <ComboBox Grid.Row="2"
                           Grid.Column="1"
-                          Margin="0,0,0,12"
+                          Margin="{StaticResource SpacingBottom12}"
                           DisplayMemberPath="DisplayName"
                           ItemsSource="{Binding StatusOptions}"
                           SelectedItem="{Binding SelectedStatus}" />
@@ -80,35 +80,35 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <TextBlock Margin="0,0,0,12"
+                        <TextBlock Margin="{StaticResource SpacingBottom12}"
                                    VerticalAlignment="Center"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Text="{loc:Loc AssignmentStartLabel}" />
                         <ComboBox Grid.Column="1"
-                                  Margin="0,0,0,12"
+                                  Margin="{StaticResource SpacingBottom12}"
                                   DisplayMemberPath="DisplayText"
                                   ItemsSource="{Binding StartOptions}"
                                   SelectedItem="{Binding SelectedStart}" />
 
                         <TextBlock Grid.Row="1"
-                                   Margin="0,0,0,12"
+                                   Margin="{StaticResource SpacingBottom12}"
                                    VerticalAlignment="Center"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Text="{loc:Loc AssignmentDurationLabel}" />
                         <ComboBox Grid.Row="1"
                                   Grid.Column="1"
-                                  Margin="0,0,0,12"
+                                  Margin="{StaticResource SpacingBottom12}"
                                   DisplayMemberPath="DisplayText"
                                   ItemsSource="{Binding DurationOptions}"
                                   SelectedItem="{Binding SelectedDuration}" />
 
                         <TextBlock Grid.Row="2"
-                                   Margin="0,0,0,4"
+                                   Margin="{StaticResource SpacingBottom4}"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Text="{loc:Loc AssignmentEndLabel}" />
                         <TextBlock Grid.Row="2"
                                    Grid.Column="1"
-                                   Margin="0,0,0,4"
+                                   Margin="{StaticResource SpacingBottom4}"
                                    FontWeight="SemiBold"
                                    Text="{Binding EndText}" />
                     </Grid>

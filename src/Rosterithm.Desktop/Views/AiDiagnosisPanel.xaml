@@ -10,38 +10,38 @@
             <TextBlock Style="{StaticResource SectionTitleStyle}"
                        Text="{Binding PanelTitle}"
                        TextWrapping="Wrap" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{Binding PanelHint}"
                        TextWrapping="Wrap" />
 
-            <Button Margin="0,14,0,0"
+            <Button Margin="{StaticResource SpacingTop14}"
                     HorizontalAlignment="Left"
                     Command="{Binding RunAnalysisCommand}"
                     Style="{StaticResource SecondaryButtonStyle}"
                     Visibility="{Binding ShowCompactCommandTrigger, Converter={StaticResource BoolToVis}}">
                 <StackPanel Orientation="Horizontal">
-                    <views:AiIcon Width="16"
-                                  Height="16"
-                                  Margin="0,0,8,0"
+                    <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                  Height="{StaticResource IconSizeMedium}"
+                                  Margin="{StaticResource InlineSpacing}"
                                   VerticalAlignment="Center"
                                   Glyph="Diagnosis" />
                     <TextBlock VerticalAlignment="Center" Text="{Binding RunButtonText}" />
                 </StackPanel>
             </Button>
 
-            <StackPanel Margin="0,12,0,0" Visibility="{Binding ShowModelProblem, Converter={StaticResource BoolToVis}}">
+            <StackPanel Margin="{StaticResource FieldSpacing}" Visibility="{Binding ShowModelProblem, Converter={StaticResource BoolToVis}}">
                 <TextBlock Foreground="{DynamicResource ErrorBrush}"
                            Text="{Binding ModelHintText}"
                            TextWrapping="Wrap" />
-                <Button Margin="0,10,0,0"
+                <Button Margin="{StaticResource SpacingTop10}"
                         HorizontalAlignment="Left"
                         Command="{Binding OpenModelSettingsCommand}"
                         Style="{StaticResource SecondaryButtonStyle}">
                     <StackPanel Orientation="Horizontal">
-                        <views:AiIcon Width="16"
-                                      Height="16"
-                                      Margin="0,0,8,0"
+                        <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                      Height="{StaticResource IconSizeMedium}"
+                                      Margin="{StaticResource InlineSpacing}"
                                       VerticalAlignment="Center"
                                       Glyph="ModelSettings" />
                         <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiButtonOpenSettings}" />
@@ -49,40 +49,40 @@
                 </Button>
             </StackPanel>
 
-            <TextBlock Margin="0,10,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop10}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{Binding ModelHintText}"
                        TextWrapping="Wrap"
                        Visibility="{Binding ShowModelLoadHint, Converter={StaticResource BoolToVis}}" />
 
-            <Button Margin="0,14,0,0"
+            <Button Margin="{StaticResource SpacingTop14}"
                     HorizontalAlignment="Left"
                     Command="{Binding RunAnalysisCommand}"
                     Style="{StaticResource SecondaryButtonStyle}"
                     Visibility="{Binding ShowPrimaryRunButton, Converter={StaticResource BoolToVis}}">
                 <StackPanel Orientation="Horizontal">
-                    <views:AiIcon Width="16"
-                                  Height="16"
-                                  Margin="0,0,8,0"
+                    <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                  Height="{StaticResource IconSizeMedium}"
+                                  Margin="{StaticResource InlineSpacing}"
                                   VerticalAlignment="Center"
                                   Glyph="Diagnosis" />
                     <TextBlock VerticalAlignment="Center" Text="{Binding RunButtonText}" />
                 </StackPanel>
             </Button>
 
-            <Border Margin="0,14,0,0"
-                    Padding="12"
+            <Border Margin="{StaticResource SpacingTop14}"
+                    Padding="{StaticResource DensePadding}"
                     Background="{DynamicResource PanelBrush}"
-                    CornerRadius="6"
+                    CornerRadius="{StaticResource CornerRadiusMedium}"
                     Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                     <TextBlock FontWeight="SemiBold"
                                Text="{Binding OperationMessage}"
                                TextWrapping="Wrap" />
                     <ProgressBar Height="6"
-                                 Margin="0,8,0,0"
+                                 Margin="{StaticResource SpacingTop8}"
                                  IsIndeterminate="True" />
-                    <Button Margin="0,10,0,0"
+                    <Button Margin="{StaticResource SpacingTop10}"
                             HorizontalAlignment="Left"
                             Command="{Binding CancelAnalysisCommand}"
                             Content="{loc:Loc ButtonCancel}"
@@ -90,28 +90,28 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock Margin="0,12,0,0"
+            <TextBlock Margin="{StaticResource FieldSpacing}"
                        Foreground="{DynamicResource ErrorBrush}"
                        Text="{Binding FailureText}"
                        TextWrapping="Wrap"
                        Visibility="{Binding HasFailure, Converter={StaticResource BoolToVis}}" />
 
-            <StackPanel Margin="0,14,0,0" Visibility="{Binding HasResult, Converter={StaticResource BoolToVis}}">
+            <StackPanel Margin="{StaticResource SpacingTop14}" Visibility="{Binding HasResult, Converter={StaticResource BoolToVis}}">
                 <StackPanel Visibility="{Binding HasCauses, Converter={StaticResource BoolToVis}}">
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiDiagnosisCausesTitle}" />
-                    <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Causes}">
+                    <ItemsControl Margin="{StaticResource SpacingTop8}" ItemsSource="{Binding Causes}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Margin="0,0,0,8"
-                                        Padding="12"
+                                <Border Margin="{StaticResource SpacingBottom8}"
+                                        Padding="{StaticResource DensePadding}"
                                         Background="{DynamicResource PanelBrush}"
-                                        CornerRadius="6">
+                                        CornerRadius="{StaticResource CornerRadiusMedium}">
                                     <StackPanel>
                                         <TextBlock FontWeight="SemiBold"
                                                    Text="{Binding Title}"
                                                    TextWrapping="Wrap" />
-                                        <TextBlock Margin="0,4,0,0"
-                                                   LineHeight="19"
+                                        <TextBlock Margin="{StaticResource SpacingTop4}"
+                                                   LineHeight="{StaticResource LineHeightBody}"
                                                    Text="{Binding Explanation}"
                                                    TextWrapping="Wrap" />
                                     </StackPanel>
@@ -121,40 +121,40 @@
                     </ItemsControl>
                 </StackPanel>
 
-                <StackPanel Margin="0,6,0,0" Visibility="{Binding HasSuggestions, Converter={StaticResource BoolToVis}}">
+                <StackPanel Margin="{StaticResource SpacingTop6}" Visibility="{Binding HasSuggestions, Converter={StaticResource BoolToVis}}">
                     <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiDiagnosisSuggestionsTitle}" />
-                    <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Suggestions}">
+                    <ItemsControl Margin="{StaticResource SpacingTop8}" ItemsSource="{Binding Suggestions}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Margin="0,0,0,8"
-                                        Padding="12"
+                                <Border Margin="{StaticResource SpacingBottom8}"
+                                        Padding="{StaticResource DensePadding}"
                                         Background="{DynamicResource PanelBrush}"
-                                        CornerRadius="6">
+                                        CornerRadius="{StaticResource CornerRadiusMedium}">
                                     <StackPanel>
                                         <TextBlock FontWeight="SemiBold"
                                                    Text="{Binding Title}"
                                                    TextWrapping="Wrap" />
-                                        <TextBlock Margin="0,4,0,0"
-                                                   LineHeight="19"
+                                        <TextBlock Margin="{StaticResource SpacingTop4}"
+                                                   LineHeight="{StaticResource LineHeightBody}"
                                                    Text="{Binding Description}"
                                                    TextWrapping="Wrap" />
-                                        <Border Margin="0,8,0,0"
-                                                Padding="8,3"
+                                        <Border Margin="{StaticResource SpacingTop8}"
+                                                Padding="{StaticResource PaddingBadge}"
                                                 HorizontalAlignment="Left"
                                                 BorderBrush="{DynamicResource SavedBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="10"
+                                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                                CornerRadius="{StaticResource CornerRadiusCard}"
                                                 Visibility="{Binding ConfirmedByCalculation, Converter={StaticResource BoolToVis}}">
                                             <TextBlock FontSize="{StaticResource FontSizeCaption}"
                                                        Foreground="{DynamicResource SavedBrush}"
                                                        Text="{Binding BadgeText}" />
                                         </Border>
-                                        <Border Margin="0,8,0,0"
-                                                Padding="8,3"
+                                        <Border Margin="{StaticResource SpacingTop8}"
+                                                Padding="{StaticResource PaddingBadge}"
                                                 HorizontalAlignment="Left"
                                                 BorderBrush="{DynamicResource UnsavedBrush}"
-                                                BorderThickness="1"
-                                                CornerRadius="10"
+                                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                                CornerRadius="{StaticResource CornerRadiusCard}"
                                                 Visibility="{Binding IsAssumption, Converter={StaticResource BoolToVis}}">
                                             <TextBlock FontSize="{StaticResource FontSizeCaption}"
                                                        Foreground="{DynamicResource UnsavedBrush}"
@@ -167,7 +167,7 @@
                     </ItemsControl>
                 </StackPanel>
 
-                <TextBlock Margin="0,12,0,0"
+                <TextBlock Margin="{StaticResource FieldSpacing}"
                            Style="{StaticResource HintTextStyle}"
                            Text="{Binding PanelFooterNote}"
                            TextWrapping="Wrap" />

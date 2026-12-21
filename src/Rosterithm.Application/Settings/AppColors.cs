@@ -83,4 +83,6 @@ public static class AppColors
     public const string DarkScrollThumbPressed = "#6B7FA3";
     public const string DarkGridHeader = "#1D2535";
     public const string DarkGridWeekendHeader = "#263149";
+
+    public const double BorderBlendAmount = 0.22;
 }

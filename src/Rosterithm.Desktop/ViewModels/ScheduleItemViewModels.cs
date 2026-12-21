@@ -86,7 +86,7 @@ public sealed class SchedulePalette
         EmptyForeground = emptyForeground;
         Conflict = conflict;
         HighlightWeekends = highlightWeekends;
-        Transparent = AppThemeService.CreateBrush(Color.FromArgb(0, 0, 0, 0));
+        Transparent = Brushes.Transparent;
     }
 
     public static SchedulePalette Create(AppearanceSettings? appearance)
@@ -169,7 +169,8 @@ public sealed class SchedulePalette
 
     private static Brush Brush(Color color) => AppThemeService.CreateBrush(color);
 
-    private static Brush Border(Color background, Color foreground) => Brush(Blend(background, foreground, 0.22));
+    private static Brush Border(Color background, Color foreground) =>
+        Brush(Blend(background, foreground, AppColors.BorderBlendAmount));
 
     private static Color Blend(Color first, Color second, double amount) =>
         Color.FromRgb(
@@ -284,7 +285,7 @@ public sealed class DayCellViewModel
             HasConflict = true;
             text = "⚠ " + text;
             border = palette.Conflict;
-            BorderThickness = new Thickness(2);
+            BorderThickness = new Thickness(AppMetrics.ScheduleConflictBorderThickness);
             if (assignment is null || !ScheduleTimeRules.IsValidAssignment(assignment))
             {
                 foreground = palette.Conflict;
@@ -299,7 +300,7 @@ public sealed class DayCellViewModel
         }
         else
         {
-            BorderThickness = new Thickness(1);
+            BorderThickness = new Thickness(AppMetrics.ScheduleCellBorderThickness);
         }
 
         Text = text;

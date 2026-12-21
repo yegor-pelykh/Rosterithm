@@ -9,7 +9,7 @@
         MinWidth="560"
         MinHeight="560"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -26,7 +26,7 @@
 
         <StackPanel>
             <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc ExportWindowTitle}" />
-            <TextBlock Margin="0,6,0,0"
+            <TextBlock Margin="{StaticResource SpacingTop6}"
                        Style="{StaticResource HintTextStyle}"
                        Text="{loc:Loc ExportIntro}" />
             <TextBlock Margin="{StaticResource FieldSpacing}"
@@ -35,7 +35,7 @@
                        Text="{Binding TargetText}" />
         </StackPanel>
 
-        <StackPanel Grid.Row="1" Margin="0,12,0,0">
+        <StackPanel Grid.Row="1" Margin="{StaticResource FieldSpacing}">
             <StackPanel.Style>
                 <Style TargetType="StackPanel">
                     <Setter Property="Visibility" Value="Collapsed" />
@@ -46,11 +46,11 @@
                     </Style.Triggers>
                 </Style>
             </StackPanel.Style>
-            <Border Padding="10,8"
+            <Border Padding="{StaticResource PaddingCompact}"
                     Background="{DynamicResource PanelBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="6">
+                    BorderThickness="{StaticResource BorderThicknessThin}"
+                    CornerRadius="{StaticResource CornerRadiusMedium}">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -60,9 +60,9 @@
                         <Border Grid.Column="0"
                                 Width="20"
                                 Height="20"
-                                Margin="0,1,8,0"
+                                Margin="{StaticResource StatusIconMargin}"
                                 VerticalAlignment="Top"
-                                CornerRadius="10">
+                                CornerRadius="{StaticResource CornerRadiusCard}">
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
@@ -81,7 +81,7 @@
                             </Border.Style>
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
-                                       FontSize="12"
+                                       FontSize="{StaticResource FontSizeCaption}"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource OnAccentTextBrush}"
                                        Text="{Binding StatusGlyph}" />
@@ -89,11 +89,11 @@
                         <TextBlock Grid.Column="1"
                                    VerticalAlignment="Center"
                                    Foreground="{DynamicResource PrimaryTextBrush}"
-                                   LineHeight="19"
+                                   LineHeight="{StaticResource LineHeightBody}"
                                    Text="{Binding StatusText}"
                                    TextWrapping="Wrap" />
                     </Grid>
-                    <StackPanel Margin="28,8,0,0"
+                    <StackPanel Margin="{StaticResource ScheduleExportOptionsMargin}"
                                 Orientation="Horizontal"
                                 Visibility="{Binding HasExportedFile, Converter={StaticResource BoolToVis}}">
                         <Button Command="{Binding OpenFileCommand}"
@@ -107,7 +107,7 @@
                 </StackPanel>
             </Border>
             <ProgressBar Height="8"
-                         Margin="0,8,0,0"
+                         Margin="{StaticResource SpacingTop8}"
                          IsIndeterminate="True"
                          Visibility="{Binding IsExporting, Converter={StaticResource BoolToVis}}" />
         </StackPanel>
@@ -120,20 +120,20 @@
                 <Border Style="{StaticResource CardBorderStyle}">
                     <StackPanel Margin="{StaticResource CardPadding}">
                         <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc ExportSectionFormat}" />
-                        <RadioButton Margin="0,12,0,0"
+                        <RadioButton Margin="{StaticResource FieldSpacing}"
                                      Content="{loc:Loc ExportFormatXlsx}"
                                      GroupName="ExportFormat"
                                      IsChecked="{Binding IsExcelSelected, Mode=TwoWay}"
                                      IsEnabled="{Binding IsNotExporting}" />
-                        <TextBlock Margin="23,3,0,0"
+                        <TextBlock Margin="{StaticResource OptionDescriptionMargin}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc ExportFormatXlsxHint}" />
-                        <RadioButton Margin="0,12,0,0"
+                        <RadioButton Margin="{StaticResource FieldSpacing}"
                                      Content="{loc:Loc ExportFormatPng}"
                                      GroupName="ExportFormat"
                                      IsChecked="{Binding IsImageSelected, Mode=TwoWay}"
                                      IsEnabled="{Binding IsNotExporting}" />
-                        <TextBlock Margin="23,3,0,0"
+                        <TextBlock Margin="{StaticResource OptionDescriptionMargin}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc ExportFormatPngHint}" />
                     </StackPanel>
@@ -142,7 +142,7 @@
                 <Border Margin="{StaticResource CardSpacing}" Style="{StaticResource CardBorderStyle}">
                     <StackPanel Margin="{StaticResource CardPadding}">
                         <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc ExportSectionOptions}" />
-                        <Grid Margin="0,12,0,0">
+                        <Grid Margin="{StaticResource FieldSpacing}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="190" />
                                 <ColumnDefinition Width="*" />
@@ -162,14 +162,14 @@
                                       ItemsSource="{Binding Languages}"
                                       SelectedItem="{Binding SelectedLanguage}" />
                             <TextBlock Grid.Row="1"
-                                       Margin="0,10,0,0"
+                                       Margin="{StaticResource SpacingTop10}"
                                        VerticalAlignment="Center"
                                        Style="{StaticResource FieldLabelStyle}"
                                        Text="{loc:Loc ExportPaperSizeLabel}" />
                             <ComboBox Grid.Row="1"
                                       Grid.Column="1"
                                       MinWidth="200"
-                                      Margin="0,10,0,0"
+                                      Margin="{StaticResource SpacingTop10}"
                                       HorizontalAlignment="Left"
                                       DisplayMemberPath="DisplayName"
                                       IsEnabled="{Binding IsNotExporting}"
@@ -178,18 +178,18 @@
                         </Grid>
 
                         <Border Height="1"
-                                Margin="0,14"
+                                Margin="{StaticResource SpacingVertical14}"
                                 Background="{DynamicResource BorderBrush}" />
                         <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc ExportShiftDisplayLabel}" />
-                        <TextBlock Margin="0,6,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop6}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc SettingsShiftDisplayHint}"
                                    TextWrapping="Wrap" />
-                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource SpacingTop10}" Orientation="Horizontal">
                             <CheckBox Content="{loc:Loc ExportShowShiftTimeOption}"
                                       IsChecked="{Binding ShowShiftTime}"
                                       IsEnabled="{Binding IsNotExporting}" />
-                            <CheckBox Margin="20,0,0,0"
+                            <CheckBox Margin="{StaticResource SpacingLeft20}"
                                       Content="{loc:Loc ExportShowShiftDurationOption}"
                                       IsChecked="{Binding ShowShiftDuration}"
                                       IsEnabled="{Binding IsNotExporting}" />
@@ -197,22 +197,22 @@
 
                         <StackPanel Visibility="{Binding IsExcelSelected, Converter={StaticResource BoolToVis}}">
                             <Border Height="1"
-                                    Margin="0,14"
+                                    Margin="{StaticResource SpacingVertical14}"
                                     Background="{DynamicResource BorderBrush}" />
                             <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc ExportExcelSheetsLabel}" />
-                            <CheckBox Margin="0,10,0,0"
+                            <CheckBox Margin="{StaticResource SpacingTop10}"
                                       Content="{loc:Loc ExportSheetLegendOption}"
                                       IsChecked="{Binding IncludeLegend}"
                                       IsEnabled="{Binding IsNotExporting}" />
-                            <CheckBox Margin="0,8,0,0"
+                            <CheckBox Margin="{StaticResource SpacingTop8}"
                                       Content="{loc:Loc ExportSheetTotalsOption}"
                                       IsChecked="{Binding IncludeTotals}"
                                       IsEnabled="{Binding IsNotExporting}" />
-                            <CheckBox Margin="0,8,0,0"
+                            <CheckBox Margin="{StaticResource SpacingTop8}"
                                       Content="{loc:Loc ExportSheetConflictsOption}"
                                       IsChecked="{Binding IncludeConflicts}"
                                       IsEnabled="{Binding IsNotExporting}" />
-                            <TextBlock Margin="0,10,0,0"
+                            <TextBlock Margin="{StaticResource SpacingTop10}"
                                        Style="{StaticResource HintTextStyle}"
                                        Text="{loc:Loc ExportExcelHint}"
                                        TextWrapping="Wrap" />
@@ -220,17 +220,17 @@
 
                         <StackPanel Visibility="{Binding IsImageSelected, Converter={StaticResource BoolToVis}}">
                             <Border Height="1"
-                                    Margin="0,14"
+                                    Margin="{StaticResource SpacingVertical14}"
                                     Background="{DynamicResource BorderBrush}" />
                             <TextBlock Style="{StaticResource HintTextStyle}"
                                        Text="{loc:Loc ExportPngHint}"
                                        TextWrapping="Wrap" />
-                            <Border Margin="0,10,0,0"
-                                    Padding="10,8"
+                            <Border Margin="{StaticResource SpacingTop10}"
+                                    Padding="{StaticResource PaddingCompact}"
                                     Background="{DynamicResource ConflictPanelBackgroundBrush}"
                                     BorderBrush="{DynamicResource ConflictPanelBorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="6"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusMedium}"
                                     Visibility="{Binding HasImageReadabilityWarning, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Foreground="{DynamicResource ConflictTextBrush}"
                                            Text="{loc:Loc ExportPngSmallWarning}"
@@ -243,68 +243,68 @@
                 <Border Margin="{StaticResource CardSpacing}" Style="{StaticResource CardBorderStyle}">
                     <StackPanel Margin="{StaticResource CardPadding}">
                         <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc ExportSectionColors}" />
-                        <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource FieldSpacing}" Orientation="Horizontal">
                             <Border Width="28"
                                     Height="28"
-                                    Margin="0,0,6,0"
+                                    Margin="{StaticResource SpacingRight6}"
                                     Background="{Binding WorkBackgroundSwatch}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}"
                                     ToolTip="{loc:Loc SettingsColorWorkBackground}" />
                             <Border Width="28"
                                     Height="28"
-                                    Margin="0,0,6,0"
+                                    Margin="{StaticResource SpacingRight6}"
                                     Background="{Binding DayOffBackgroundSwatch}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}"
                                     ToolTip="{loc:Loc SettingsColorDayOffBackground}" />
                             <Border Width="28"
                                     Height="28"
-                                    Margin="0,0,6,0"
+                                    Margin="{StaticResource SpacingRight6}"
                                     Background="{Binding VacationBackgroundSwatch}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}"
                                     ToolTip="{loc:Loc SettingsColorVacationBackground}" />
                             <Border Width="28"
                                     Height="28"
-                                    Margin="0,0,6,0"
+                                    Margin="{StaticResource SpacingRight6}"
                                     Background="{Binding SickLeaveBackgroundSwatch}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}"
                                     ToolTip="{loc:Loc SettingsColorSickLeaveBackground}" />
                             <Border Width="28"
                                     Height="28"
-                                    Margin="0,0,6,0"
+                                    Margin="{StaticResource SpacingRight6}"
                                     Background="{Binding EmptyBackgroundSwatch}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}"
                                     ToolTip="{loc:Loc SettingsColorEmpty}" />
                             <Border Width="28"
                                     Height="28"
-                                    Margin="0,0,6,0"
+                                    Margin="{StaticResource SpacingRight6}"
                                     Background="{Binding EmptyWeekendBackgroundSwatch}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}"
                                     ToolTip="{loc:Loc SettingsColorEmptyWeekend}" />
                             <Border Width="28"
                                     Height="28"
                                     Background="{Binding ConflictSwatch}"
                                     BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="4"
+                                    BorderThickness="{StaticResource BorderThicknessThin}"
+                                    CornerRadius="{StaticResource CornerRadiusSmall}"
                                     ToolTip="{loc:Loc SettingsColorConflict}" />
                         </StackPanel>
-                        <TextBlock Margin="0,10,0,0"
+                        <TextBlock Margin="{StaticResource SpacingTop10}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{loc:Loc ExportColorsHint}"
                                    TextWrapping="Wrap" />
-                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                        <StackPanel Margin="{StaticResource SpacingTop10}" Orientation="Horizontal">
                             <Button Command="{Binding CustomizeColorsCommand}"
                                     Content="{loc:Loc ExportColorsCustomize}"
                                     Style="{StaticResource SecondaryButtonStyle}" />

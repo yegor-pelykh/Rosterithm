@@ -7,7 +7,7 @@
         MinWidth="480"
         MaxHeight="640"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -23,17 +23,17 @@
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal">
-            <Border Width="36"
-                    Height="36"
-                    Margin="0,0,12,0"
+            <Border Width="{StaticResource IconBadgeSizeSmall}"
+                    Height="{StaticResource IconBadgeSizeSmall}"
+                    Margin="{StaticResource SpacingRight12}"
                     VerticalAlignment="Center"
                     Background="{DynamicResource PanelBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="18">
-                <Viewbox Width="18" Height="18">
-                    <Path Width="16"
-                          Height="16"
+                    BorderThickness="{StaticResource BorderThicknessThin}"
+                    CornerRadius="{StaticResource CornerRadiusRound}">
+                <Viewbox Width="{StaticResource IconSizeLarge}" Height="{StaticResource IconSizeLarge}">
+                    <Path Width="{StaticResource IconSizeMedium}"
+                          Height="{StaticResource IconSizeMedium}"
                           Data="M 8,1.5 C 11.6,1.5 14.5,4.4 14.5,8 C 14.5,11.6 11.6,14.5 8,14.5 C 4.4,14.5 1.5,11.6 1.5,8 C 1.5,4.4 4.4,1.5 8,1.5 Z M 8,7 V 11.5 M 8,4.8 V 5.1"
                           Fill="Transparent"
                           Stretch="Uniform"
@@ -41,7 +41,7 @@
                           StrokeEndLineCap="Round"
                           StrokeLineJoin="Round"
                           StrokeStartLineCap="Round"
-                          StrokeThickness="1.5" />
+                          StrokeThickness="{StaticResource StrokeThicknessDefault}" />
                 </Viewbox>
             </Border>
             <TextBlock VerticalAlignment="Center"
@@ -54,7 +54,7 @@
                 Style="{StaticResource CardBorderStyle}">
             <StackPanel Margin="{StaticResource CardPadding}">
                 <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc DocumentInfoPathLabel}" />
-                <Grid Margin="0,6,0,0">
+                <Grid Margin="{StaticResource SpacingTop6}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
@@ -67,15 +67,15 @@
                              TextWrapping="Wrap"
                              VerticalScrollBarVisibility="Auto" />
                     <Button Grid.Column="1"
-                            Margin="8,0,0,0"
+                            Margin="{StaticResource ButtonGap}"
                             VerticalAlignment="Top"
                             AutomationProperties.Name="{loc:Loc DocumentInfoCopyPath}"
                             Click="CopyPathButton_Click"
                             Style="{StaticResource IconToolbarButtonStyle}"
                             ToolTip="{loc:Loc DocumentInfoCopyPath}">
-                        <Viewbox Width="18" Height="18">
-                            <Path Width="16"
-                                  Height="16"
+                        <Viewbox Width="{StaticResource IconSizeLarge}" Height="{StaticResource IconSizeLarge}">
+                            <Path Width="{StaticResource IconSizeMedium}"
+                                  Height="{StaticResource IconSizeMedium}"
                                   Data="M 5,5 H 14 V 14 H 5 Z M 2,11 V 2 H 11"
                                   Fill="Transparent"
                                   Stretch="Uniform"
@@ -83,18 +83,18 @@
                                   StrokeEndLineCap="Round"
                                   StrokeLineJoin="Round"
                                   StrokeStartLineCap="Round"
-                                  StrokeThickness="1.5" />
+                                  StrokeThickness="{StaticResource StrokeThicknessDefault}" />
                         </Viewbox>
                     </Button>
                 </Grid>
                 <TextBlock x:Name="CopyStatusText"
-                           Margin="0,6,0,0"
+                           Margin="{StaticResource SpacingTop6}"
                            Style="{StaticResource HintTextStyle}"
                            TextWrapping="Wrap"
                            Visibility="Collapsed" />
 
                 <Border Height="1"
-                        Margin="0,14,0,12"
+                        Margin="{StaticResource SpacingTop14Bottom12}"
                         Background="{DynamicResource BorderBrush}" />
 
                 <Grid>
@@ -113,58 +113,58 @@
 
                     <TextBlock Grid.Row="0"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc DocumentInfoOrganizationLabel}" />
                     <TextBlock x:Name="OrganizationTextBlock"
                                Grid.Row="0"
                                Grid.Column="1"
-                               Margin="0,0,0,8"
+                               Margin="{StaticResource SpacingBottom8}"
                                TextWrapping="Wrap" />
 
                     <TextBlock Grid.Row="1"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc SchemaVersionLabel}" />
                     <TextBlock x:Name="SchemaVersionTextBlock"
                                Grid.Row="1"
                                Grid.Column="1"
-                               Margin="0,0,0,8" />
+                               Margin="{StaticResource SpacingBottom8}" />
 
                     <TextBlock Grid.Row="2"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc DocumentInfoSizeLabel}" />
                     <TextBlock x:Name="FileSizeTextBlock"
                                Grid.Row="2"
                                Grid.Column="1"
-                               Margin="0,0,0,8" />
+                               Margin="{StaticResource SpacingBottom8}" />
 
                     <TextBlock Grid.Row="3"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc CreatedLabel}" />
                     <TextBlock x:Name="CreatedTextBlock"
                                Grid.Row="3"
                                Grid.Column="1"
-                               Margin="0,0,0,8" />
+                               Margin="{StaticResource SpacingBottom8}" />
 
                     <TextBlock Grid.Row="4"
                                Grid.Column="0"
-                               Margin="0,0,12,8"
+                               Margin="{StaticResource SpacingRight12Bottom8}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc UpdatedLabel}" />
                     <TextBlock x:Name="UpdatedTextBlock"
                                Grid.Row="4"
                                Grid.Column="1"
-                               Margin="0,0,0,8" />
+                               Margin="{StaticResource SpacingBottom8}" />
 
                     <TextBlock Grid.Row="5"
                                Grid.Column="0"
-                               Margin="0,0,12,0"
+                               Margin="{StaticResource SpacingRight12}"
                                Style="{StaticResource CaptionTextStyle}"
                                Text="{loc:Loc DocumentInfoStateLabel}" />
                     <TextBlock x:Name="StateTextBlock"

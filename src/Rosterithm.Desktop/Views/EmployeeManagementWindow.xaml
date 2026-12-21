@@ -8,7 +8,7 @@
         MinWidth="720"
         MinHeight="440"
         Background="{DynamicResource WindowBackgroundBrush}"
-        FontFamily="Segoe UI"
+        FontFamily="{StaticResource AppFontFamily}"
         FontSize="{StaticResource FontSizeBody}"
         Foreground="{DynamicResource PrimaryTextBrush}"
         Icon="pack://application:,,,/Assets/app.ico"
@@ -30,7 +30,7 @@
                 <ColumnDefinition Width="340" />
             </Grid.ColumnDefinitions>
 
-            <Grid Margin="0,0,16,0">
+            <Grid Margin="{StaticResource SpacingRight16}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -48,16 +48,16 @@
                 </Grid>
 
                 <TextBlock Grid.Row="1"
-                           Margin="0,8,0,8"
+                           Margin="{StaticResource SpacingVertical8}"
                            Style="{StaticResource HintTextStyle}"
                            Text="{loc:Loc EmployeeReorderHint}" />
 
                 <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}">
                     <ListBox x:Name="EmployeesList"
-                             Padding="8"
+                             Padding="{StaticResource Padding8}"
                              AllowDrop="True"
                              Background="Transparent"
-                             BorderThickness="0"
+                             BorderThickness="{StaticResource ThicknessZero}"
                              DragOver="EmployeesList_DragOver"
                              Drop="EmployeesList_Drop"
                              IsEnabled="{Binding IsNotBusy}"
@@ -89,13 +89,13 @@
                                                Text="≡"
                                                ToolTip="{loc:Loc EmployeeDragHandleToolTip}" />
                                     <StackPanel Grid.Column="1"
-                                                Margin="4,0,12,0"
+                                                Margin="{StaticResource SpacingLeft4Right12}"
                                                 VerticalAlignment="Center">
                                         <TextBlock FontWeight="SemiBold"
                                                    Foreground="{DynamicResource PrimaryTextBrush}"
                                                    Text="{Binding DisplayName}"
                                                    TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Margin="0,2,0,0"
+                                        <TextBlock Margin="{StaticResource SpacingTop2}"
                                                    FontSize="{StaticResource FontSizeCaption}"
                                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                                    Text="{Binding Position}"
@@ -122,19 +122,19 @@
                         <TextBlock Margin="{StaticResource FieldSpacing}"
                                    Style="{StaticResource HintTextStyle}"
                                    Text="{Binding FormHint}" />
-                        <TextBlock Margin="0,14,0,6"
+                        <TextBlock Margin="{StaticResource SpacingTop14Bottom6}"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Text="{loc:Loc EmployeeLastName}" />
                         <TextBox IsEnabled="{Binding IsFormEnabled}"
                                  MaxLength="80"
                                  Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Margin="0,12,0,6"
+                        <TextBlock Margin="{StaticResource SpacingTop12Bottom6}"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Text="{loc:Loc EmployeeFirstName}" />
                         <TextBox IsEnabled="{Binding IsFormEnabled}"
                                  MaxLength="80"
                                  Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Margin="0,12,0,6"
+                        <TextBlock Margin="{StaticResource SpacingTop12Bottom6}"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Text="{loc:Loc EmployeePosition}" />
                         <TextBox IsEnabled="{Binding IsFormEnabled}"

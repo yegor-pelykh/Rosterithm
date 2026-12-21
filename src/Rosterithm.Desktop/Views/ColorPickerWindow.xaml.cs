@@ -57,9 +57,9 @@ public partial class ColorPickerWindow : Window
         {
             Background = AppThemeService.CreateBrush(color),
             Style = (Style)FindResource("ColorSwatchButtonStyle"),
-            Width = 34,
-            Height = 34,
-            Margin = new Thickness(0, 0, 0, 10),
+            Width = (double)FindResource("SwatchSizeLarge"),
+            Height = (double)FindResource("SwatchSizeLarge"),
+            Margin = (Thickness)FindResource("SpacingBottom10"),
             HorizontalAlignment = HorizontalAlignment.Left,
             Tag = color,
             ToolTip = hex,

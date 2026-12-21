@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using Rosterithm.Application.AI;
 using Rosterithm.Application.Documents;
 using Rosterithm.Application.Scheduling;
+using Rosterithm.Application.Settings;
 using Rosterithm.Desktop.Localization;
 using Rosterithm.Desktop.Services;
 using Rosterithm.Domain.Employees;
@@ -308,16 +309,19 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
     public GridLength PeopleGroupColumnWidth =>
         ShowPeopleGroup ? new GridLength(1.1, GridUnitType.Star) : new GridLength(0);
 
-    public GridLength PeopleSeparatorColumnWidth => ShowPeopleGroup ? new GridLength(24) : new GridLength(0);
+    public GridLength PeopleSeparatorColumnWidth =>
+        ShowPeopleGroup ? new GridLength(AppMetrics.ScheduleGroupSeparatorWidth) : new GridLength(0);
 
     public GridLength CalculationGroupColumnWidth =>
         ShowCalculationGroup ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
 
-    public GridLength CalculationSeparatorColumnWidth => ShowCalculationGroup ? new GridLength(24) : new GridLength(0);
+    public GridLength CalculationSeparatorColumnWidth =>
+        ShowCalculationGroup ? new GridLength(AppMetrics.ScheduleGroupSeparatorWidth) : new GridLength(0);
 
     public GridLength EditGroupColumnWidth => ShowEditGroup ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
 
-    public GridLength EditSeparatorColumnWidth => ShowEditGroup ? new GridLength(24) : new GridLength(0);
+    public GridLength EditSeparatorColumnWidth =>
+        ShowEditGroup ? new GridLength(AppMetrics.ScheduleGroupSeparatorWidth) : new GridLength(0);
 
     public GridLength ReviewGroupColumnWidth =>
         HasVersion ? new GridLength(1.35, GridUnitType.Star) : new GridLength(0);
