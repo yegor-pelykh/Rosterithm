@@ -81,6 +81,10 @@ public sealed class LlamaInferenceEngine : IInferenceEngine, IDisposable
                         ThrowIfDisposed();
                         await EnsureLoadedCoreAsync(cancellationToken).ConfigureAwait(false);
                         CancelWarmup();
+                        if (_status.State != InferenceEngineState.Ready)
+                        {
+                            SetStatus(new InferenceEngineStatus(InferenceEngineState.Ready, _backendLabel));
+                        }
 
                         var weights = _weights
                             ?? throw new AiInferenceException(AiInferenceErrorCode.ModelNotConfigured);
@@ -503,10 +507,29 @@ public sealed class LlamaInferenceEngine : IInferenceEngine, IDisposable
 
             SetReadyStatusIfCurrent(weights, backend, configurationVersion, token, detail: null);
         }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException)
+        {
+            SetReadyAfterWarmupCancellation(weights, backend, configurationVersion);
+        }
         catch (Exception)
         {
             SetReadyStatusIfCurrent(weights, backend, configurationVersion, token, "warmup_failed");
+        }
+    }
+
+    private void SetReadyAfterWarmupCancellation(LLamaWeights weights, string backend, int configurationVersion)
+    {
+        lock (_configurationLock)
+        {
+            if (
+                !_disposed
+                && ReferenceEquals(_weights, weights)
+                && Volatile.Read(ref _configurationVersion) == configurationVersion
+                && _modelParams is not null
+            )
+            {
+                SetStatus(new InferenceEngineStatus(InferenceEngineState.Ready, backend));
+            }
         }
     }
 

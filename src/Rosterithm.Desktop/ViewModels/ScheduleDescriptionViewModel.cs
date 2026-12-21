@@ -271,6 +271,7 @@ public sealed partial class ScheduleDescriptionViewModel : ObservableObject, IDi
             if (!_disposed)
             {
                 IsGenerating = false;
+                RefreshModelStatus();
             }
 
             if (_closeRequested && !_disposed)
