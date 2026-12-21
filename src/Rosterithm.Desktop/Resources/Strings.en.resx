@@ -796,7 +796,7 @@ The active schedule will not change until approval. Continue?</value></data>
   <data name="AiEmployeeLineFormat" xml:space="preserve"><value>{0} - {1}</value></data>
   <data name="AiHelpNotSetText" xml:space="preserve"><value>Month roster and employee availability, time limit and criterion weights. Set these in Month employees… and Calculation settings….</value></data>
   <data name="AiHelpNotSetTitle" xml:space="preserve"><value>Not set here</value></data>
-  <data name="AiHelpOptionalText" xml:space="preserve"><value>Vacations, sick leave and days off, preferences, position requirements, priorities, hour and day limits, max consecutive days, rest between shifts, cycles, joint rules and night time. For example: “Ivanova works 2 on / 2 off from April 1, Petrova from April 2, they do not work together.”</value></data>
+  <data name="AiHelpOptionalText" xml:space="preserve"><value>Vacations, sick leave and days off, preferences, position requirements, priorities, hour and day limits, max consecutive days, rest between shifts, cycles, joint rules and night time. For example, you can set a 2 on / 2 off cycle from April 1 for one employee, from April 2 for another, and make them not work together.</value></data>
   <data name="AiHelpOptionalTitle" xml:space="preserve"><value>Optional</value></data>
   <data name="AiHelpRequiredText" xml:space="preserve"><value>Working days, shift start and end (30-minute steps, up to 24:00) and headcount: minimum and maximum, or a single number. The month and year are already selected.</value></data>
   <data name="AiHelpRequiredTitle" xml:space="preserve"><value>Required</value></data>

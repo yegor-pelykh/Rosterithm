@@ -796,7 +796,7 @@
   <data name="AiEmployeeLineFormat" xml:space="preserve"><value>{0} - {1}</value></data>
   <data name="AiHelpNotSetText" xml:space="preserve"><value>Склад місяця й доступність співробітників, ліміт часу та ваги критеріїв. Це задається в «Співробітники місяця…» і «Умови розрахунку…».</value></data>
   <data name="AiHelpNotSetTitle" xml:space="preserve"><value>Тут не задається</value></data>
-  <data name="AiHelpOptionalText" xml:space="preserve"><value>Відпустки, лікарняні та вихідні, побажання, вимоги за посадами, пріоритети, ліміти годин і днів, максимум днів підряд, відпочинок між змінами, цикли, спільні правила й нічний час. Наприклад: «Іванова працює 2 через 2 з 1 квітня, Петрова з 2 квітня, разом не працюють».</value></data>
+  <data name="AiHelpOptionalText" xml:space="preserve"><value>Відпустки, лікарняні та вихідні, побажання, вимоги за посадами, пріоритети, ліміти годин і днів, максимум днів підряд, відпочинок між змінами, цикли, спільні правила й нічний час. Наприклад, можна задати цикл 2 через 2 з 1 квітня одному співробітнику, з 2 квітня іншому й заборонити їм працювати разом.</value></data>
   <data name="AiHelpOptionalTitle" xml:space="preserve"><value>Можна додати</value></data>
   <data name="AiHelpRequiredText" xml:space="preserve"><value>Робочі дні, початок і кінець зміни (крок 30 хвилин, до 24:00) та чисельність: мінімум і максимум або одне число. Місяць і рік уже вибрані.</value></data>
   <data name="AiHelpRequiredTitle" xml:space="preserve"><value>Обов&apos;язково</value></data>
