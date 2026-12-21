@@ -38,7 +38,7 @@ This Code of Conduct applies within all community spaces and also applies when a
 
 ## Reporting
 
-If you experience or witness unacceptable behavior, or have other concerns, please report it privately to Yegor Pelykh at yegor.dev@gmail.com. If the repository has GitHub private reporting enabled, you may also use the Security tab for confidential reports.
+If you experience or witness unacceptable behavior, or have other concerns, please report it privately to Yegor Pelykh at yegor.dev@gmail.com. For security vulnerabilities, please follow [SECURITY.md](SECURITY.md): report them only by email to yegor.dev@gmail.com and do not discuss them publicly.
 
 All reports will be reviewed and investigated promptly and fairly. Community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

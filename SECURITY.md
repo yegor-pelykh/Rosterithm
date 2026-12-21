@@ -10,9 +10,12 @@ Version `1.0.x` is the first public release line; there are no earlier public ve
 
 ## Reporting a vulnerability
 
-Please report security issues privately. Do not open a public issue, discussion or pull request that describes an exploitable problem.
+> [!IMPORTANT]
+> Please report security issues only by email to Yegor Pelykh at yegor.dev@gmail.com. Do not open a public issue, discussion or pull request, and do not discuss the issue or its details publicly anywhere else.
 
-Preferred channel: use GitHub private vulnerability reporting in the repository Security tab at https://github.com/yegor-pelykh/Rosterithm/security/advisories/new. If GitHub private reporting is unavailable, email the maintainer, Yegor Pelykh, at yegor.dev@gmail.com. Include:
+Security reports and all discussion about them stay private. Public GitHub issues, discussions, pull requests, social media, forums, chat groups and other public channels are not the place for them: a public report can put users at risk before a fix is ready.
+
+Write to yegor.dev@gmail.com and describe what you found and how it affects users. We will discuss it privately, agree on the next steps and coordinate a fix and disclosure together. Please include:
 
 - The affected version of Rosterithm and the exact release asset, if known.
 - Windows version and .NET Desktop Runtime version.
@@ -20,9 +23,9 @@ Preferred channel: use GitHub private vulnerability reporting in the repository 
 - Steps to reproduce or a minimal proof of concept.
 - Any suggested mitigation.
 
-The maintainer (Yegor Pelykh, yegor.dev@gmail.com) will acknowledge the report, investigate it and coordinate a fix and disclosure with you. Please avoid disclosing the issue publicly until a fix or mitigation is available and agreed.
+The maintainer will acknowledge the report, investigate it and coordinate a fix and disclosure with you. Please do not disclose or discuss the issue publicly until a fix or mitigation is available and agreed.
 
-Do not include real employee data or real `.rosterithm` documents in a report.
+Do not include real employee data or real `.rosterithm` documents in a report. If you are not sure whether something counts as a security issue, email me first and we will figure it out together.
 
 ## Security model
 

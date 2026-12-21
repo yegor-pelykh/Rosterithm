@@ -4,11 +4,11 @@
 
 # 💖 Support Rosterithm
 
-**Rosterithm** is a small Windows desktop app with a fairly big job: building and optimizing monthly work schedules for small organizations, with a local model, a real constraint solver, and no cloud account.
+**Rosterithm** is a small Windows x64 desktop app with a fairly big job: building and optimizing monthly work schedules for small organizations, with a local model, a real constraint solver and no cloud account.
 
-It is BSD-2-Clause-licensed. There are no ads, no telemetry, no "pro" tier, and no company behind it. Just me, a text editor, and a growing pile of schedule edge cases.
+It is released under the BSD 2-Clause License. There are no ads, no telemetry, no "pro" tier and no company behind it. Just me, a text editor and a growing pile of schedule edge cases.
 
-If Rosterithm saved you an afternoon - or a scheduling headache - you can send a few dollars in crypto. It is optional, one-time, and does not buy features, priority, or influence. Rosterithm stays free for everyone.
+If Rosterithm saved you an afternoon - or a scheduling headache - you can send a few dollars in crypto. It is optional, one-time and does not buy features, priority or influence. Rosterithm stays free for everyone.
 
 Prefer a web page? The [donation page](https://yegor-pelykh.github.io/Rosterithm/donate/) has the same addresses with copy buttons and QR codes.
 
@@ -129,13 +129,13 @@ ltc1q47ehc8zsupgzg8d7sl7yj2vcuarj4s7z029f5l
 
 ## Which one to pick
 
-| If you want…             | Use                                                                        |
-| :----------------------- | :------------------------------------------------------------------------- |
-| The least hassle         | USDT on TRON                                                               |
-| To send less than $5     | XLM, SOL, XRP, or TON                                                      |
-| To avoid stablecoins     | Bitcoin for larger amounts, Litecoin for smaller                           |
-| To stay on Ethereum      | ETH or USDC on Base                                                        |
-| To send from an exchange | Whatever the exchange charges least for - but check the network name twice |
+| If you want...             | Use                                                                        |
+| :------------------------- | :------------------------------------------------------------------------- |
+| The least hassle           | USDT on TRON                                                               |
+| To send less than $5       | XLM, SOL, XRP or TON                                                       |
+| To avoid stablecoins       | Bitcoin for larger amounts, Litecoin for smaller                           |
+| To stay on Ethereum        | ETH or USDC on Base                                                        |
+| To send from an exchange   | Whatever the exchange charges least for - but check the network name twice |
 
 ## A few honest answers
 
@@ -145,9 +145,11 @@ ltc1q47ehc8zsupgzg8d7sl7yj2vcuarj4s7z029f5l
 
 **Can I stay anonymous?** Yes. Crypto is pseudonymous. Don’t put your name in the memo if you don’t want it public.
 
-**Why crypto?** Because it’s the only option that works for a solo maintainer in Ukraine without a payment processor taking a cut, holding the money, or asking for a pile of documents. Also, no chargebacks.
+**Why crypto?** Because it’s the only option that works for a solo maintainer in Ukraine without a payment processor taking a cut, holding the money or asking for a pile of documents. Also, no chargebacks.
 
 **I can’t donate.** Then don’t. Star the repo, report a bug with a repro, improve the docs, or tell someone who needs a schedule planner. That helps more than you’d think.
+
+If you find a security problem in Rosterithm, please do not post it or discuss it publicly. Security reports and discussions about them go only by email to me at yegor.dev@gmail.com; we will sort it out privately. See [SECURITY.md](SECURITY.md) for details.
 
 ## A note on trust
 

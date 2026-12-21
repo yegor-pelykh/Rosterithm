@@ -6,7 +6,7 @@ Thanks for taking the time to improve Rosterithm. Bug reports, feature proposals
 
 - Read the [README](README.md) to understand the scope and the main workflows.
 - Follow the [Code of Conduct](CODE_OF_CONDUCT.md) in every interaction.
-- Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
+- Report security vulnerabilities only by email to yegor.dev@gmail.com as described in [SECURITY.md](SECURITY.md). Please do not open a public issue, discussion or pull request, and do not discuss the issue publicly.
 - Check existing issues and pull requests before opening a new one.
 
 ## Ways to contribute
@@ -60,7 +60,9 @@ dotnet run --project src\Rosterithm.Desktop -c Release
 - `Rosterithm.AI` contains the local inference engine, prompts, GBNF grammars, model download and interpretation/description writers.
 - `Rosterithm.Scheduling` contains the CP-SAT model, constraints, fixed assignments, context handling and the independent evaluator.
 - `Rosterithm.Infrastructure` contains the SQLite document store, first-version schema definition, repositories, settings store, locking and working-copy publishing.
-- `Rosterithm.Desktop` contains WPF views, view models, services, theming, localization and the composition root. UI code must not talk to SQLite or the inference engine directly.
+- `Rosterithm.Desktop` contains WPF views, view models, services, theming, localization, the composition root, PNG rendering and export document assembly. UI code must not talk to SQLite or the inference engine directly.
+- Schedule export is split across layers: `Application/Export/XlsxScheduleExporter.cs` writes the workbook, while `Desktop/Export/` renders the PNG image and assembles the export document. The export palette is separate from the on-screen Appearance palette and defaults from `AppColors` light colors.
+- Dialog settings import and export files are versioned JSON with kind and format markers. Keep `PlanningConfig`/validation, `PlanningSettingsTransfer` and `DialogSettingsTransfer` in sync, and tolerate unknown keys between app versions.
 
 ### C# and XAML
 
@@ -83,7 +85,7 @@ dotnet run --project src\Rosterithm.Desktop -c Release
 - The model never receives direct database, file, shell or network tools.
 - Keep structured output constrained by GBNF grammars and validated by application code. Raw model text must not be applied without validation.
 - Keep deterministic fallbacks working without a model: manual editing, explicit demand/rules calculation, versions and factual schedule descriptions.
-- Do not change the pinned model revision or SHA-256 without updating the model dialog, documentation and verification tests.
+- Do not change the pinned model revision or SHA-256 without updating the model dialog, documentation and verification notes.
 
 ### Verification policy
 
@@ -108,10 +110,10 @@ The interface supports Russian (`ru`), Ukrainian (`uk`) and English (`en`). The 
 
 ## Documentation style
 
-- Write in English, in a direct technical tone without marketing boilerplate.
+- Write in English, in a direct technical tone with a human touch and without marketing boilerplate or stock phrases.
 - Use an ASCII hyphen `-` instead of em dash or en dash. This rule applies to README, documentation, code comments and UI strings.
 - Keep commands copyable and specify PowerShell syntax where the repository uses PowerShell scripts.
-- Keep [README.md](README.md) updated when behavior or build steps change.
+- Keep [README.md](README.md) updated when behavior or build steps change, and check [docs/LIMITATIONS.md](docs/LIMITATIONS.md) when a limitation or edge case changes.
 - The static donation page lives in `docs/donate/` and is published at <https://yegor-pelykh.github.io/Rosterithm/donate/>. See [docs/donate/README.md](docs/donate/README.md) for publishing and QR code regeneration.
 - Do not edit [CHANGELOG.md](CHANGELOG.md) by hand. The release workflow regenerates it from Conventional Commits with `git-cliff` and uses the same entries for GitHub release notes.
 
@@ -179,4 +181,4 @@ The script downloads pinned `git-cliff` 2.14.2 with SHA-512 verification into `%
 
 ## Questions
 
-Open an issue using the available templates or read [SUPPORT.md](SUPPORT.md). For security reports use the private channel in [SECURITY.md](SECURITY.md).
+Open an issue using the available templates or read [SUPPORT.md](SUPPORT.md). For security reports, email yegor.dev@gmail.com as described in [SECURITY.md](SECURITY.md); security reports and discussions about them happen only by email, not in public issues, discussions or pull requests.

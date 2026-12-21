@@ -9,7 +9,7 @@ body:
       value: |
         Thanks for reporting a bug. Do not attach real `.rosterithm` documents, employee lists, model files or personal data. Reproduce the problem on a new document with neutral example names.
 
-        Security vulnerabilities must be reported privately according to `SECURITY.md`.
+        Security vulnerabilities must be reported only by email according to `SECURITY.md`. Do not open a public issue, discussion or pull request, and do not discuss the issue publicly.
   - type: checkboxes
     id: checks
     attributes:

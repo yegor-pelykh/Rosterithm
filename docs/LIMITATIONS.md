@@ -1,6 +1,6 @@
 # Limitations and edge cases
 
-This page collects the detailed limitations that are summarized in the main [README](../README.md). They describe the current `1.0.0` source tree.
+This page collects the detailed limitations summarized in the main [README](../README.md). They describe the current `1.0.0` source tree.
 
 ## Scheduling model
 
@@ -17,16 +17,28 @@ This page collects the detailed limitations that are summarized in the main [REA
 
 ## Text interpretation and text commands
 
+### Text interpretation
+
 - Text interpretation uses the selected month and year as the period. The model does not invent missing numbers or rules; they become clarifications with suggested answers. Unsupported requirements are listed separately and block confirmation until the description is corrected.
 - Cycle anchor dates in AI-created plans must lie inside the selected month.
 - Names, positions, organization names and model output are not translated automatically. Interface, request and description languages are selected independently.
-- Text commands support direct assignment edits, numeric rule and criteria changes (including minimum and maximum hours per day), clearing numeric rules with 0, demand changes (full weekday scheme, per-weekday schemes or date exceptions, including removing exceptions with working null), position minimums, joint rules, new preferences, employee work/off cycles for one, several named employees or all listed employees (for example "1 through 1" or "2/2"; without an explicit date the cycle starts on the first day of the month), night window changes, area recalculation and combinations of concrete edits with recalculation. The command context shows each employee's existing availability, and work assignment edits outside it are rejected with a clarification. Calculation diagnostics report concrete reasons and suggested actions for mandatory limits, demand capacity, availability, cycles, positions, fixed cells and previous-period context, and use short solver probe runs when a cause is not covered deterministically. In all calculation modes a non-ideal result offers an optional AI diagnosis based on the complete solver input snapshot; structured AI suggestions are schema-validated and marked as confirmed only after a trial solver run. When a text command is blocked by clarifications or unsupported requirements, non-applicable apply actions are hidden, the primary action returns to editing the text, and an optional AI command-fix helper explains the problem and suggests corrected wording without applying changes automatically.
+- The model never receives direct database, file, shell or network tools. Its structured output is constrained by GBNF grammars and validated by application code; raw model text is not applied without validation.
+
+### Text commands
+
+- Text commands support direct assignment edits, numeric rule and criteria changes (including minimum and maximum hours per day), clearing numeric rules with 0, demand changes (full weekday scheme, per-weekday schemes or date exceptions, including removing exceptions with working null), position minimums, joint rules, new preferences, employee work/off cycles for one, several named employees or all listed employees (for example "1 through 1" or "2/2"; without an explicit date the cycle starts on the first day of the month), night window changes, area recalculation and combinations of concrete edits with recalculation.
+- The command context shows each employee's existing availability, and work assignment edits outside it are rejected with a clarification.
 - Removing preferences, cycles or joint rules, replacing preferences, changing the month roster or availability, changing the time limit or weights, shift swaps and other non-representable commands are reported as unsupported.
 - Mass edits are applied sequentially, so cancelling a multi-step edit may leave the already applied part in place.
 - Rule changes recalculate the open draft or create a new draft from the active schedule. After approval the conditions become the template for new empty months.
 - A single description may combine concrete edits with recalculation: edits are applied first, absence edits become fixed constraints, then the schedule is recalculated within the selected area. Assignment edits alone apply immediately after confirmation.
 - If recalculation leaves assignments identical, the result screen says so explicitly. Cancelling after rules or edits were applied keeps those changes and the saved AI request, creates no new calculation version and reports cancellation with changes.
-- The model never receives direct database, file, shell or network tools. Its structured output is constrained by GBNF grammars and validated by application code; raw model text is not applied without validation.
+- When a text command is blocked by clarifications or unsupported requirements, non-applicable apply actions are hidden, the primary action returns to editing the text, and an optional AI command-fix helper explains the problem and suggests corrected wording without applying changes automatically. Its suggestions are always shown as unverified assumptions.
+
+### Calculation diagnostics and AI help
+
+- Calculation diagnostics report concrete reasons and suggested actions for mandatory limits, demand capacity, availability, cycles, positions, fixed cells and previous-period context, and use short solver probe runs when a cause is not covered deterministically.
+- In all calculation modes a non-ideal result offers an optional AI diagnosis based on the complete solver input snapshot. Structured AI suggestions are schema-validated and marked as confirmed only after a trial solver run; the AI help is not a proof of infeasibility.
 
 ## Descriptions and local model
 
@@ -52,7 +64,7 @@ This page collects the detailed limitations that are summarized in the main [REA
 - Month employees export contains the roster order, employee identity and availability dates of the open month. Import resolves each employee against the employee directory by identifier and then by normalized full name with position tie-break, so the roster always links to real directory employees. Rows with shifts cannot be dropped, archived employees cannot be newly added from a file, and availability dates must belong to the open month. Imported rows populate the dialog and are persisted only after Save, including the imported order.
 - Calculation settings export contains all editable dialog settings; cycles, joint rules and preferences reference a compact employee table with identifier, full name and position. Import resolves references against the current month roster by identifier and then by full name and position. Unresolved employees block import with a message instead of creating broken references.
 - Imported calculation settings populate the dialog form for review and are persisted only after Save; date-specific settings must belong to the open month.
-- Settings files are not documents: they contain no schedule assignments, periods, document metadata or user application settings.
+- Settings files are not documents: they contain no schedule assignments, periods, document metadata or user application settings. They do contain employee names, positions and availability dates, so treat them as internal data when sharing.
 
 ## Packaging and platform
 
