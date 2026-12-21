@@ -1120,6 +1120,7 @@
                                       HorizontalScrollBarVisibility="Auto"
                                       IsReadOnly="True"
                                       ItemsSource="{Binding Schedule.Rows}"
+                                      PreviewKeyDown="ScheduleGrid_PreviewKeyDown"
                                       RowHeaderWidth="0"
                                       RowHeight="{Binding Schedule.RowHeight}"
                                       SelectionMode="Single"

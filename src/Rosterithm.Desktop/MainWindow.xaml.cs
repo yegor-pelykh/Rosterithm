@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using Rosterithm.Desktop.Localization;
@@ -199,6 +200,7 @@ public partial class MainWindow : Window
     private static Style CreateCellStyle(Brush accentBrush, Brush primaryBrush)
     {
         var style = new Style(typeof(DataGridCell));
+        style.Setters.Add(new Setter(FocusVisualStyleProperty, null));
         style.Setters.Add(new Setter(BackgroundProperty, Brushes.Transparent));
         style.Setters.Add(new Setter(BorderThicknessProperty, new Thickness(0)));
         style.Setters.Add(new Setter(PaddingProperty, new Thickness(3)));
@@ -212,6 +214,11 @@ public partial class MainWindow : Window
         selectedTrigger.Setters.Add(new Setter(BorderThicknessProperty, new Thickness(1)));
         selectedTrigger.Setters.Add(new Setter(ForegroundProperty, primaryBrush));
         style.Triggers.Add(selectedTrigger);
+
+        var focusedTrigger = new Trigger { Property = IsKeyboardFocusWithinProperty, Value = true };
+        focusedTrigger.Setters.Add(new Setter(BorderBrushProperty, accentBrush));
+        focusedTrigger.Setters.Add(new Setter(BorderThicknessProperty, new Thickness(1)));
+        style.Triggers.Add(focusedTrigger);
         return style;
     }
 
@@ -263,6 +270,35 @@ public partial class MainWindow : Window
             DayCellTemplates[dayIndex] = template;
             return template;
         }
+    }
+
+    private void ScheduleGrid_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key is not (Key.Enter or Key.Space) || Keyboard.Modifiers != ModifierKeys.None)
+        {
+            return;
+        }
+
+        var currentCell = ScheduleGrid.CurrentCell;
+        if (!currentCell.IsValid || currentCell.Item is not ScheduleRowViewModel row || currentCell.Column is null)
+        {
+            return;
+        }
+
+        var dayIndex = currentCell.Column.DisplayIndex - 1;
+        if (dayIndex < 0 || dayIndex >= row.Cells.Count)
+        {
+            return;
+        }
+
+        var cell = row.Cells[dayIndex];
+        if (!row.EditCellCommand.CanExecute(cell))
+        {
+            return;
+        }
+
+        row.EditCellCommand.Execute(cell);
+        e.Handled = true;
     }
 
     private void AboutButton_Click(object sender, RoutedEventArgs e)
