@@ -1,4 +1,4 @@
-<Window x:Class="Rosterithm.Desktop.Views.PlanningSettingsWindow"
+﻿<Window x:Class="Rosterithm.Desktop.Views.PlanningSettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
@@ -23,7 +23,44 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
-            <TextBlock Style="{StaticResource PageTitleStyle}" Text="{loc:Loc PlanningSettingsTitle}" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center"
+                           Style="{StaticResource PageTitleStyle}"
+                           Text="{loc:Loc PlanningSettingsTitle}" />
+                <Button x:Name="TitleMenuButton"
+                        Grid.Column="1"
+                        Click="TitleMenuButton_Click"
+                        Style="{StaticResource IconMenuButtonStyle}"
+                        ToolTip="{loc:Loc SettingsMenuMoreToolTip}">
+                    <Button.ContextMenu>
+                        <ContextMenu MinWidth="200">
+                            <MenuItem Command="{Binding PlacementTarget.DataContext.ImportSettingsCommand, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}" Header="{loc:Loc SettingsMenuImport}" />
+                            <MenuItem Command="{Binding PlacementTarget.DataContext.ExportSettingsCommand, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}" Header="{loc:Loc SettingsMenuExport}" />
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                    <Canvas Width="16" Height="16">
+                        <Ellipse Canvas.Left="1.5"
+                                 Canvas.Top="6.75"
+                                 Width="2.5"
+                                 Height="2.5"
+                                 Fill="{DynamicResource PrimaryTextBrush}" />
+                        <Ellipse Canvas.Left="6.75"
+                                 Canvas.Top="6.75"
+                                 Width="2.5"
+                                 Height="2.5"
+                                 Fill="{DynamicResource PrimaryTextBrush}" />
+                        <Ellipse Canvas.Left="12"
+                                 Canvas.Top="6.75"
+                                 Width="2.5"
+                                 Height="2.5"
+                                 Fill="{DynamicResource PrimaryTextBrush}" />
+                    </Canvas>
+                </Button>
+            </Grid>
             <TextBlock Margin="0,6,0,0"
                        FontSize="{StaticResource FontSizeEmphasis}"
                        FontWeight="SemiBold"
@@ -983,22 +1020,36 @@
             </TabItem>
         </TabControl>
 
-        <TextBlock Grid.Row="2"
-                   Margin="{StaticResource FieldSpacing}"
-                   Text="{Binding ValidationMessage}">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
-                    <Setter Property="TextWrapping" Value="Wrap" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasValidationMessage}" Value="True">
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+        <StackPanel Grid.Row="2" Margin="{StaticResource FieldSpacing}">
+            <TextBlock Text="{Binding ValidationMessage}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasValidationMessage}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <TextBlock Text="{Binding TransferMessage}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasTransferMessage}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
 
         <StackPanel Grid.Row="3"
                     Margin="{StaticResource FieldSpacing}"

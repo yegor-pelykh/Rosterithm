@@ -1136,6 +1136,30 @@
   <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Пожелание {0} ({1}): дата {2} вне месяца {3}. Выберите дату внутри месяца.</value></data>
   <data name="AiErrorGenerationFailed" xml:space="preserve"><value>Модель вернула неполный или некорректный ответ. Повторите попытку или сократите текст.</value></data>
   <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Нет данных</value></data>
+  <data name="SettingsMenuMoreToolTip" xml:space="preserve"><value>Дополнительные действия</value></data>
+  <data name="SettingsMenuImport" xml:space="preserve"><value>Импорт настроек...</value></data>
+  <data name="SettingsMenuExport" xml:space="preserve"><value>Экспорт настроек...</value></data>
+  <data name="SettingsFileDialogFilter" xml:space="preserve"><value>Настройки Rosterithm (*.json)|*.json|Все файлы (*.*)|*.*</value></data>
   <data name="SettingsImportFileDialogTitle" xml:space="preserve"><value>Импорт настроек из файла</value></data>
   <data name="SettingsExportFileDialogTitle" xml:space="preserve"><value>Экспорт настроек в файл</value></data>
+  <data name="SettingsFileReadErrorFormat" xml:space="preserve"><value>Не удалось прочитать файл: {0}</value></data>
+  <data name="SettingsFileWriteErrorFormat" xml:space="preserve"><value>Не удалось сохранить файл: {0}</value></data>
+  <data name="SettingsImportErrorInvalidFormat" xml:space="preserve"><value>Выбранный файл не является корректным файлом настроек Rosterithm или повреждён.</value></data>
+  <data name="SettingsImportErrorWrongKindFormat" xml:space="preserve"><value>Файл содержит настройки для другого диалога ({0}) и не может быть импортирован сюда.</value></data>
+  <data name="SettingsImportErrorInvalidDataFormat" xml:space="preserve"><value>Файл настроек содержит некорректные данные: {0}.</value></data>
+  <data name="SettingsImportErrorInvalidEmployeeEntryFormat" xml:space="preserve"><value>Запись сотрудника месяца {0} некорректна.</value></data>
+  <data name="SettingsImportErrorUnresolvedDirectoryEmployeesFormat" xml:space="preserve"><value>Файл содержит сотрудников, которых нет в справочнике сотрудников: {0}. Сначала добавьте или восстановите их в разделе «Сотрудники».</value></data>
+  <data name="SettingsImportErrorUnresolvedEmployeesFormat" xml:space="preserve"><value>Файл ссылается на сотрудников, которых нет в списке сотрудников месяца: {0}. Сначала добавьте их в разделе «Сотрудники месяца».</value></data>
+  <data name="SettingsImportErrorInvalidAvailabilityFormat" xml:space="preserve"><value>В файле указана недоступная для работы дата или дата вне открытого месяца для: {0}.</value></data>
+  <data name="PeriodSettingsExportStatus" xml:space="preserve"><value>Сотрудники месяца экспортированы.</value></data>
+  <data name="PeriodSettingsImportStatus" xml:space="preserve"><value>Сотрудники месяца импортированы. Проверьте список и доступность, затем сохраните.</value></data>
+  <data name="PeriodSettingsImportConfirmTitle" xml:space="preserve"><value>Импорт сотрудников месяца</value></data>
+  <data name="PeriodSettingsImportConfirmMessage" xml:space="preserve"><value>Заменить текущих сотрудников месяца и их доступность значениями из файла? Несохранённые изменения в этом диалоге будут потеряны.</value></data>
+  <data name="PeriodSettingsImportAssignedErrorFormat" xml:space="preserve"><value>Импортируемый список исключает сотрудников, у которых уже есть смены в этом графике: {0}. Оставьте их в файле или сначала очистите их смены.</value></data>
+  <data name="PeriodSettingsImportArchivedErrorFormat" xml:space="preserve"><value>Импортируемый список добавляет архивных сотрудников, которых нет в текущем месяце: {0}. Сначала восстановите их в разделе «Сотрудники».</value></data>
+  <data name="PlanningSettingsImportConfirmTitle" xml:space="preserve"><value>Импорт условий расчёта</value></data>
+  <data name="PlanningSettingsImportConfirmMessage" xml:space="preserve"><value>Заменить текущие условия расчёта значениями из файла? Несохранённые изменения в этом диалоге будут потеряны.</value></data>
+  <data name="PlanningSettingsImportStatus" xml:space="preserve"><value>Настройки импортированы. Проверьте значения и сохраните диалог.</value></data>
+  <data name="PlanningSettingsExportStatus" xml:space="preserve"><value>Настройки экспортированы.</value></data>
+  <data name="ButtonImport" xml:space="preserve"><value>Импортировать</value></data>
 </root>

@@ -1,9 +1,12 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.IO;
+using System.Text;
 using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Rosterithm.Application.Scheduling;
+using Rosterithm.Application.Settings;
 using Rosterithm.Desktop.Localization;
 using Rosterithm.Desktop.Services;
 using Rosterithm.Domain.Planning;
@@ -176,19 +179,32 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
 
     private readonly IReadOnlyList<VersionEmployee> _roster;
     private readonly LocalizationService _localization;
+    private readonly IFileDialogService _fileDialogs;
+    private readonly IUserDialogService _dialogs;
     private readonly DateTime _periodStart;
     private readonly DateTime _periodEnd;
     private readonly PlanningConfig _originalConfig;
     private readonly int _year;
     private readonly int _month;
+    private bool _isTransferBusy;
 
     [ObservableProperty]
     private string _validationMessage = string.Empty;
 
-    public PlanningSettingsViewModel(PlanningSettingsContext context, LocalizationService localization)
+    [ObservableProperty]
+    private string _transferMessage = string.Empty;
+
+    public PlanningSettingsViewModel(
+        PlanningSettingsContext context,
+        LocalizationService localization,
+        IFileDialogService fileDialogs,
+        IUserDialogService dialogs
+    )
     {
         _roster = context.Roster;
         _localization = localization;
+        _fileDialogs = fileDialogs;
+        _dialogs = dialogs;
         _originalConfig = context.Config;
         _year = context.Year;
         _month = context.Month;
@@ -244,15 +260,29 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
             .Select(employee => new EmployeeOption(employee.EmployeeId, employee.DisplayName))
             .ToArray();
 
+        ApplyConfig(context.Config);
+    }
+
+    private void ApplyConfig(PlanningConfig config)
+    {
+        WeekdayRows.Clear();
+        Exceptions.Clear();
+        PositionRows.Clear();
+        Cycles.Clear();
+        JointRules.Clear();
+        Preferences.Clear();
+        SelectedException = null;
+        SelectedCycle = null;
+        SelectedJointRule = null;
+        SelectedPreference = null;
+
         foreach (
-            var weekday in context.Config.Demand.Weekdays.OrderBy(item =>
-                item.Day == DayOfWeek.Sunday ? 6 : (int)item.Day - 1
-            )
+            var weekday in config.Demand.Weekdays.OrderBy(item => item.Day == DayOfWeek.Sunday ? 6 : (int)item.Day - 1)
         )
         {
             WeekdayRows.Add(
                 new WeekdayDemandRowViewModel(
-                    localization.Culture.DateTimeFormat.GetDayName(weekday.Day),
+                    _localization.Culture.DateTimeFormat.GetDayName(weekday.Day),
                     weekday.Day,
                     weekday.Demand,
                     StartOptions,
@@ -261,7 +291,7 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
             );
         }
 
-        foreach (var exception in context.Config.Demand.Exceptions)
+        foreach (var exception in config.Demand.Exceptions)
         {
             Exceptions.Add(
                 new DemandExceptionRowViewModel(
@@ -273,10 +303,18 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
             );
         }
 
-        var positions = context.Roster.Select(employee => employee.Position).Distinct(StringComparer.Ordinal).ToArray();
+        var positions = _roster.Select(employee => employee.Position).Distinct(StringComparer.Ordinal).ToList();
+        foreach (var requirement in config.Demand.Positions)
+        {
+            if (!positions.Contains(requirement.Position, StringComparer.Ordinal))
+            {
+                positions.Add(requirement.Position);
+            }
+        }
+
         foreach (var position in positions)
         {
-            var existing = context.Config.Demand.Positions.FirstOrDefault(item => item.Position == position);
+            var existing = config.Demand.Positions.FirstOrDefault(item => item.Position == position);
             PositionRows.Add(
                 new PositionRequirementRowViewModel(
                     position,
@@ -285,45 +323,45 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
             );
         }
 
-        var rules = context.Config.Rules;
-        _maxConsecutiveText = rules.MaxConsecutiveDays?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
-        _selectedMaxConsecutivePriority = PriorityOptions.FirstOrDefault(option =>
+        var rules = config.Rules;
+        MaxConsecutiveText = rules.MaxConsecutiveDays?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
+        SelectedMaxConsecutivePriority = PriorityOptions.FirstOrDefault(option =>
             option.Value == rules.MaxConsecutivePriority
         ) ?? PriorityOptions[0];
-        _minRestValueText =
+        MinRestValueText =
             rules.MinRestMinutes > 0
                 ? (
                     rules.MinRestUnit == MinRestUnit.Days
-                        ? (rules.MinRestMinutes / 1440.0).ToString("0.##", localization.Culture)
-                        : (rules.MinRestMinutes / 60.0).ToString("0.##", localization.Culture)
+                        ? (rules.MinRestMinutes / 1440.0).ToString("0.##", _localization.Culture)
+                        : (rules.MinRestMinutes / 60.0).ToString("0.##", _localization.Culture)
                 )
                 : string.Empty;
-        _selectedRestUnit = RestUnitOptions.FirstOrDefault(option => option.Value == rules.MinRestUnit)
+        SelectedRestUnit = RestUnitOptions.FirstOrDefault(option => option.Value == rules.MinRestUnit)
             ?? RestUnitOptions[0];
-        _selectedMinRestPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.MinRestPriority)
+        SelectedMinRestPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.MinRestPriority)
             ?? PriorityOptions[0];
-        _minHoursText = rules.MinWorkMinutes is int minMinutes
-            ? (minMinutes / 60.0).ToString("0.##", localization.Culture)
+        MinHoursText = rules.MinWorkMinutes is int minMinutes
+            ? (minMinutes / 60.0).ToString("0.##", _localization.Culture)
             : string.Empty;
-        _maxHoursText = rules.MaxWorkMinutes is int maxMinutes
-            ? (maxMinutes / 60.0).ToString("0.##", localization.Culture)
+        MaxHoursText = rules.MaxWorkMinutes is int maxMinutes
+            ? (maxMinutes / 60.0).ToString("0.##", _localization.Culture)
             : string.Empty;
-        _selectedHoursPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.HoursPriority)
+        SelectedHoursPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.HoursPriority)
             ?? PriorityOptions[0];
-        _minDailyHoursText = rules.MinDailyWorkMinutes is int minDailyMinutes
-            ? (minDailyMinutes / 60.0).ToString("0.##", localization.Culture)
+        MinDailyHoursText = rules.MinDailyWorkMinutes is int minDailyMinutes
+            ? (minDailyMinutes / 60.0).ToString("0.##", _localization.Culture)
             : string.Empty;
-        _maxDailyHoursText = rules.MaxDailyWorkMinutes is int maxDailyMinutes
-            ? (maxDailyMinutes / 60.0).ToString("0.##", localization.Culture)
+        MaxDailyHoursText = rules.MaxDailyWorkMinutes is int maxDailyMinutes
+            ? (maxDailyMinutes / 60.0).ToString("0.##", _localization.Culture)
             : string.Empty;
-        _selectedDailyHoursPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.DailyHoursPriority)
+        SelectedDailyHoursPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.DailyHoursPriority)
             ?? PriorityOptions[0];
-        _minDaysText = rules.MinWorkDays?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
-        _maxDaysText = rules.MaxWorkDays?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
-        _selectedDaysPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.DaysPriority)
+        MinDaysText = rules.MinWorkDays?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
+        MaxDaysText = rules.MaxWorkDays?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
+        SelectedDaysPriority = PriorityOptions.FirstOrDefault(option => option.Value == rules.DaysPriority)
             ?? PriorityOptions[0];
 
-        foreach (var cycle in context.Config.Cycles)
+        foreach (var cycle in config.Cycles)
         {
             var employee = Employees.FirstOrDefault(employee => employee.Id == cycle.EmployeeId);
             if (employee is null)
@@ -342,7 +380,7 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
             );
         }
 
-        foreach (var rule in context.Config.JointRules)
+        foreach (var rule in config.JointRules)
         {
             var firstEmployee = Employees.FirstOrDefault(employee => employee.Id == rule.FirstEmployeeId);
             var secondEmployee = Employees.FirstOrDefault(employee => employee.Id == rule.SecondEmployeeId);
@@ -363,7 +401,7 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
             );
         }
 
-        foreach (var preference in context.Config.Preferences)
+        foreach (var preference in config.Preferences)
         {
             var employee = Employees.FirstOrDefault(employee => employee.Id == preference.EmployeeId);
             if (employee is null)
@@ -387,20 +425,20 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
             );
         }
 
-        _priorityHighText = context.Config.PriorityWeights.High.ToString(CultureInfo.InvariantCulture);
-        _priorityMediumText = context.Config.PriorityWeights.Medium.ToString(CultureInfo.InvariantCulture);
-        _priorityLowText = context.Config.PriorityWeights.Low.ToString(CultureInfo.InvariantCulture);
-        _fairHoursText = context.Config.FairnessWeights.Hours.ToString(CultureInfo.InvariantCulture);
-        _fairNightText = context.Config.FairnessWeights.Night.ToString(CultureInfo.InvariantCulture);
-        _fairWeekendText = context.Config.FairnessWeights.Weekend.ToString(CultureInfo.InvariantCulture);
-        _fairTotalHoursText = context.Config.FairnessWeights.TotalHours.ToString(CultureInfo.InvariantCulture);
-        _fairChangesText = context.Config.FairnessWeights.Changes.ToString(CultureInfo.InvariantCulture);
-        _timeLimitText = context.Config.TimeLimitSeconds.ToString(CultureInfo.InvariantCulture);
-        var nightWindow = context.Config.NightWindow ?? NightWindow.Default;
-        _selectedNightStart = StartOptions.FirstOrDefault(option => option.Minute == nightWindow.StartMinute)
+        PriorityHighText = config.PriorityWeights.High.ToString(CultureInfo.InvariantCulture);
+        PriorityMediumText = config.PriorityWeights.Medium.ToString(CultureInfo.InvariantCulture);
+        PriorityLowText = config.PriorityWeights.Low.ToString(CultureInfo.InvariantCulture);
+        FairHoursText = config.FairnessWeights.Hours.ToString(CultureInfo.InvariantCulture);
+        FairNightText = config.FairnessWeights.Night.ToString(CultureInfo.InvariantCulture);
+        FairWeekendText = config.FairnessWeights.Weekend.ToString(CultureInfo.InvariantCulture);
+        FairTotalHoursText = config.FairnessWeights.TotalHours.ToString(CultureInfo.InvariantCulture);
+        FairChangesText = config.FairnessWeights.Changes.ToString(CultureInfo.InvariantCulture);
+        TimeLimitText = config.TimeLimitSeconds.ToString(CultureInfo.InvariantCulture);
+        var nightWindow = config.NightWindow ?? NightWindow.Default;
+        SelectedNightStart = StartOptions.FirstOrDefault(option => option.Minute == nightWindow.StartMinute)
             ?? StartOptions.FirstOrDefault(option => option.Minute == NightWindow.Default.StartMinute)
             ?? StartOptions[0];
-        _selectedNightEnd = StartOptions.FirstOrDefault(option => option.Minute == nightWindow.EndMinute)
+        SelectedNightEnd = StartOptions.FirstOrDefault(option => option.Minute == nightWindow.EndMinute)
             ?? StartOptions.FirstOrDefault(option => option.Minute == NightWindow.Default.EndMinute)
             ?? StartOptions[0];
     }
@@ -520,6 +558,8 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
 
     public bool HasValidationMessage => !string.IsNullOrEmpty(ValidationMessage);
 
+    public bool HasTransferMessage => !string.IsNullOrEmpty(TransferMessage);
+
     public bool HasMaxConsecutiveValue => !string.IsNullOrWhiteSpace(MaxConsecutiveText);
 
     public bool HasMinRestValue => !string.IsNullOrWhiteSpace(MinRestValueText);
@@ -534,6 +574,11 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
     partial void OnValidationMessageChanged(string value)
     {
         OnPropertyChanged(nameof(HasValidationMessage));
+    }
+
+    partial void OnTransferMessageChanged(string value)
+    {
+        OnPropertyChanged(nameof(HasTransferMessage));
     }
 
     partial void OnMaxConsecutiveTextChanged(string value)
@@ -661,6 +706,137 @@ public sealed partial class PlanningSettingsViewModel : ObservableObject
     {
         if (SelectedPreference is not null)
             Preferences.Remove(SelectedPreference);
+    }
+
+    [RelayCommand]
+    private async Task ExportSettingsAsync()
+    {
+        if (_isTransferBusy)
+        {
+            return;
+        }
+
+        PlanningConfig config;
+        try
+        {
+            config = BuildConfig();
+            var rosterIds = _roster.Select(employee => employee.EmployeeId).ToHashSet();
+            if (!PlanningConfigValidator.TryValidate(config, _year, _month, rosterIds, out var error))
+            {
+                ValidationMessage = ErrorText(error);
+                TransferMessage = string.Empty;
+                return;
+            }
+        }
+        catch (PlanningInputException ex)
+        {
+            ValidationMessage = ex.Message;
+            TransferMessage = string.Empty;
+            return;
+        }
+        catch (FormatException)
+        {
+            ValidationMessage = _localization["PlanningErrorInvalidNumber"];
+            TransferMessage = string.Empty;
+            return;
+        }
+
+        string json;
+        try
+        {
+            json = PlanningSettingsTransfer.Serialize(config, _roster);
+        }
+        catch (SettingsTransferException ex)
+        {
+            _dialogs.ShowError(SettingsTransferErrorMapper.Describe(ex, _localization));
+            return;
+        }
+
+        var path = _fileDialogs.ShowSaveSettingsFile(
+            _localization["SettingsExportFileDialogTitle"],
+            _localization["SettingsFileDialogFilter"],
+            ".json",
+            $"rosterithm-planning-{_year:0000}-{_month:00}.json"
+        );
+        if (path is null)
+        {
+            return;
+        }
+
+        _isTransferBusy = true;
+        try
+        {
+            await File.WriteAllTextAsync(path, json, new UTF8Encoding(false));
+            ValidationMessage = string.Empty;
+            TransferMessage = _localization["PlanningSettingsExportStatus"];
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _dialogs.ShowError(_localization.Format("SettingsFileWriteErrorFormat", ex.Message));
+        }
+        finally
+        {
+            _isTransferBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task ImportSettingsAsync()
+    {
+        if (_isTransferBusy)
+        {
+            return;
+        }
+
+        var path = _fileDialogs.ShowOpenSettingsFile(
+            _localization["SettingsImportFileDialogTitle"],
+            _localization["SettingsFileDialogFilter"]
+        );
+        if (path is null)
+        {
+            return;
+        }
+
+        _isTransferBusy = true;
+        try
+        {
+            PlanningConfig imported;
+            try
+            {
+                var json = await File.ReadAllTextAsync(path);
+                imported = PlanningSettingsTransfer.Deserialize(json, _year, _month, _roster);
+            }
+            catch (SettingsTransferException ex)
+            {
+                _dialogs.ShowError(SettingsTransferErrorMapper.Describe(ex, _localization));
+                return;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _dialogs.ShowError(_localization.Format("SettingsFileReadErrorFormat", ex.Message));
+                return;
+            }
+
+            if (
+                !_dialogs.Confirm(
+                    _localization["PlanningSettingsImportConfirmTitle"],
+                    _localization["PlanningSettingsImportConfirmMessage"],
+                    _localization["ButtonImport"],
+                    _localization["ButtonCancel"]
+                )
+            )
+            {
+                return;
+            }
+
+            ApplyConfig(imported);
+            ValidationMessage = string.Empty;
+            TransferMessage = _localization["PlanningSettingsImportStatus"];
+        }
+        finally
+        {
+            _isTransferBusy = false;
+        }
     }
 
     [RelayCommand]

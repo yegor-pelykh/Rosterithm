@@ -1,7 +1,10 @@
 using System.Collections.ObjectModel;
+using System.IO;
+using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Rosterithm.Application.Scheduling;
+using Rosterithm.Application.Settings;
 using Rosterithm.Desktop.Localization;
 using Rosterithm.Desktop.Services;
 using Rosterithm.Domain.Employees;
@@ -57,10 +60,13 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
 {
     private readonly PeriodSettingsContext _context;
     private readonly LocalizationService _localization;
+    private readonly IFileDialogService _fileDialogs;
+    private readonly IUserDialogService _dialogs;
     private readonly IReadOnlyList<VersionEmployee> _originalRoster;
     private readonly Dictionary<Guid, Employee> _employeesById;
     private readonly IReadOnlySet<Guid> _employeesWithPlanningRules;
     private bool _refreshRequested;
+    private bool _isTransferBusy;
 
     [ObservableProperty]
     private RosterRowViewModel? _selectedRow;
@@ -71,10 +77,20 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
     [ObservableProperty]
     private string _validationMessage = string.Empty;
 
-    public PeriodSettingsViewModel(PeriodSettingsContext context, LocalizationService localization)
+    [ObservableProperty]
+    private string _transferMessage = string.Empty;
+
+    public PeriodSettingsViewModel(
+        PeriodSettingsContext context,
+        LocalizationService localization,
+        IFileDialogService fileDialogs,
+        IUserDialogService dialogs
+    )
     {
         _context = context;
         _localization = localization;
+        _fileDialogs = fileDialogs;
+        _dialogs = dialogs;
         _originalRoster = context
             .Roster.OrderBy(employee => employee.SortOrder)
             .ThenBy(employee => employee.EmployeeId)
@@ -128,6 +144,8 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
 
     public bool HasValidationMessage => !string.IsNullOrEmpty(ValidationMessage);
 
+    public bool HasTransferMessage => !string.IsNullOrEmpty(TransferMessage);
+
     public string CleanupWarningText
     {
         get
@@ -152,6 +170,11 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
     partial void OnValidationMessageChanged(string value)
     {
         OnPropertyChanged(nameof(HasValidationMessage));
+    }
+
+    partial void OnTransferMessageChanged(string value)
+    {
+        OnPropertyChanged(nameof(HasTransferMessage));
     }
 
     [RelayCommand]
@@ -224,6 +247,130 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private async Task ExportSettingsAsync()
+    {
+        if (_isTransferBusy || !TryValidateRosterDates())
+        {
+            return;
+        }
+
+        var periodStart = ScheduleValidator.GetPeriodStart(_context.Year, _context.Month);
+        var periodEnd = ScheduleValidator.GetPeriodEndExclusive(_context.Year, _context.Month).AddDays(-1);
+        var entries = new List<PeriodRosterExportEntry>(RosterRows.Count);
+        foreach (var row in RosterRows)
+        {
+            if (!_employeesById.TryGetValue(row.EmployeeId, out var employee))
+            {
+                _dialogs.ShowError(_localization["ErrorEmployeeNotFound"]);
+                return;
+            }
+
+            var fromDate = row.AvailableFrom is DateTime from ? DateOnly.FromDateTime(from) : periodStart;
+            var toDate = row.AvailableTo is DateTime to ? DateOnly.FromDateTime(to) : periodEnd;
+            entries.Add(new PeriodRosterExportEntry(employee, fromDate, toDate));
+        }
+
+        string json;
+        try
+        {
+            json = PeriodRosterSettingsTransfer.Serialize(_context.Year, _context.Month, entries);
+        }
+        catch (SettingsTransferException ex)
+        {
+            _dialogs.ShowError(SettingsTransferErrorMapper.Describe(ex, _localization));
+            return;
+        }
+
+        var path = _fileDialogs.ShowSaveSettingsFile(
+            _localization["SettingsExportFileDialogTitle"],
+            _localization["SettingsFileDialogFilter"],
+            ".json",
+            $"rosterithm-month-employees-{_context.Year:0000}-{_context.Month:00}.json"
+        );
+        if (path is null)
+        {
+            return;
+        }
+
+        _isTransferBusy = true;
+        try
+        {
+            await File.WriteAllTextAsync(path, json, new UTF8Encoding(false));
+            ValidationMessage = string.Empty;
+            TransferMessage = _localization["PeriodSettingsExportStatus"];
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _dialogs.ShowError(_localization.Format("SettingsFileWriteErrorFormat", ex.Message));
+        }
+        finally
+        {
+            _isTransferBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task ImportSettingsAsync()
+    {
+        if (_isTransferBusy)
+        {
+            return;
+        }
+
+        var path = _fileDialogs.ShowOpenSettingsFile(
+            _localization["SettingsImportFileDialogTitle"],
+            _localization["SettingsFileDialogFilter"]
+        );
+        if (path is null)
+        {
+            return;
+        }
+
+        IReadOnlyList<PeriodRosterImportEntry> entries;
+        try
+        {
+            var json = await File.ReadAllTextAsync(path);
+            entries = PeriodRosterSettingsTransfer.Deserialize(
+                json,
+                _context.Year,
+                _context.Month,
+                _context.AllEmployees
+            );
+        }
+        catch (SettingsTransferException ex)
+        {
+            _dialogs.ShowError(SettingsTransferErrorMapper.Describe(ex, _localization));
+            return;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            _dialogs.ShowError(_localization.Format("SettingsFileReadErrorFormat", ex.Message));
+            return;
+        }
+
+        var validationError = ValidateImportedRoster(entries);
+        if (validationError is not null)
+        {
+            _dialogs.ShowError(validationError);
+            return;
+        }
+
+        if (
+            !_dialogs.Confirm(
+                _localization["PeriodSettingsImportConfirmTitle"],
+                _localization["PeriodSettingsImportConfirmMessage"],
+                _localization["ButtonImport"],
+                _localization["ButtonCancel"]
+            )
+        )
+        {
+            return;
+        }
+
+        ApplyImportedRoster(entries);
+    }
+
+    [RelayCommand]
     private void Save()
     {
         TrySave();
@@ -238,10 +385,16 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
 
     private void TrySave()
     {
+        if (!TryValidateRosterDates())
+        {
+            return;
+        }
+
         var periodStart = ScheduleValidator.GetPeriodStart(_context.Year, _context.Month);
         var periodEnd = ScheduleValidator.GetPeriodEndExclusive(_context.Year, _context.Month).AddDays(-1);
         var originalById = _originalRoster.ToDictionary(employee => employee.EmployeeId);
-        var currentIds = RosterRows.Select(row => row.EmployeeId).ToHashSet();
+        var orderedIds = RosterRows.Select(row => row.EmployeeId).ToArray();
+        var currentIds = orderedIds.ToHashSet();
         var additions = RosterRows
             .Where(row => !originalById.ContainsKey(row.EmployeeId))
             .Select(row => row.EmployeeId)
@@ -256,30 +409,6 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
         {
             var fromDate = row.AvailableFrom is DateTime from ? DateOnly.FromDateTime(from) : periodStart;
             var toDate = row.AvailableTo is DateTime to ? DateOnly.FromDateTime(to) : periodEnd;
-            if (fromDate < periodStart || toDate > periodEnd)
-            {
-                ValidationMessage = _localization.Format(
-                    "ErrorInvalidRosterFormat",
-                    row.DisplayName,
-                    ScheduleFormatting.FormatDate(fromDate, _localization.Culture),
-                    ScheduleFormatting.FormatDate(toDate, _localization.Culture),
-                    ScheduleFormatting.FormatDate(periodStart, _localization.Culture),
-                    ScheduleFormatting.FormatDate(periodEnd, _localization.Culture)
-                );
-                return;
-            }
-
-            if (fromDate > toDate)
-            {
-                ValidationMessage = _localization.Format(
-                    "ErrorRosterDateRangeFormat",
-                    row.DisplayName,
-                    ScheduleFormatting.FormatDate(fromDate, _localization.Culture),
-                    ScheduleFormatting.FormatDate(toDate, _localization.Culture)
-                );
-                return;
-            }
-
             if (
                 !originalById.TryGetValue(row.EmployeeId, out var original)
                 || original.AvailableFrom != fromDate
@@ -300,9 +429,115 @@ public sealed partial class PeriodSettingsViewModel : ObservableObject
                     || !string.Equals(employee.Position, original.Position, StringComparison.Ordinal)
                 )
             );
-        var hasChanges = additions.Length > 0 || removals.Length > 0 || updates.Count > 0 || snapshotChanged;
-        Result = new PeriodSettingsResult(new RosterEdit(additions, removals, updates, snapshotChanged), hasChanges);
+        var orderChanged = !orderedIds.SequenceEqual(_originalRoster.Select(employee => employee.EmployeeId));
+        var hasChanges =
+            additions.Length > 0 || removals.Length > 0 || updates.Count > 0 || snapshotChanged || orderChanged;
+        Result = new PeriodSettingsResult(
+            new RosterEdit(additions, removals, updates, snapshotChanged, orderedIds),
+            hasChanges
+        );
         CloseRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    private bool TryValidateRosterDates()
+    {
+        var periodStart = ScheduleValidator.GetPeriodStart(_context.Year, _context.Month);
+        var periodEnd = ScheduleValidator.GetPeriodEndExclusive(_context.Year, _context.Month).AddDays(-1);
+        foreach (var row in RosterRows)
+        {
+            var fromDate = row.AvailableFrom is DateTime from ? DateOnly.FromDateTime(from) : periodStart;
+            var toDate = row.AvailableTo is DateTime to ? DateOnly.FromDateTime(to) : periodEnd;
+            if (fromDate < periodStart || toDate > periodEnd)
+            {
+                ValidationMessage = _localization.Format(
+                    "ErrorInvalidRosterFormat",
+                    row.DisplayName,
+                    ScheduleFormatting.FormatDate(fromDate, _localization.Culture),
+                    ScheduleFormatting.FormatDate(toDate, _localization.Culture),
+                    ScheduleFormatting.FormatDate(periodStart, _localization.Culture),
+                    ScheduleFormatting.FormatDate(periodEnd, _localization.Culture)
+                );
+                return false;
+            }
+
+            if (fromDate > toDate)
+            {
+                ValidationMessage = _localization.Format(
+                    "ErrorRosterDateRangeFormat",
+                    row.DisplayName,
+                    ScheduleFormatting.FormatDate(fromDate, _localization.Culture),
+                    ScheduleFormatting.FormatDate(toDate, _localization.Culture)
+                );
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private string? ValidateImportedRoster(IReadOnlyList<PeriodRosterImportEntry> entries)
+    {
+        var importedIds = entries.Select(entry => entry.EmployeeId).ToHashSet();
+        var missingAssigned = _context
+            .Roster.Where(employee =>
+                _context.EmployeesWithAssignments.Contains(employee.EmployeeId)
+                && !importedIds.Contains(employee.EmployeeId)
+            )
+            .Select(employee => employee.DisplayName)
+            .OrderBy(name => name, StringComparer.CurrentCultureIgnoreCase)
+            .ToArray();
+        if (missingAssigned.Length > 0)
+        {
+            return _localization.Format("PeriodSettingsImportAssignedErrorFormat", string.Join(", ", missingAssigned));
+        }
+
+        var originalIds = _originalRoster.Select(employee => employee.EmployeeId).ToHashSet();
+        var archivedNew = entries
+            .Where(entry =>
+                !originalIds.Contains(entry.EmployeeId)
+                && _employeesById.TryGetValue(entry.EmployeeId, out var employee)
+                && employee.IsArchived
+            )
+            .Select(entry => _employeesById[entry.EmployeeId].DisplayName)
+            .OrderBy(name => name, StringComparer.CurrentCultureIgnoreCase)
+            .ToArray();
+        return archivedNew.Length == 0
+            ? null
+            : _localization.Format("PeriodSettingsImportArchivedErrorFormat", string.Join(", ", archivedNew));
+    }
+
+    private void ApplyImportedRoster(IReadOnlyList<PeriodRosterImportEntry> entries)
+    {
+        var periodStart = ScheduleValidator.GetPeriodStart(_context.Year, _context.Month);
+        var periodEnd = ScheduleValidator.GetPeriodEndExclusive(_context.Year, _context.Month).AddDays(-1);
+        RosterRows.Clear();
+        foreach (var entry in entries)
+        {
+            if (!_employeesById.TryGetValue(entry.EmployeeId, out var employee))
+            {
+                continue;
+            }
+
+            RosterRows.Add(
+                new RosterRowViewModel(
+                    employee.Id,
+                    employee.DisplayName,
+                    employee.Position,
+                    entry.AvailableFrom,
+                    entry.AvailableTo,
+                    periodStart,
+                    periodEnd,
+                    _context.EmployeesWithAssignments.Contains(employee.Id)
+                )
+            );
+        }
+
+        _refreshRequested = true;
+        SelectedRow = RosterRows.FirstOrDefault();
+        ValidationMessage = string.Empty;
+        TransferMessage = _localization["PeriodSettingsImportStatus"];
+        RefreshCandidates();
+        NotifyCleanupWarning();
     }
 
     private string BuildChangeNotice(VersionSummary version)

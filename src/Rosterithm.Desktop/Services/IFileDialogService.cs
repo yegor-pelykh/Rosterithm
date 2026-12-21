@@ -8,5 +8,9 @@ public interface IFileDialogService
 
     string? ShowOpenModelFile();
 
+    string? ShowOpenSettingsFile(string title, string filter);
+
+    string? ShowSaveSettingsFile(string title, string filter, string defaultExtension, string suggestedFileName);
+
     string? ShowChooseFolder(string title, string? initialDirectory);
 }

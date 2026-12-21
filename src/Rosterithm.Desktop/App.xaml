@@ -1152,6 +1152,16 @@
             </Setter>
         </Style>
 
+        <Style x:Key="IconMenuButtonStyle"
+               BasedOn="{StaticResource SecondaryButtonStyle}"
+               TargetType="Button">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
         <Style x:Key="PrimaryActionButtonStyle"
                BasedOn="{StaticResource PrimaryButtonStyle}"
                TargetType="Button">

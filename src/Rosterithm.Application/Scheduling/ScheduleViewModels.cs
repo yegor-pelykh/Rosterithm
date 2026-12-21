@@ -67,7 +67,8 @@ public sealed record RosterEdit(
     IReadOnlyList<Guid> AddEmployeeIds,
     IReadOnlyList<Guid> RemoveEmployeeIds,
     IReadOnlyList<RosterUpdate> Updates,
-    bool RefreshSnapshotFromEmployees
+    bool RefreshSnapshotFromEmployees,
+    IReadOnlyList<Guid>? OrderedEmployeeIds = null
 )
 {
     public static RosterEdit Empty { get; } = new([], [], [], false);

@@ -11,6 +11,7 @@ public sealed class WpfFileDialogService : IFileDialogService
     private readonly AppThemeService _themeService;
     private string? _lastDocumentDirectory;
     private string? _lastModelDirectory;
+    private string? _lastSettingsDirectory;
 
     public WpfFileDialogService(LocalizationService localization, AppThemeService themeService)
     {
@@ -97,6 +98,63 @@ public sealed class WpfFileDialogService : IFileDialogService
         }
 
         _lastModelDirectory = Path.GetDirectoryName(dialog.FileName);
+        return dialog.FileName;
+    }
+
+    public string? ShowOpenSettingsFile(string title, string filter)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = title,
+            Filter = filter,
+            CheckFileExists = true,
+            Multiselect = false,
+            DefaultExt = ".json",
+        };
+        ApplyInitialDirectory(dialog, _lastSettingsDirectory);
+
+        bool? accepted;
+        using (WindowsThemeInterop.BeginDialogTheme(_themeService.IsDark))
+        {
+            accepted = dialog.ShowDialog(GetOwner());
+        }
+
+        if (accepted != true)
+        {
+            return null;
+        }
+
+        _lastSettingsDirectory = Path.GetDirectoryName(dialog.FileName);
+        return dialog.FileName;
+    }
+
+    public string? ShowSaveSettingsFile(string title, string filter, string defaultExtension, string suggestedFileName)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = title,
+            Filter = filter,
+            AddExtension = true,
+            DefaultExt = defaultExtension,
+            OverwritePrompt = true,
+            CreatePrompt = false,
+            ValidateNames = true,
+            FileName = suggestedFileName,
+        };
+        ApplyInitialDirectory(dialog, _lastSettingsDirectory);
+
+        bool? accepted;
+        using (WindowsThemeInterop.BeginDialogTheme(_themeService.IsDark))
+        {
+            accepted = dialog.ShowDialog(GetOwner());
+        }
+
+        if (accepted != true)
+        {
+            return null;
+        }
+
+        _lastSettingsDirectory = Path.GetDirectoryName(dialog.FileName);
         return dialog.FileName;
     }
 

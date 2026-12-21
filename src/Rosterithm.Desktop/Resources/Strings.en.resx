@@ -1136,6 +1136,30 @@ Continue?</value></data>
   <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Preference {0} ({1}): date {2} is outside {3}. Choose a date inside the month.</value></data>
   <data name="AiErrorGenerationFailed" xml:space="preserve"><value>The model returned an incomplete or invalid response. Try again or shorten the text.</value></data>
   <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Not available</value></data>
+  <data name="SettingsMenuMoreToolTip" xml:space="preserve"><value>More actions</value></data>
+  <data name="SettingsMenuImport" xml:space="preserve"><value>Import settings...</value></data>
+  <data name="SettingsMenuExport" xml:space="preserve"><value>Export settings...</value></data>
+  <data name="SettingsFileDialogFilter" xml:space="preserve"><value>Rosterithm settings (*.json)|*.json|All files (*.*)|*.*</value></data>
   <data name="SettingsImportFileDialogTitle" xml:space="preserve"><value>Import settings from file</value></data>
   <data name="SettingsExportFileDialogTitle" xml:space="preserve"><value>Export settings to file</value></data>
+  <data name="SettingsFileReadErrorFormat" xml:space="preserve"><value>Could not read the file: {0}</value></data>
+  <data name="SettingsFileWriteErrorFormat" xml:space="preserve"><value>Could not write the file: {0}</value></data>
+  <data name="SettingsImportErrorInvalidFormat" xml:space="preserve"><value>The selected file is not a valid Rosterithm settings file or is damaged.</value></data>
+  <data name="SettingsImportErrorWrongKindFormat" xml:space="preserve"><value>The file contains settings for another dialog ({0}) and cannot be imported here.</value></data>
+  <data name="SettingsImportErrorInvalidDataFormat" xml:space="preserve"><value>The settings file contains invalid data: {0}.</value></data>
+  <data name="SettingsImportErrorInvalidEmployeeEntryFormat" xml:space="preserve"><value>Month employee entry {0} is invalid.</value></data>
+  <data name="SettingsImportErrorUnresolvedDirectoryEmployeesFormat" xml:space="preserve"><value>The file contains employees missing from the employee directory: {0}. Add or restore them in Employees first.</value></data>
+  <data name="SettingsImportErrorUnresolvedEmployeesFormat" xml:space="preserve"><value>The file references employees that are missing from this month's employee list: {0}. Add them in Month employees first.</value></data>
+  <data name="SettingsImportErrorInvalidAvailabilityFormat" xml:space="preserve"><value>The file contains invalid availability dates or dates outside the open month for: {0}.</value></data>
+  <data name="PeriodSettingsExportStatus" xml:space="preserve"><value>Month employees exported.</value></data>
+  <data name="PeriodSettingsImportStatus" xml:space="preserve"><value>Month employees imported. Review the list and availability, then save.</value></data>
+  <data name="PeriodSettingsImportConfirmTitle" xml:space="preserve"><value>Import month employees</value></data>
+  <data name="PeriodSettingsImportConfirmMessage" xml:space="preserve"><value>Replace the current month employees and their availability with the values from the file? Unsaved changes in this dialog will be lost.</value></data>
+  <data name="PeriodSettingsImportAssignedErrorFormat" xml:space="preserve"><value>The imported list excludes employees who already have shifts in this schedule: {0}. Keep them in the file or clear their shifts first.</value></data>
+  <data name="PeriodSettingsImportArchivedErrorFormat" xml:space="preserve"><value>The imported list adds archived employees who are not in the current month: {0}. Restore them in Employees first.</value></data>
+  <data name="PlanningSettingsImportConfirmTitle" xml:space="preserve"><value>Import calculation settings</value></data>
+  <data name="PlanningSettingsImportConfirmMessage" xml:space="preserve"><value>Replace the current calculation settings with the values from the file? Unsaved changes in this dialog will be lost.</value></data>
+  <data name="PlanningSettingsImportStatus" xml:space="preserve"><value>Settings imported. Review the values and save to apply.</value></data>
+  <data name="PlanningSettingsExportStatus" xml:space="preserve"><value>Settings exported.</value></data>
+  <data name="ButtonImport" xml:space="preserve"><value>Import</value></data>
 </root>

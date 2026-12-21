@@ -1071,6 +1071,41 @@ internal sealed class SqliteScheduleRepository
                 }
             }
 
+            if (rosterEdit.OrderedEmployeeIds is { Count: > 0 } orderedEmployeeIds)
+            {
+                var currentRoster = ReadRoster(connection, transaction, versionId);
+                var currentIds = currentRoster.Select(employee => employee.EmployeeId).ToHashSet();
+                var requestedIds = orderedEmployeeIds.ToList();
+                if (
+                    requestedIds.Distinct().Count() != requestedIds.Count
+                    || requestedIds.Any(employeeId => !currentIds.Contains(employeeId))
+                )
+                {
+                    throw new DocumentOperationException(DocumentErrorCode.InvalidRoster);
+                }
+
+                var requestedSet = requestedIds.ToHashSet();
+                var finalOrder = requestedIds
+                    .Concat(
+                        currentRoster
+                            .Where(employee => !requestedSet.Contains(employee.EmployeeId))
+                            .Select(employee => employee.EmployeeId)
+                    )
+                    .ToList();
+                for (var index = 0; index < finalOrder.Count; index++)
+                {
+                    using var updateOrder = Command(
+                        connection,
+                        transaction,
+                        "UPDATE version_employees SET sort_order = $sortOrder WHERE version_id = $versionId AND employee_id = $employeeId;"
+                    );
+                    AddParameter(updateOrder, "$sortOrder", index);
+                    AddParameter(updateOrder, "$versionId", versionId.ToString("D"));
+                    AddParameter(updateOrder, "$employeeId", finalOrder[index].ToString("D"));
+                    updateOrder.ExecuteNonQuery();
+                }
+            }
+
             var updatedRoster = ReadRoster(connection, transaction, versionId);
             var rosterEmployeeIds = updatedRoster.Select(employee => employee.EmployeeId).ToHashSet();
             var rosterPositions = updatedRoster.Select(employee => employee.Position).ToHashSet(StringComparer.Ordinal);

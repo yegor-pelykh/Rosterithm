@@ -43,7 +43,12 @@ public sealed class WpfScheduleDialogService : IScheduleDialogService
 
     public PeriodSettingsResult? ShowPeriodSettings(PeriodSettingsContext context)
     {
-        var viewModel = new PeriodSettingsViewModel(context, _localization);
+        var viewModel = new PeriodSettingsViewModel(
+            context,
+            _localization,
+            _services.GetRequiredService<IFileDialogService>(),
+            _services.GetRequiredService<IUserDialogService>()
+        );
         var window = new PeriodSettingsWindow { DataContext = viewModel };
         AttachOwner(window);
         viewModel.CloseRequested += (_, _) => CloseDialog(window);
@@ -53,7 +58,12 @@ public sealed class WpfScheduleDialogService : IScheduleDialogService
 
     public PlanningSettingsResult? ShowPlanningSettings(PlanningSettingsContext context)
     {
-        var viewModel = new PlanningSettingsViewModel(context, _localization);
+        var viewModel = new PlanningSettingsViewModel(
+            context,
+            _localization,
+            _services.GetRequiredService<IFileDialogService>(),
+            _services.GetRequiredService<IUserDialogService>()
+        );
         var window = new PlanningSettingsWindow { DataContext = viewModel };
         AttachOwner(window);
         viewModel.CloseRequested += (_, _) => CloseDialog(window);
