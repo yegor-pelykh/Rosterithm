@@ -49,6 +49,16 @@ public sealed class AiRawDemand
     public int? MinStaff { get; set; }
     public int? MaxStaff { get; set; }
     public List<AiRawException>? Exceptions { get; set; }
+    public List<AiRawWeekdayDemand>? WeekdayDemands { get; set; }
+}
+
+public sealed class AiRawWeekdayDemand
+{
+    public string? Day { get; set; }
+    public string? Start { get; set; }
+    public string? End { get; set; }
+    public int? MinStaff { get; set; }
+    public int? MaxStaff { get; set; }
 }
 
 public sealed class AiRawException

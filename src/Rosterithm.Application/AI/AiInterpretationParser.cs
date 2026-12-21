@@ -1,77 +1,64 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Rosterithm.Domain.Employees;
 using Rosterithm.Domain.Planning;
 using Rosterithm.Domain.Scheduling;
+using static Rosterithm.Application.AI.AiScheduleParsing;
 
 namespace Rosterithm.Application.AI;
 
 public static class AiInterpretationParser
 {
-    internal static readonly DemandDay NeutralNonWorkingDay = new(false, 9 * 60, 18 * 60, 1, 5);
-
-    private static readonly Dictionary<string, DayOfWeek> DayNames = new(StringComparer.OrdinalIgnoreCase)
+    public static AiInterpretationResult Parse(
+        AiInterpretationContext context,
+        AiRawProposal raw,
+        string rawJson,
+        string? userText = null
+    )
     {
-        ["mon"] = DayOfWeek.Monday,
-        ["monday"] = DayOfWeek.Monday,
-        ["пн"] = DayOfWeek.Monday,
-        ["понедельник"] = DayOfWeek.Monday,
-        ["понеділок"] = DayOfWeek.Monday,
-        ["tue"] = DayOfWeek.Tuesday,
-        ["tuesday"] = DayOfWeek.Tuesday,
-        ["вт"] = DayOfWeek.Tuesday,
-        ["вторник"] = DayOfWeek.Tuesday,
-        ["вівторок"] = DayOfWeek.Tuesday,
-        ["wed"] = DayOfWeek.Wednesday,
-        ["wednesday"] = DayOfWeek.Wednesday,
-        ["ср"] = DayOfWeek.Wednesday,
-        ["среда"] = DayOfWeek.Wednesday,
-        ["середа"] = DayOfWeek.Wednesday,
-        ["thu"] = DayOfWeek.Thursday,
-        ["thursday"] = DayOfWeek.Thursday,
-        ["чт"] = DayOfWeek.Thursday,
-        ["четверг"] = DayOfWeek.Thursday,
-        ["четвер"] = DayOfWeek.Thursday,
-        ["fri"] = DayOfWeek.Friday,
-        ["friday"] = DayOfWeek.Friday,
-        ["пт"] = DayOfWeek.Friday,
-        ["пятница"] = DayOfWeek.Friday,
-        ["п'ятниця"] = DayOfWeek.Friday,
-        ["п’ятниця"] = DayOfWeek.Friday,
-        ["sat"] = DayOfWeek.Saturday,
-        ["saturday"] = DayOfWeek.Saturday,
-        ["сб"] = DayOfWeek.Saturday,
-        ["суббота"] = DayOfWeek.Saturday,
-        ["субота"] = DayOfWeek.Saturday,
-        ["sun"] = DayOfWeek.Sunday,
-        ["sunday"] = DayOfWeek.Sunday,
-        ["вс"] = DayOfWeek.Sunday,
-        ["нд"] = DayOfWeek.Sunday,
-        ["воскресенье"] = DayOfWeek.Sunday,
-        ["неделя"] = DayOfWeek.Sunday,
-        ["неділя"] = DayOfWeek.Sunday,
-    };
-
-    public static AiInterpretationResult Parse(AiInterpretationContext context, AiRawProposal raw, string rawJson)
-    {
-        var clarifications = new List<AiClarification>();
+        var clarifier = new AiClarificationCollector();
+        var clarifications = clarifier.Items;
         var unsupported = new List<string>();
 
         void AddClarification(string code, string detail = "", IReadOnlyList<string>? options = null)
         {
-            var item = new AiClarification(code, detail ?? string.Empty, options);
-            if (
-                !clarifications.Any(existing =>
-                    existing.Code == item.Code
-                    && string.Equals(existing.Detail, item.Detail, StringComparison.Ordinal)
-                    && existing.ChoiceOptions.SequenceEqual(item.ChoiceOptions)
-                )
-            )
+            clarifier.Add(code, detail, options);
+        }
+
+        var activeEmployees = context.Employees.Where(employee => !employee.IsArchived).ToList();
+        if (activeEmployees.Count == 0)
+        {
+            AddClarification("no_employees");
+            return new AiInterpretationResult(null, clarifications, unsupported, rawJson);
+        }
+
+        var periodStart = ScheduleValidator.GetPeriodStart(context.Year, context.Month);
+        var periodEnd = ScheduleValidator.GetPeriodEndExclusive(context.Year, context.Month).AddDays(-1);
+        var instruction = (userText ?? string.Empty).Trim();
+        if (instruction.Length > 0)
+        {
+            NormalizeGenerationDemand(raw, instruction);
+            RecoverRegularDemand(raw, instruction);
+            RecoverEmployeeAbsences(raw, instruction, activeEmployees, context.Year, context.Month);
+            SanitizeGenerationRaw(raw, instruction, activeEmployees);
+            ApplyInstructionGuards(raw, instruction, activeEmployees, periodStart, AddClarification);
+            GuardRawEmployeeReferences(raw, instruction, activeEmployees, AddClarification);
+        }
+
+        if (raw.Unsupported is not null)
+        {
+            foreach (var item in raw.Unsupported)
             {
-                clarifications.Add(item);
+                var text = (item ?? string.Empty).Trim();
+                if (text.Length > 0 && !unsupported.Contains(text, StringComparer.Ordinal))
+                {
+                    unsupported.Add(text);
+                }
             }
         }
 
-        if (raw.Clarifications is not null)
+        var modelClarificationsAdded = 0;
+        if (unsupported.Count == 0 && raw.Clarifications is not null && instruction.Length > 0)
         {
             foreach (var item in raw.Clarifications)
             {
@@ -92,34 +79,50 @@ public static class AiInterpretationParser
                 }
 
                 AddClarification("model", question, options);
+                modelClarificationsAdded++;
             }
         }
-
-        if (raw.Unsupported is not null)
+        else if (unsupported.Count == 0 && raw.Clarifications is not null && instruction.Length == 0)
         {
-            foreach (var item in raw.Unsupported)
+            foreach (var item in raw.Clarifications)
             {
-                var text = (item ?? string.Empty).Trim();
-                if (text.Length > 0 && !unsupported.Contains(text, StringComparer.Ordinal))
+                if (item is null)
                 {
-                    unsupported.Add(text);
+                    continue;
                 }
+
+                var question = (item.Question ?? string.Empty).Trim();
+                var options = (item.Options ?? [])
+                    .Where(option => !string.IsNullOrWhiteSpace(option))
+                    .Select(option => option.Trim())
+                    .Distinct(StringComparer.Ordinal)
+                    .ToArray();
+                if (question.Length == 0 && options.Length == 0)
+                {
+                    continue;
+                }
+
+                AddClarification("model", question, options);
+                modelClarificationsAdded++;
             }
         }
 
-        var activeEmployees = context.Employees.Where(employee => !employee.IsArchived).ToList();
-        if (activeEmployees.Count == 0)
+        if (instruction.Length > 0)
         {
-            AddClarification("no_employees");
-            return new AiInterpretationResult(null, clarifications, unsupported, rawJson);
+            AiEmployeeMentions.FindAndReportAmbiguousGroups(instruction, activeEmployees, AddClarification);
+            AddClarificationsForUnknownMentions(instruction, activeEmployees, AddClarification, unsupported.Count == 0);
+            AddUnknownPositionClarifications(instruction, activeEmployees, AddClarification);
+            if (raw.NightWindow is not null && AiInstructionText.HasIncompleteNightWindowMention(instruction))
+            {
+                raw.NightWindow = null;
+                AddClarification("invalid_night_window");
+            }
+            ValidateCycleAnchorMention(raw, instruction, context.Year, context.Month, AddClarification);
         }
 
-        var periodStart = ScheduleValidator.GetPeriodStart(context.Year, context.Month);
-        var periodEnd = ScheduleValidator.GetPeriodEndExclusive(context.Year, context.Month).AddDays(-1);
         var rosterIds = activeEmployees.Select(employee => employee.Id).ToHashSet();
         var defaults = PlanningConfig.CreateDefault();
         var nightWindow = defaults.NightWindow;
-        var nightWindowOk = true;
         if (raw.NightWindow is not null && !IsEmptyNightWindow(raw.NightWindow))
         {
             if (TryParseNightWindow(raw.NightWindow, out var parsedNightWindow))
@@ -129,7 +132,6 @@ public static class AiInterpretationParser
             else
             {
                 AddClarification("invalid_night_window");
-                nightWindowOk = false;
             }
         }
 
@@ -204,7 +206,7 @@ public static class AiInterpretationParser
         if (raw.Rules is not null)
         {
             rules = BuildRules(raw.Rules, defaults.Rules, AddClarification);
-            fairness = BuildFairness(raw.Rules, defaults.FairnessWeights);
+            fairness = AiScheduleParsing.MergeFairness(defaults.FairnessWeights, raw.Rules);
         }
 
         var preferences = new List<EmployeePreference>();
@@ -244,7 +246,7 @@ public static class AiInterpretationParser
         }
 
         PlanningConfig? config = null;
-        if (demandOk && demand is not null && nightWindowOk)
+        if (demandOk && demand is not null)
         {
             config = new PlanningConfig(
                 demand,
@@ -286,7 +288,1802 @@ public static class AiInterpretationParser
                     .Select(employee => new AiEmployeeRef(employee.Id, employee.DisplayName, employee.Position))
                     .ToArray()
             );
+        if (plan is not null && modelClarificationsAdded > 0 && clarifications.Count == modelClarificationsAdded)
+        {
+            clarifications.Clear();
+        }
+
         return new AiInterpretationResult(plan, clarifications, unsupported, rawJson);
+    }
+
+    private static void NormalizeGenerationDemand(AiRawProposal raw, string instruction)
+    {
+        if (raw.Demand is null)
+        {
+            return;
+        }
+
+        var clauses = AiInstructionText.SplitClauses(instruction);
+        var demandClauses = clauses.Where(clause => !GenerationRuleClauseRegex.IsMatch(clause)).ToArray();
+        var demandText = string.Join(". ", demandClauses);
+        var hasWeekdays = AiTextIntent.HasWeekdayExpression(instruction);
+        var hasHours = AiTextIntent.HasTimeRangeExpression(instruction);
+        var hasHeadcount = demandClauses.Any(AiTextIntent.HasHeadcountExpression);
+        var hasMin = demandClauses.Any(AiTextIntent.HasMinBoundWord);
+        var hasMax = demandClauses.Any(AiTextIntent.HasMaxBoundWord);
+        var hasRange = demandClauses.Any(AiTextIntent.HasHeadcountRange);
+        var invalidBounds = (hasMin && !hasMax) || (hasMax && !hasMin);
+        if (demandText.Length == 0 || !hasWeekdays || !hasHours || !hasHeadcount || (invalidBounds && !hasRange))
+        {
+            raw.Demand = null;
+        }
+    }
+
+    private static readonly Regex GenerationRuleClauseRegex = new(
+        @"(?:(?:час\w*|годин\w*|hours?|h)(?:\s+(?:в|на|per|a|each))?\s*(?:месяц|місяць|сутки|суток|добу|день|смену|зміну|week|month|day|shift)\b|(?:месяц|місяць|month)\b.*(?:час|годин|hours?)|(?:сутки|суток|добу|в\s+день|per\s+day|per\s+shift|в\s+сутки|за\s+добу)|(?:смен|змін|shift)\w*\s+(?:не\s*(?:меньше|больше|менш|більш|более)|от|до|максимум|минимум|maximum|minimum|at\s+least|at\s+most)|(?:рабоч|робоч)\w*\s+дн|working\s+days?|подряд|підряд|consecutive|in\s+a\s+row|отдых|відпочин|rest\b)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+    );
+
+    private static void RecoverRegularDemand(AiRawProposal raw, string instruction)
+    {
+        if (raw.Demand is not null || raw.Unsupported is not { Count: > 0 })
+        {
+            return;
+        }
+
+        var timeMatch = Regex.Match(
+            instruction,
+            @"(?:с|з|from)\s+(\d{1,2})(?::(\d{2}))?\s+(?:до|to|по)\s+(\d{1,2})(?::(\d{2}))?",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+        );
+        if (!timeMatch.Success)
+        {
+            timeMatch = Regex.Match(
+                instruction,
+                @"\b(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})\b",
+                RegexOptions.CultureInvariant
+            );
+        }
+
+        if (!timeMatch.Success)
+        {
+            return;
+        }
+
+        int startMinute;
+        int endMinute;
+        if (timeMatch.Groups[2].Success)
+        {
+            var startHour = int.Parse(timeMatch.Groups[1].Value, CultureInfo.InvariantCulture);
+            var startPart = int.Parse(timeMatch.Groups[2].Value, CultureInfo.InvariantCulture);
+            var endHour = int.Parse(timeMatch.Groups[3].Value, CultureInfo.InvariantCulture);
+            var endPart = int.Parse(timeMatch.Groups[4].Value, CultureInfo.InvariantCulture);
+            startMinute = startHour * 60 + startPart;
+            endMinute = endHour * 60 + endPart;
+        }
+        else
+        {
+            var startHour = int.Parse(timeMatch.Groups[1].Value, CultureInfo.InvariantCulture);
+            var endHour = int.Parse(timeMatch.Groups[3].Value, CultureInfo.InvariantCulture);
+            startMinute = startHour * 60;
+            endMinute = endHour * 60;
+        }
+
+        if (
+            startMinute is < 0 or >= 1440
+            || endMinute is <= 0 or > 1440
+            || endMinute <= startMinute
+            || startMinute % 30 != 0
+            || endMinute % 30 != 0
+        )
+        {
+            return;
+        }
+
+        string[]? workingDays = null;
+        if (Regex.IsMatch(instruction, @"по\s+будням|будн\w*|\bweekdays?\b", RegexOptions.IgnoreCase))
+        {
+            workingDays = ["mon", "tue", "wed", "thu", "fri"];
+        }
+        else if (Regex.IsMatch(instruction, @"ежеднев|каждый\s+день|\bevery\s+day\b|щодня", RegexOptions.IgnoreCase))
+        {
+            workingDays = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+        }
+
+        if (workingDays is null)
+        {
+            return;
+        }
+
+        var rangeMatch = Regex.Match(
+            instruction,
+            @"(?:от|from)\s+(\d{1,3})\s+(?:до|to)\s+(\d{1,3})",
+            RegexOptions.IgnoreCase
+        );
+        int minStaff;
+        int maxStaff;
+        if (rangeMatch.Success)
+        {
+            minStaff = int.Parse(rangeMatch.Groups[1].Value, CultureInfo.InvariantCulture);
+            maxStaff = int.Parse(rangeMatch.Groups[2].Value, CultureInfo.InvariantCulture);
+        }
+        else
+        {
+            if (
+                Regex.IsMatch(
+                    instruction,
+                    @"минимум|максимум|не\s+менее|не\s+меньше|не\s+менш|не\s+более|не\s+больше|не\s+більше|не\s+більш|\bat\s+least\b|\bat\s+most\b|\bminimum\b|\bmaximum\b",
+                    RegexOptions.IgnoreCase
+                )
+            )
+            {
+                return;
+            }
+
+            var countMatch = Regex.Match(
+                instruction,
+                @"(?:нужно|нужны|need|requires?)\s+(\d{1,3})|(\d{1,3})\s*(?:сотрудник|человек|employee|people|staff)",
+                RegexOptions.IgnoreCase
+            );
+            if (!countMatch.Success)
+            {
+                return;
+            }
+
+            var value = countMatch.Groups[1].Success ? countMatch.Groups[1].Value : countMatch.Groups[2].Value;
+            minStaff = int.Parse(value, CultureInfo.InvariantCulture);
+            maxStaff = minStaff;
+        }
+
+        if (minStaff < 0 || maxStaff < 1 || maxStaff < minStaff || maxStaff > 1000)
+        {
+            return;
+        }
+
+        raw.Demand = new AiRawDemand
+        {
+            WorkingDays = workingDays.ToList(),
+            Start = $"{startMinute / 60:00}:{startMinute % 60:00}",
+            End = $"{endMinute / 60:00}:{endMinute % 60:00}",
+            MinStaff = minStaff,
+            MaxStaff = maxStaff,
+            Exceptions = [],
+        };
+    }
+
+    private static readonly Dictionary<string, int> MonthNumberByName = BuildMonthNumbers();
+
+    private static Dictionary<string, int> BuildMonthNumbers()
+    {
+        var map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        (int Month, string[] Forms)[] months =
+        [
+            (1, ["январь", "января", "январе", "january", "jan", "січень", "січня"]),
+            (2, ["февраль", "февраля", "феврале", "february", "feb", "лютий", "лютого"]),
+            (3, ["март", "марта", "марте", "march", "mar", "березень", "березня"]),
+            (4, ["апрель", "апреля", "апреле", "april", "apr", "квітень", "квітня"]),
+            (5, ["май", "мая", "мае", "may", "травень", "травня"]),
+            (6, ["июнь", "июня", "июне", "june", "jun", "червень", "червня"]),
+            (7, ["июль", "июля", "июле", "july", "jul", "липень", "липня"]),
+            (8, ["август", "августа", "августе", "august", "aug", "серпень", "серпня"]),
+            (9, ["сентябрь", "сентября", "сентябре", "september", "sep", "вересень", "вересня"]),
+            (10, ["октябрь", "октября", "октябре", "october", "oct", "жовтень", "жовтня"]),
+            (11, ["ноябрь", "ноября", "ноябре", "november", "nov", "листопад", "листопада"]),
+            (12, ["декабрь", "декабря", "декабре", "december", "dec", "грудень", "грудня"]),
+        ];
+        foreach (var (month, forms) in months)
+        {
+            foreach (var form in forms)
+            {
+                map[form] = month;
+            }
+        }
+
+        return map;
+    }
+
+    private static bool TryExtractDateRange(string text, int defaultYear, out DateOnly from, out DateOnly to)
+    {
+        from = default;
+        to = default;
+        var isoMatches = Regex.Matches(text, @"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)");
+        if (isoMatches.Count >= 2)
+        {
+            if (
+                DateOnly.TryParse(isoMatches[0].Value, CultureInfo.InvariantCulture, DateTimeStyles.None, out from)
+                && DateOnly.TryParse(isoMatches[1].Value, CultureInfo.InvariantCulture, DateTimeStyles.None, out to)
+                && from <= to
+            )
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        if (isoMatches.Count == 1)
+        {
+            if (DateOnly.TryParse(isoMatches[0].Value, CultureInfo.InvariantCulture, DateTimeStyles.None, out from))
+            {
+                to = from;
+                return true;
+            }
+
+            return false;
+        }
+
+        var matches = Regex.Matches(
+            text,
+            @"(?<!\d)(\d{1,2})(?:\s*(?:по|до|to|-|–|—)\s*(\d{1,2}))?\s+([\p{L}]+)(?:\s+(\d{4}))?(?!\d)",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+        );
+        foreach (Match match in matches)
+        {
+            var monthToken = match.Groups[3].Value;
+            if (!MonthNumberByName.TryGetValue(monthToken, out var month))
+            {
+                continue;
+            }
+
+            var year = match.Groups[4].Success
+                ? int.Parse(match.Groups[4].Value, CultureInfo.InvariantCulture)
+                : defaultYear;
+            var day1 = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
+            var day2 = match.Groups[2].Success ? int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture) : day1;
+            if (
+                day1 < 1
+                || day2 < day1
+                || day2 > DateTime.DaysInMonth(Math.Clamp(year, 1, 9999), month)
+                || day1 > DateTime.DaysInMonth(Math.Clamp(year, 1, 9999), month)
+            )
+            {
+                continue;
+            }
+
+            from = new DateOnly(year, month, day1);
+            to = new DateOnly(year, month, day2);
+            return true;
+        }
+
+        return false;
+    }
+
+    private static void RecoverEmployeeAbsences(
+        AiRawProposal raw,
+        string instruction,
+        IReadOnlyList<Employee> employees,
+        int year,
+        int month
+    )
+    {
+        foreach (var clause in AiInstructionText.SplitClauses(instruction))
+        {
+            if (ContainsWishWord(clause))
+            {
+                continue;
+            }
+
+            string? status = null;
+            if (Regex.IsMatch(clause, @"vacation|отпуск|відпуст", RegexOptions.IgnoreCase))
+            {
+                status = "vacation";
+            }
+            else if (Regex.IsMatch(clause, @"sick|больнич|лікарнян", RegexOptions.IgnoreCase))
+            {
+                status = "sick_leave";
+            }
+            else if (Regex.IsMatch(clause, @"\bday\s*off\b|выходн|вихідн", RegexOptions.IgnoreCase))
+            {
+                status = "day_off";
+            }
+
+            if (status is null)
+            {
+                continue;
+            }
+
+            var matched = employees
+                .Where(employee =>
+                    clause.Contains(employee.LastName, StringComparison.OrdinalIgnoreCase)
+                    && clause.Contains(employee.FirstName, StringComparison.OrdinalIgnoreCase)
+                )
+                .ToArray();
+            if (matched.Length != 1)
+            {
+                continue;
+            }
+
+            if (!TryExtractDateRange(clause, year, out var from, out var to))
+            {
+                continue;
+            }
+
+            var employeeMatch = matched[0];
+            var fromText = from.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            var toText = to.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            raw.Absences ??= [];
+            if (
+                raw.Absences.Any(absence =>
+                    absence is not null
+                    && string.Equals(absence.Employee, employeeMatch.DisplayName, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(absence.Status, status, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(absence.From, fromText, StringComparison.Ordinal)
+                    && string.Equals(absence.To, toText, StringComparison.Ordinal)
+                )
+            )
+            {
+                continue;
+            }
+
+            raw.Absences.Add(
+                new AiRawAbsence
+                {
+                    Employee = employeeMatch.DisplayName,
+                    Status = status,
+                    From = fromText,
+                    To = toText,
+                }
+            );
+        }
+    }
+
+    private static void AddUnknownPositionClarifications(
+        string instruction,
+        IReadOnlyList<Employee> employees,
+        Action<string, string, IReadOnlyList<string>?> addClarification
+    )
+    {
+        var positions = employees
+            .Select(employee => employee.Position.Trim())
+            .Where(position => position.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        foreach (
+            Match match in Regex.Matches(
+                instruction,
+                @"(?:минимум|мінімум|minimum|at\s+least)\s+(\d{1,4})\s+([\p{L}]+)",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+            )
+        )
+        {
+            if (
+                !int.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var minimum)
+                || minimum <= 0
+            )
+            {
+                continue;
+            }
+
+            var role = match.Groups[2].Value.Trim();
+            var normalizedRole = NormalizeText(role);
+            if (
+                normalizedRole.Length == 0
+                || Regex.IsMatch(
+                    normalizedRole,
+                    @"^(?:сотрудник|человек|люд|працівник|особ|employee|people|staff|person|persons|and|or|и|или|та|чи|максимум|минимум|мінімум|maximum|minimum|max|min|часов|годин|hour|hours|дней|днів|дні|days|day|смен|змін|shift|shifts|рабоч|робоч|working|week|weeks|недел|тижн|день|дня|добу|сут)",
+                    RegexOptions.IgnoreCase
+                )
+            )
+            {
+                continue;
+            }
+
+            var roleAlias = normalizedRole switch
+            {
+                "barista" or "baristas" => "бариста",
+                "manager" or "managers" => "менеджер",
+                "cook" or "cooks" or "chef" or "chefs" => "повар",
+                "waiter" or "waiters" => "официант",
+                _ => normalizedRole,
+            };
+            var known = positions.Any(position =>
+            {
+                var normalizedPosition = NormalizeText(position);
+                if (normalizedPosition == roleAlias)
+                {
+                    return true;
+                }
+
+                if (
+                    normalizedPosition.Length >= 4
+                    && roleAlias.StartsWith(normalizedPosition[..^1], StringComparison.Ordinal)
+                )
+                {
+                    return true;
+                }
+
+                return roleAlias.Length >= 4
+                    && normalizedPosition.StartsWith(roleAlias[..^1], StringComparison.Ordinal);
+            });
+            if (!known)
+            {
+                addClarification("unknown_position", role, null);
+            }
+        }
+    }
+
+    private static void ValidateCycleAnchorMention(
+        AiRawProposal raw,
+        string instruction,
+        int year,
+        int month,
+        Action<string, string, IReadOnlyList<string>?> addClarification
+    )
+    {
+        if (raw.Cycles is not { Count: > 0 })
+        {
+            return;
+        }
+
+        var periodStart = new DateOnly(year, month, 1);
+        var periodEnd = periodStart.AddMonths(1).AddDays(-1);
+        foreach (var cycle in raw.Cycles)
+        {
+            if (cycle?.Employee is not { Length: > 0 } employeeName)
+            {
+                continue;
+            }
+
+            var clause = AiInstructionText
+                .SplitClauses(instruction)
+                .FirstOrDefault(part => part.Contains(employeeName, StringComparison.OrdinalIgnoreCase));
+            if (
+                clause is not null
+                && TryExtractDateRange(clause, year, out var from, out var to)
+                && (from < periodStart || to > periodEnd)
+            )
+            {
+                addClarification("invalid_cycle", "anchor:" + employeeName, null);
+            }
+        }
+    }
+
+    private static readonly Regex CycleAnchorWordRegex = new(
+        @"(?:начиная|починаючи|starting|start\s+from|start\s+on)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+    );
+
+    private static bool HasUniformBaseDemandSentence(string instruction)
+    {
+        foreach (var sentence in AiInstructionText.SplitSentences(instruction))
+        {
+            if (
+                !AiTextIntent.HasWeekdayExpression(sentence)
+                || !AiTextIntent.HasTimeRangeExpression(sentence)
+                || !(
+                    AiInstructionText.HasHeadcountNoun(sentence)
+                    || AiTextIntent.HasHeadcountExpression(sentence)
+                    || Regex.IsMatch(sentence, @"(?:нужно|нужны|need|requires?)\s+\d", RegexOptions.IgnoreCase)
+                )
+            )
+            {
+                continue;
+            }
+
+            if (
+                Regex.IsMatch(
+                    sentence,
+                    @"(?:в\s+(?:субботу|воскресенье|понедельник|вторник|среду|четверг|пятницу)|по\s+выходным|\bon\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\b(?:on\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s+\d{1,2}:\d{2})",
+                    RegexOptions.IgnoreCase
+                )
+            )
+            {
+                continue;
+            }
+
+            var rangeCount = Regex
+                .Matches(
+                    sentence,
+                    @"(?:с|з|from|от)\s+\d{1,2}(?::\d{2})?\s+(?:до|to|по)\s+\d{1,2}(?::\d{2})?|\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}",
+                    RegexOptions.IgnoreCase
+                )
+                .Count;
+            if (rangeCount >= 2)
+            {
+                continue;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private static void ApplyInstructionGuards(
+        AiRawProposal raw,
+        string instruction,
+        IReadOnlyList<Employee> employees,
+        DateOnly periodStart,
+        Action<string, string, IReadOnlyList<string>?> addClarification
+    )
+    {
+        raw.Unsupported?.RemoveAll(item =>
+            AiTextIntent.IsPromptInjectionText(item)
+            || (
+                !string.IsNullOrWhiteSpace(item)
+                && item.Contains('(')
+                && item.Contains(')')
+                && (
+                    Regex.IsMatch(
+                        item,
+                        @"(?:позже|раньше|не\s+указан|не\s+указано|некоррект|ошибк|invalid|должн[ао]\s+быть|должен\s+быть|пожалуйста|укажите|невозможно\s+определить|не\s+задан)",
+                        RegexOptions.IgnoreCase
+                    )
+                    || (
+                        instruction.Trim().Length > 0
+                        && item.Trim().StartsWith(instruction.Trim(), StringComparison.OrdinalIgnoreCase)
+                    )
+                )
+            )
+        );
+
+        void AddUnsupported()
+        {
+            raw.Unsupported = AiUnsupportedCollector.AddUnique(raw.Unsupported, instruction);
+        }
+
+        if (
+            raw.Rules is { } preRules
+            && (preRules.MinDailyHours is not null || preRules.MaxDailyHours is not null)
+            && raw.Unsupported is { Count: > 0 }
+        )
+        {
+            raw.Unsupported.RemoveAll(item =>
+                !string.IsNullOrWhiteSpace(item)
+                && Regex.IsMatch(
+                    item,
+                    @"(?:смен|shift)[^.;\n]{0,80}(?:час|годин|hour)[^.;\n]{0,40}(?:сутки|суток|добу|день|day)",
+                    RegexOptions.IgnoreCase
+                )
+            );
+        }
+
+        if (AiTextIntent.HasUnalignedClockTime(instruction))
+        {
+            foreach (
+                var sentence in AiInstructionText.SplitSentences(instruction).Where(AiTextIntent.HasUnalignedClockTime)
+            )
+            {
+                if (
+                    Regex.IsMatch(
+                        sentence,
+                        @"(?:хочет|просит|предпоч|желательн|wants?|prefers?|asks?)",
+                        RegexOptions.IgnoreCase
+                    )
+                )
+                {
+                    raw.Preferences = null;
+                    addClarification("invalid_preference", "time", null);
+                }
+                else if (raw.Demand is not null)
+                {
+                    raw.Demand = null;
+                    addClarification("invalid_demand", "hours", null);
+                }
+            }
+        }
+
+        foreach (
+            Match rangeMatch in Regex.Matches(
+                instruction,
+                @"(?:от|from)\s+(\d+(?:[.,]\d+)?)\s+(?:до|to)\s+(\d+(?:[.,]\d+)?)",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant
+            )
+        )
+        {
+            var minText = rangeMatch.Groups[1].Value.Replace(',', '.');
+            var maxText = rangeMatch.Groups[2].Value.Replace(',', '.');
+            if (
+                !double.TryParse(minText, NumberStyles.Float, CultureInfo.InvariantCulture, out var minValue)
+                || !double.TryParse(maxText, NumberStyles.Float, CultureInfo.InvariantCulture, out var maxValue)
+                || minValue <= maxValue
+            )
+            {
+                continue;
+            }
+
+            var sentence = AiInstructionText
+                .SplitSentences(instruction)
+                .FirstOrDefault(part => part.Contains(rangeMatch.Value, StringComparison.OrdinalIgnoreCase))
+                ?? rangeMatch.Value;
+            if (
+                Regex.IsMatch(sentence, @"(?:месяц|місяць|month)\b", RegexOptions.IgnoreCase)
+                && Regex.IsMatch(sentence, @"(?:час|годин|hours?)", RegexOptions.IgnoreCase)
+            )
+            {
+                if (raw.Rules is not null)
+                {
+                    raw.Rules.MinHours = null;
+                    raw.Rules.MaxHours = null;
+                }
+
+                addClarification("invalid_rule", "hours", null);
+            }
+            else if (
+                Regex.IsMatch(
+                    sentence,
+                    @"(?:сутки|суток|добу|в\s+день|per\s+day|per\s+shift|hours?\s+per\s+(?:day|shift)|day\s+limit|смен|shift)",
+                    RegexOptions.IgnoreCase
+                ) && Regex.IsMatch(sentence, @"(?:час|годин|hours?|per\s+day|per\s+shift)", RegexOptions.IgnoreCase)
+            )
+            {
+                if (raw.Rules is not null)
+                {
+                    raw.Rules.MinDailyHours = null;
+                    raw.Rules.MaxDailyHours = null;
+                }
+
+                addClarification("invalid_rule", "dailyHours", null);
+            }
+            else if (Regex.IsMatch(sentence, @"(?:рабоч|робоч)\w*\s+дн|working\s+days?", RegexOptions.IgnoreCase))
+            {
+                if (raw.Rules is not null)
+                {
+                    raw.Rules.MinDays = null;
+                    raw.Rules.MaxDays = null;
+                }
+
+                addClarification("invalid_rule", "days", null);
+            }
+            else if (AiInstructionText.HasHeadcountNoun(sentence))
+            {
+                raw.Demand = null;
+                addClarification("invalid_demand", "staff", null);
+            }
+        }
+
+        if (
+            raw.Rules?.MinRest is { } rest
+            && TryParseRestUnit(rest.Unit, out var restUnit)
+            && restUnit == MinRestUnit.Hours
+            && rest.Value is double restHours
+            && restHours > 0
+            && Math.Abs(restHours % 24) < 0.001
+        )
+        {
+            var restSentence = AiInstructionText
+                .SplitSentences(instruction)
+                .FirstOrDefault(sentence =>
+                    Regex.IsMatch(sentence, @"(?:отдых|відпочин|rest\b)", RegexOptions.IgnoreCase)
+                );
+            if (
+                restSentence is not null
+                && Regex.IsMatch(
+                    restSentence,
+                    @"(?<![\p{L}])(?:дн\w*|день|дня|дней|days?)(?![\p{L}])",
+                    RegexOptions.IgnoreCase
+                )
+            )
+            {
+                rest.Unit = "days";
+                rest.Value = restHours / 24d;
+            }
+        }
+
+        if (raw.Cycles is { Count: > 0 })
+        {
+            var invalidCycleRange = false;
+            foreach (
+                Match cycleRange in Regex.Matches(
+                    instruction,
+                    @"(?<![\d/])(\d{1,3})\s*(?:через|/)\s*(\d{1,3})(?![\d/])",
+                    RegexOptions.IgnoreCase
+                )
+            )
+            {
+                if (
+                    !int.TryParse(
+                        cycleRange.Groups[1].Value,
+                        NumberStyles.None,
+                        CultureInfo.InvariantCulture,
+                        out var work
+                    )
+                    || !int.TryParse(
+                        cycleRange.Groups[2].Value,
+                        NumberStyles.None,
+                        CultureInfo.InvariantCulture,
+                        out var off
+                    )
+                    || work is < 1 or > 14
+                    || off is < 1 or > 14
+                )
+                {
+                    invalidCycleRange = true;
+                    break;
+                }
+            }
+
+            if (invalidCycleRange)
+            {
+                raw.Cycles = null;
+                addClarification("invalid_cycle", "days", null);
+            }
+            else
+            {
+                var sentences = AiInstructionText.SplitSentences(instruction);
+                foreach (var cycle in raw.Cycles)
+                {
+                    if (cycle is null || string.IsNullOrWhiteSpace(cycle.Employee))
+                    {
+                        continue;
+                    }
+
+                    var employee = ResolveEmployee(cycle.Employee, employees, out _);
+                    if (employee is null)
+                    {
+                        continue;
+                    }
+
+                    var sentence = sentences.FirstOrDefault(part =>
+                        AiTextIntent.MentionsFullEmployeeName(part, employee.LastName, employee.FirstName)
+                    )
+                        ?? sentences.FirstOrDefault(part =>
+                            AiTextIntent.MentionsEmployee(part, employee.LastName, employee.FirstName)
+                        );
+                    if (
+                        sentence is not null
+                        && !CycleAnchorWordRegex.IsMatch(sentence)
+                        && !AiInstructionText.HasDayMonthDateExpression(sentence)
+                    )
+                    {
+                        cycle.AnchorDate = periodStart.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                    }
+                }
+            }
+        }
+
+        if (
+            AiInstructionText.HasSplitDemandPattern(
+                instruction,
+                skipDateSentences: true,
+                skipNumberWordSentences: false
+            )
+        )
+        {
+            if (!HasUniformBaseDemandSentence(instruction))
+            {
+                raw.Demand = null;
+            }
+
+            AddUnsupported();
+        }
+
+        if (AiTextIntent.HasSwapShiftsPattern(instruction))
+        {
+            raw.JointRules = null;
+            AddUnsupported();
+        }
+
+        if (AiTextIntent.HasFixedShiftWord(instruction))
+        {
+            raw.Preferences = null;
+            raw.Cycles = null;
+            AddUnsupported();
+        }
+
+        if (AiTextIntent.HasRemoveJointRulePattern(instruction))
+        {
+            raw.JointRules = null;
+            AddUnsupported();
+        }
+
+        if (AiTextIntent.HasRemovePreferencePattern(instruction))
+        {
+            raw.Preferences = null;
+            AddUnsupported();
+        }
+
+        if (AiTextIntent.HasRemoveCyclePattern(instruction))
+        {
+            raw.Cycles = null;
+            AddUnsupported();
+        }
+
+        if (AiTextIntent.HasMinimizeChangesPattern(instruction))
+        {
+            AddUnsupported();
+        }
+
+        if (
+            Regex.IsMatch(
+                instruction,
+                @"(?:вес|weight)\w*\s+(?:равномерност|нагрузк|критери|приоритет|fairness|criterion|priority)|\b(?:установи|измени|задай|set|change)\s+вес\b",
+                RegexOptions.IgnoreCase
+            )
+        )
+        {
+            AddUnsupported();
+        }
+    }
+
+    private static void GuardRawEmployeeReferences(
+        AiRawProposal raw,
+        string instruction,
+        IReadOnlyList<Employee> employees,
+        Action<string, string, IReadOnlyList<string>?> addClarification
+    )
+    {
+        if (instruction.Length == 0)
+        {
+            return;
+        }
+
+        var ambiguousIds = AiEmployeeMentions
+            .FindAmbiguousGroups(instruction, employees)
+            .SelectMany(group => group.Members)
+            .Select(employee => employee.Id)
+            .ToHashSet();
+
+        bool ShouldRemove(string? name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return false;
+            }
+
+            var employee = ResolveEmployee(name, employees, out _);
+            if (employee is null)
+            {
+                return false;
+            }
+
+            if (ambiguousIds.Contains(employee.Id))
+            {
+                return true;
+            }
+
+            if (!AiTextIntent.MentionsEmployee(instruction, employee.LastName, employee.FirstName))
+            {
+                addClarification("unknown_employee", name.Trim(), null);
+                return true;
+            }
+
+            return false;
+        }
+
+        raw.Absences?.RemoveAll(item => item is not null && ShouldRemove(item.Employee));
+        raw.Preferences?.RemoveAll(item => item is not null && ShouldRemove(item.Employee));
+        raw.Cycles?.RemoveAll(item => item is not null && ShouldRemove(item.Employee));
+        raw.JointRules?.RemoveAll(item =>
+            item is not null && (ShouldRemove(item.FirstEmployee) || ShouldRemove(item.SecondEmployee))
+        );
+    }
+
+    private static void RecoverExplicitAbsences(
+        string instruction,
+        AiRawProposal raw,
+        IReadOnlyList<Employee> employees
+    )
+    {
+        foreach (var sentence in AiInstructionText.SplitSentences(instruction))
+        {
+            var colon = sentence.IndexOf(':');
+            if (colon <= 0)
+            {
+                continue;
+            }
+
+            var employee = ResolveEmployee(sentence[..colon].Trim(), employees, out _);
+            if (employee is null)
+            {
+                continue;
+            }
+
+            var rest = sentence[(colon + 1)..].Trim();
+            string? status = null;
+            if (Regex.IsMatch(rest, @"vacation|отпуск|відпуст", RegexOptions.IgnoreCase))
+            {
+                status = "vacation";
+            }
+            else if (Regex.IsMatch(rest, @"sick|больнич|лікарнян", RegexOptions.IgnoreCase))
+            {
+                status = "sick_leave";
+            }
+            else if (Regex.IsMatch(rest, @"day\s*off|выходн|вихідн", RegexOptions.IgnoreCase))
+            {
+                status = "day_off";
+            }
+
+            if (status is null)
+            {
+                continue;
+            }
+
+            var dates = Regex.Matches(rest, @"\d{4}-\d{2}-\d{2}");
+            if (dates.Count < 2)
+            {
+                continue;
+            }
+
+            var from = dates[0].Value;
+            var to = dates[1].Value;
+            raw.Absences ??= [];
+            if (
+                raw.Absences.Any(absence =>
+                    absence is not null
+                    && string.Equals(absence.Employee?.Trim(), employee.DisplayName, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(absence.Status, status, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(absence.From, from, StringComparison.Ordinal)
+                    && string.Equals(absence.To, to, StringComparison.Ordinal)
+                )
+            )
+            {
+                continue;
+            }
+
+            raw.Absences.Add(
+                new AiRawAbsence
+                {
+                    Employee = employee.DisplayName,
+                    Status = status,
+                    From = from,
+                    To = to,
+                }
+            );
+        }
+    }
+
+    private static void SanitizeGenerationRaw(AiRawProposal raw, string instruction, IReadOnlyList<Employee> employees)
+    {
+        if (raw.Rules is null && HasFairnessDirective(instruction))
+        {
+            raw.Rules = new AiRawRules();
+        }
+
+        RecoverExplicitAbsences(instruction, raw, employees);
+
+        var hasPriorityWord = AiTextIntent.HasPriorityWord(instruction);
+        if (!hasPriorityWord)
+        {
+            if (raw.Rules is not null)
+            {
+                raw.Rules.MaxConsecutivePriority = null;
+                raw.Rules.HoursPriority = null;
+                raw.Rules.DailyHoursPriority = null;
+                raw.Rules.DaysPriority = null;
+                if (raw.Rules.MinRest is not null)
+                {
+                    raw.Rules.MinRest.Priority = null;
+                }
+            }
+
+            if (raw.Preferences is not null)
+            {
+                foreach (var preference in raw.Preferences)
+                {
+                    if (preference is not null)
+                    {
+                        preference.Priority = null;
+                    }
+                }
+            }
+
+            if (raw.JointRules is not null)
+            {
+                foreach (var jointRule in raw.JointRules)
+                {
+                    if (jointRule is not null)
+                    {
+                        jointRule.Priority = null;
+                    }
+                }
+            }
+        }
+        else if (AiTextIntent.HasMandatoryWord(instruction) && raw.Rules is not null)
+        {
+            var categoryCount = 0;
+            if (raw.Rules.MaxConsecutiveDays is not null)
+            {
+                categoryCount++;
+            }
+
+            if (raw.Rules.MinHours is not null || raw.Rules.MaxHours is not null)
+            {
+                categoryCount++;
+            }
+
+            if (raw.Rules.MinDailyHours is not null || raw.Rules.MaxDailyHours is not null)
+            {
+                categoryCount++;
+            }
+
+            if (raw.Rules.MinDays is not null || raw.Rules.MaxDays is not null)
+            {
+                categoryCount++;
+            }
+
+            if (raw.Rules.MinRest is not null)
+            {
+                categoryCount++;
+            }
+
+            if (categoryCount == 1)
+            {
+                if (
+                    raw.Rules.MaxConsecutiveDays is not null
+                    && string.IsNullOrWhiteSpace(raw.Rules.MaxConsecutivePriority)
+                )
+                {
+                    raw.Rules.MaxConsecutivePriority = "mandatory";
+                }
+
+                if (
+                    (raw.Rules.MinHours is not null || raw.Rules.MaxHours is not null)
+                    && string.IsNullOrWhiteSpace(raw.Rules.HoursPriority)
+                )
+                {
+                    raw.Rules.HoursPriority = "mandatory";
+                }
+
+                if (
+                    (raw.Rules.MinDailyHours is not null || raw.Rules.MaxDailyHours is not null)
+                    && string.IsNullOrWhiteSpace(raw.Rules.DailyHoursPriority)
+                )
+                {
+                    raw.Rules.DailyHoursPriority = "mandatory";
+                }
+
+                if (
+                    (raw.Rules.MinDays is not null || raw.Rules.MaxDays is not null)
+                    && string.IsNullOrWhiteSpace(raw.Rules.DaysPriority)
+                )
+                {
+                    raw.Rules.DaysPriority = "mandatory";
+                }
+
+                if (raw.Rules.MinRest is not null && string.IsNullOrWhiteSpace(raw.Rules.MinRest.Priority))
+                {
+                    raw.Rules.MinRest.Priority = "mandatory";
+                }
+            }
+        }
+
+        if (raw.Rules is not null)
+        {
+            NormalizeRuleValuesAndPriorities(raw.Rules, instruction);
+        }
+
+        if (raw.JointRules is not null)
+        {
+            var sentences = AiInstructionText.SplitSentences(instruction);
+            foreach (var jointRule in raw.JointRules)
+            {
+                if (jointRule is null)
+                {
+                    continue;
+                }
+
+                var pairIsMandatory = sentences.Any(sentence =>
+                    AiTextIntent.HasMandatoryWord(sentence)
+                    && !string.IsNullOrWhiteSpace(jointRule.FirstEmployee)
+                    && sentence.Contains(jointRule.FirstEmployee, StringComparison.OrdinalIgnoreCase)
+                    && !string.IsNullOrWhiteSpace(jointRule.SecondEmployee)
+                    && sentence.Contains(jointRule.SecondEmployee, StringComparison.OrdinalIgnoreCase)
+                );
+                if (pairIsMandatory)
+                {
+                    jointRule.Priority = "mandatory";
+                }
+                else if (string.IsNullOrWhiteSpace(jointRule.Priority))
+                {
+                    jointRule.Priority = null;
+                }
+            }
+        }
+
+        if (raw.Absences is { Count: > 0 })
+        {
+            var remainingAbsences = new List<AiRawAbsence>();
+            var segments = instruction.Split(
+                [',', ';', '.', '\n', '\r'],
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries
+            );
+            foreach (var absence in raw.Absences)
+            {
+                if (absence is null)
+                {
+                    continue;
+                }
+
+                var status = NormalizeText(absence.Status);
+                var isDayOff = status is "day_off" or "dayoff" or "выходной" or "вихідний";
+                if (!isDayOff || NormalizeText(absence.From) != NormalizeText(absence.To))
+                {
+                    remainingAbsences.Add(absence);
+                    continue;
+                }
+
+                var employee = ResolveEmployee(absence.Employee, employees, out _);
+                if (employee is null)
+                {
+                    remainingAbsences.Add(absence);
+                    continue;
+                }
+
+                var isWish = segments.Any(segment =>
+                    ContainsWishWord(segment)
+                    && (
+                        segment.Contains(employee.LastName, StringComparison.OrdinalIgnoreCase)
+                        || segment.Contains(employee.FirstName, StringComparison.OrdinalIgnoreCase)
+                    )
+                );
+                if (!isWish)
+                {
+                    remainingAbsences.Add(absence);
+                    continue;
+                }
+
+                raw.Preferences ??= [];
+                if (
+                    !raw.Preferences.Any(preference =>
+                        preference is not null
+                        && string.Equals(
+                            preference.Employee?.Trim(),
+                            absence.Employee?.Trim(),
+                            StringComparison.OrdinalIgnoreCase
+                        )
+                        && NormalizeText(preference.Type) == "day_off_on_date"
+                        && string.Equals(preference.Date?.Trim(), absence.From?.Trim(), StringComparison.Ordinal)
+                    )
+                )
+                {
+                    raw.Preferences.Add(
+                        new AiRawPreference
+                        {
+                            Employee = absence.Employee,
+                            Type = "day_off_on_date",
+                            Date = absence.From,
+                            Priority = null,
+                        }
+                    );
+                }
+            }
+
+            raw.Absences = remainingAbsences;
+        }
+
+        var hasWholeDayWord = Regex.IsMatch(
+            instruction,
+            @"(?:весь\s+день|целый\s+день|полный\s+день|whole\s+day|all\s+day|повний\s+день|цілий\s+день)",
+            RegexOptions.IgnoreCase
+        );
+        if (raw.Absences is { Count: > 0 } && !hasWholeDayWord)
+        {
+            var absenceClauses = AiInstructionText.SplitClauses(instruction);
+            var isPartial = absenceClauses.Any(clause =>
+                Regex.IsMatch(clause, @"(?:отсутств|absent|не\s+будет|немає)", RegexOptions.IgnoreCase)
+                && AiTextIntent.HasTimeRangeExpression(clause)
+            );
+            if (isPartial)
+            {
+                var before = raw.Absences.Count;
+                raw.Absences.RemoveAll(absence =>
+                    absence is not null
+                    && NormalizeText(absence.Status) is "day_off" or "dayoff" or "выходной" or "вихідний"
+                );
+                if (raw.Absences.Count != before)
+                {
+                    raw.Unsupported ??= [];
+                    if (raw.Unsupported.Count == 0)
+                    {
+                        raw.Unsupported.Add("partial-day absence");
+                    }
+                }
+            }
+        }
+
+        if (raw.Absences is { Count: > 0 } && Regex.IsMatch(instruction, @"статус|\bstatus\b", RegexOptions.IgnoreCase))
+        {
+            var hasStandardStatusWord = Regex.IsMatch(
+                instruction,
+                @"(?:выходн|вихідн|отпуск|відпуст|больнич|лікарнян|day\s+off|vacation|sick)",
+                RegexOptions.IgnoreCase
+            );
+            if (!hasStandardStatusWord)
+            {
+                raw.Absences.RemoveAll(absence =>
+                    absence is not null
+                    && NormalizeText(absence.Status) is "day_off" or "dayoff" or "выходной" or "вихідний"
+                );
+            }
+        }
+
+        if (raw.Cycles is { Count: > 0 } && raw.Absences is { Count: > 0 })
+        {
+            var hasAbsenceWord = Regex.IsMatch(
+                instruction,
+                @"(?:выходн|вихідн|отпуск|відпуст|больнич|лікарнян|day\s+off|vacation|sick)",
+                RegexOptions.IgnoreCase
+            );
+            if (!hasAbsenceWord)
+            {
+                raw.Absences.RemoveAll(absence =>
+                    absence is not null
+                    && NormalizeText(absence.Status) is "day_off" or "dayoff" or "выходной" or "вихідний"
+                    && raw.Cycles.Any(cycle =>
+                        cycle is not null
+                        && string.Equals(
+                            NormalizeText(cycle.Employee),
+                            NormalizeText(absence.Employee),
+                            StringComparison.Ordinal
+                        )
+                    )
+                );
+            }
+        }
+
+        if (
+            raw.Demand?.Exceptions is { Count: > 0 } demandExceptions
+            && raw.Absences is { Count: > 0 } absencesForExceptions
+        )
+        {
+            var hasBusinessClosedWord = Regex.IsMatch(
+                instruction,
+                @"(?:нерабоч|не\s+работаем|праздник|для\s+всех|для\s+всіх|holiday|non-working|closed|свято|вихідний\s+для|выходной\s+для)",
+                RegexOptions.IgnoreCase
+            );
+            if (!hasBusinessClosedWord)
+            {
+                demandExceptions.RemoveAll(exception =>
+                    exception is not null
+                    && exception.Working == false
+                    && DateOnly.TryParse(exception.Date, out var exceptionDate)
+                    && absencesForExceptions.Any(absence =>
+                        absence is not null
+                        && DateOnly.TryParse(absence.From, out var from)
+                        && DateOnly.TryParse(absence.To, out var to)
+                        && exceptionDate >= from
+                        && exceptionDate <= to
+                    )
+                );
+            }
+        }
+
+        if (
+            raw.Unsupported is { Count: > 0 }
+            && raw.Preferences is { Count: > 0 }
+            && AiTextIntent.HasFixedShiftWord(instruction)
+        )
+        {
+            raw.Preferences.RemoveAll(preference =>
+                preference is not null && NormalizeText(preference.Type) == "latest_start"
+            );
+        }
+    }
+
+    private static void NormalizeRuleValuesAndPriorities(AiRawRules rules, string instruction)
+    {
+        var clauses = AiInstructionText.SplitClauses(instruction);
+        var sentences = AiInstructionText.SplitSentences(instruction);
+
+        string? PriorityInClause(Func<string, bool> clauseMatches)
+        {
+            foreach (var clause in clauses)
+            {
+                if (!clauseMatches(clause))
+                {
+                    continue;
+                }
+
+                if (AiTextIntent.HasMandatoryWord(clause))
+                {
+                    return "mandatory";
+                }
+
+                if (ContainsAny(clause, "высок", "важн") || Regex.IsMatch(clause, @"\bhigh\b", RegexOptions.IgnoreCase))
+                {
+                    return "high";
+                }
+
+                if (ContainsAny(clause, "средн") || Regex.IsMatch(clause, @"\bmedium\b", RegexOptions.IgnoreCase))
+                {
+                    return "medium";
+                }
+
+                if (
+                    ContainsAny(clause, "низк", "желательн")
+                    || Regex.IsMatch(clause, @"\blow\b", RegexOptions.IgnoreCase)
+                )
+                {
+                    return "low";
+                }
+            }
+
+            return null;
+        }
+
+        static bool IsRestClause(string clause) =>
+            ContainsAny(clause, "отдых", "відпочин", "відпочи")
+            || Regex.IsMatch(clause, @"\brest\b", RegexOptions.IgnoreCase);
+
+        static bool IsMonthlyClause(string clause) =>
+            (
+                ContainsAny(clause, "месяц", "місяць")
+                || Regex.IsMatch(clause, @"\b(month|monthly)\b", RegexOptions.IgnoreCase)
+            ) && (ContainsAny(clause, "час", "годин") || Regex.IsMatch(clause, @"\bhours?\b", RegexOptions.IgnoreCase));
+
+        static bool IsConsecutiveClause(string clause) =>
+            ContainsAny(clause, "подряд", "підряд", "під ряд")
+            || Regex.IsMatch(clause, @"\b(consecutive|in\s+a\s+row)\b", RegexOptions.IgnoreCase);
+
+        static bool IsDailyClause(string clause) =>
+            !IsRestClause(clause)
+            && !IsMonthlyClause(clause)
+            && (
+                ContainsAny(clause, "сутки", "в сутки", "в день", "годин")
+                || (ContainsAny(clause, "смен", "змін") && ContainsAny(clause, "час", "годин"))
+                || Regex.IsMatch(
+                    clause,
+                    @"\b(per\s+day|per\s+shift|hours?\s*/\s*(day|shift)|shifts?\s+from|hours?\s+(?:per|a)\s+(?:day|shift))\b",
+                    RegexOptions.IgnoreCase
+                )
+            );
+
+        static bool IsDaysClause(string clause) =>
+            (
+                Regex.IsMatch(clause, @"(?:рабоч|робоч)\w*\s+дн\w*", RegexOptions.IgnoreCase)
+                || Regex.IsMatch(clause, @"\bworking\s+days?\b", RegexOptions.IgnoreCase)
+            ) && !IsConsecutiveClause(clause);
+
+        var consecutiveClauses = clauses.Where(IsConsecutiveClause).ToArray();
+        var restClauses = clauses.Where(IsRestClause).ToArray();
+        var dailyClauses = clauses.Where(IsDailyClause).ToArray();
+        var monthlyClauses = clauses.Where(IsMonthlyClause).ToArray();
+        var daysClauses = clauses.Where(IsDaysClause).ToArray();
+
+        if (consecutiveClauses.Length == 0)
+        {
+            rules.MaxConsecutiveDays = null;
+            rules.MaxConsecutivePriority = null;
+        }
+
+        if (restClauses.Length == 0)
+        {
+            rules.MinRest = null;
+        }
+
+        if (dailyClauses.Length == 0)
+        {
+            rules.MinDailyHours = null;
+            rules.MaxDailyHours = null;
+            rules.DailyHoursPriority = null;
+        }
+
+        if (monthlyClauses.Length == 0)
+        {
+            rules.MinHours = null;
+            rules.MaxHours = null;
+            rules.HoursPriority = null;
+        }
+
+        if (daysClauses.Length == 0)
+        {
+            rules.MinDays = null;
+            rules.MaxDays = null;
+            rules.DaysPriority = null;
+        }
+
+        var maxConsecutivePriority = PriorityInClause(IsConsecutiveClause);
+        if (maxConsecutivePriority is not null && rules.MaxConsecutiveDays is not null)
+        {
+            rules.MaxConsecutivePriority = maxConsecutivePriority;
+        }
+
+        var restPriority = PriorityInClause(IsRestClause);
+        if (restPriority is not null && rules.MinRest is not null)
+        {
+            rules.MinRest.Priority = restPriority;
+        }
+
+        var dailyPriority = PriorityInClause(IsDailyClause);
+        if (dailyPriority is not null && (rules.MinDailyHours is not null || rules.MaxDailyHours is not null))
+        {
+            rules.DailyHoursPriority = dailyPriority;
+        }
+
+        var monthlyPriority = PriorityInClause(IsMonthlyClause);
+        if (monthlyPriority is not null && (rules.MinHours is not null || rules.MaxHours is not null))
+        {
+            rules.HoursPriority = monthlyPriority;
+        }
+
+        var daysPriority = PriorityInClause(IsDaysClause);
+        if (daysPriority is not null && (rules.MinDays is not null || rules.MaxDays is not null))
+        {
+            rules.DaysPriority = daysPriority;
+        }
+
+        var hasDailyMin = dailyClauses.Any(clause =>
+            ContainsAny(clause, "минимум", "мінімум", "не менее", "не меньше", "не менш", "щонайменше")
+            || Regex.IsMatch(
+                clause,
+                @"\b(at\s+least|minimum|min)\b|\bno\s+less\s+than\b|\bnot\s+less\s+than\b",
+                RegexOptions.IgnoreCase
+            )
+        );
+        var hasDailyMax = dailyClauses.Any(clause =>
+            ContainsAny(clause, "максимум", "не более", "не больше", "не длиннее", "не більше", "не більш")
+            || Regex.IsMatch(
+                clause,
+                @"\b(at\s+most|maximum|max)\b|\bno\s+more\s+than\b|\bnot\s+more\s+than\b|\bno\s+longer\s+than\b",
+                RegexOptions.IgnoreCase
+            )
+        );
+        var hasDailyRange = dailyClauses.Any(clause =>
+            (ContainsAny(clause, "от ", "с ") && ContainsAny(clause, " до ", " по "))
+            || Regex.IsMatch(clause, @"\bfrom\b.+\bto\b", RegexOptions.IgnoreCase)
+        );
+        if (!hasDailyRange)
+        {
+            if (hasDailyMax && !hasDailyMin)
+            {
+                rules.MaxDailyHours = rules.MaxDailyHours ?? rules.MinDailyHours;
+                rules.MinDailyHours = null;
+            }
+            else if (hasDailyMin && !hasDailyMax)
+            {
+                rules.MinDailyHours = rules.MinDailyHours ?? rules.MaxDailyHours;
+                rules.MaxDailyHours = null;
+            }
+        }
+
+        bool HasMinInClauses(string[] target) =>
+            target.Any(clause =>
+                ContainsAny(clause, "минимум", "мінімум", "не менее", "не меньше", "не менш", "щонайменше")
+                || Regex.IsMatch(
+                    clause,
+                    @"\b(at\s+least|minimum|min)\b|\bno\s+less\s+than\b|\bnot\s+less\s+than\b",
+                    RegexOptions.IgnoreCase
+                )
+            );
+        bool HasMaxInClauses(string[] target) =>
+            target.Any(clause =>
+                ContainsAny(clause, "максимум", "не более", "не больше", "не длиннее", "не більше", "не більш")
+                || Regex.IsMatch(
+                    clause,
+                    @"\b(at\s+most|maximum|max)\b|\bno\s+more\s+than\b|\bnot\s+more\s+than\b|\bno\s+longer\s+than\b",
+                    RegexOptions.IgnoreCase
+                )
+            );
+        bool HasRangeInClauses(string[] target) =>
+            target.Any(clause =>
+                (ContainsAny(clause, "от ", "с ") && ContainsAny(clause, " до ", " по "))
+                || Regex.IsMatch(clause, @"\bfrom\b.+\bto\b", RegexOptions.IgnoreCase)
+            );
+
+        var monthlyMin = HasMinInClauses(monthlyClauses);
+        var monthlyMax = HasMaxInClauses(monthlyClauses);
+        var monthlyRange = HasRangeInClauses(monthlyClauses);
+        if (!monthlyRange)
+        {
+            if (monthlyMax && !monthlyMin)
+            {
+                rules.MaxHours = rules.MaxHours ?? rules.MinHours;
+                rules.MinHours = null;
+            }
+            else if (monthlyMin && !monthlyMax)
+            {
+                rules.MinHours = rules.MinHours ?? rules.MaxHours;
+                rules.MaxHours = null;
+            }
+        }
+
+        var daysMin = HasMinInClauses(daysClauses);
+        var daysMax = HasMaxInClauses(daysClauses);
+        var daysRange = HasRangeInClauses(daysClauses);
+        if (!daysRange)
+        {
+            if (daysMax && !daysMin)
+            {
+                rules.MaxDays = rules.MaxDays ?? rules.MinDays;
+                rules.MinDays = null;
+            }
+            else if (daysMin && !daysMax)
+            {
+                rules.MinDays = rules.MinDays ?? rules.MaxDays;
+                rules.MaxDays = null;
+            }
+        }
+
+        var disableRegex =
+            @"(?:не\s+учитыва|не\s+учитыв|не\s+врахову|не\s+врахува|отключ|вимкн|без\s+уч[её]та|без\s+урахування|не\s+минимиз|not\s+consider|disable|turn\s+off|ignore)";
+        bool ClauseDisables(string keywords) =>
+            sentences.Any(sentence =>
+                Regex.IsMatch(sentence, disableRegex, RegexOptions.IgnoreCase)
+                && Regex.IsMatch(sentence, keywords, RegexOptions.IgnoreCase)
+            );
+        var disableLoad = ClauseDisables(
+            @"нагрузк|загрузк|навантажен|завантажен|workload|load\s+fairness|hours?\s+fairness"
+        );
+        var disableNight = ClauseDisables(@"ночн|нічн|night");
+        var disableWeekend = ClauseDisables(@"выходн|вихідн|weekend");
+        var disableMinimizeHours = sentences.Any(sentence =>
+            Regex.IsMatch(
+                sentence,
+                @"(?:не\s+(?:учитыва\w*\s+)?минимиз|не\s+минимизир|отключ\w*\s+минимиз|без\s+минимиз|not\s+minimi[sz]e|without\s+minimi[sz]|disable\s+minimi[sz]|turn\s+off\s+minimi[sz])",
+                RegexOptions.IgnoreCase
+            )
+        );
+        rules.DistributeLoad = disableLoad ? false : (rules.DistributeLoad == false ? null : rules.DistributeLoad);
+        rules.DistributeNight = disableNight ? false : (rules.DistributeNight == false ? null : rules.DistributeNight);
+        rules.DistributeWeekend = disableWeekend
+            ? false
+            : (rules.DistributeWeekend == false ? null : rules.DistributeWeekend);
+        rules.MinimizeHours = disableMinimizeHours
+            ? false
+            : (rules.MinimizeHours == false ? null : rules.MinimizeHours);
+    }
+
+    private static bool HasFairnessDirective(string instruction)
+    {
+        return Regex.IsMatch(
+            instruction,
+            @"(?:не\s+учитыва|не\s+учитыв|не\s+врахову|не\s+врахува|отключ|вимкн|без\s+уч[её]та|без\s+урахування|не\s+минимиз|учитыва|врахову|включи|увімкн|consider|minimi[sz]e)",
+            RegexOptions.IgnoreCase
+        );
+    }
+
+    private static readonly HashSet<string> NonEmployeeCapitalizedWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "По",
+        "С",
+        "З",
+        "В",
+        "На",
+        "И",
+        "А",
+        "Не",
+        "От",
+        "До",
+        "Для",
+        "Только",
+        "Если",
+        "Все",
+        "Каждый",
+        "Каждую",
+        "Ежедневно",
+        "Щодня",
+        "Щоденно",
+        "Нужно",
+        "Нужны",
+        "Смена",
+        "Смены",
+        "Смену",
+        "Сотрудник",
+        "Сотрудника",
+        "Сотрудников",
+        "Человек",
+        "Часов",
+        "Час",
+        "Минимум",
+        "Максимум",
+        "Мінімум",
+        "Строго",
+        "Обязательно",
+        "Обязательный",
+        "Обязательная",
+        "Обязательное",
+        "Обов'язковий",
+        "Обов’язковий",
+        "Высокий",
+        "Средний",
+        "Низкий",
+        "Высокий",
+        "Високий",
+        "Середній",
+        "Низький",
+        "Важно",
+        "Важливо",
+        "Желательно",
+        "Бажано",
+        "Отдых",
+        "Відпочинок",
+        "Между",
+        "Сменами",
+        "Змінами",
+        "Ночное",
+        "Нічний",
+        "Время",
+        "Час",
+        "Отключи",
+        "Учитывай",
+        "Минимизируй",
+        "Установи",
+        "Добавь",
+        "Поставь",
+        "Сделай",
+        "Дай",
+        "Убери",
+        "Очисти",
+        "Пожалуйста",
+        "Спасибо",
+        "Менеджер",
+        "Бариста",
+        "Повар",
+        "Курьер",
+        "Охранник",
+        "Кухар",
+        "Every",
+        "Each",
+        "No",
+        "At",
+        "On",
+        "From",
+        "To",
+        "With",
+        "Without",
+        "Give",
+        "Set",
+        "Night",
+        "Hours",
+        "Hour",
+        "Shifts",
+        "Shift",
+        "Working",
+        "Days",
+        "Day",
+        "Week",
+        "Month",
+        "Minimum",
+        "Maximum",
+        "Rest",
+        "Between",
+        "Consecutive",
+        "More",
+        "Less",
+        "Than",
+        "Not",
+        "All",
+        "Only",
+        "When",
+        "The",
+        "This",
+        "In",
+        "For",
+        "If",
+        "Do",
+        "Consider",
+        "Minimize",
+        "Add",
+        "New",
+        "Pay",
+        "Tasks",
+        "Fixed",
+        "Manager",
+        "Barista",
+        "Cook",
+        "Courier",
+        "Guard",
+        "Supervisor",
+        "The",
+        "Please",
+        "Thanks",
+        "Thank",
+        "And",
+        "Or",
+        "But",
+    };
+
+    private static readonly Regex MonthOrWeekdayRegex = new(
+        @"^(?:январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр|січ|лют|берез|квіт|трав|черв|лип|серп|вер|жовт|листопад|гру|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|понеділ|вівтор|серед|четвер|п'ятниц|п’ятниц|субот|неділ|понедельник|вторник|среда|среду|пятниц|суббот|воскрес)",
+        RegexOptions.IgnoreCase
+    );
+
+    private static void AddClarificationsForUnknownMentions(
+        string instruction,
+        IReadOnlyList<Employee> employees,
+        Action<string, string, IReadOnlyList<string>?> addClarification,
+        bool enabled
+    )
+    {
+        if (!enabled)
+        {
+            return;
+        }
+
+        static string NormalizeName(string value) =>
+            value.Trim().Replace('ё', 'е').Replace('Ё', 'Е').ToLowerInvariant();
+
+        var known = new HashSet<string>(StringComparer.Ordinal);
+        var nameStems = new HashSet<string>(StringComparer.Ordinal);
+        var nonEmployee = NonEmployeeCapitalizedWords.Select(NormalizeName).ToHashSet(StringComparer.Ordinal);
+        foreach (var employee in employees)
+        {
+            foreach (var name in new[] { employee.LastName, employee.FirstName })
+            {
+                var normalized = NormalizeName(name);
+                if (normalized.Length == 0)
+                {
+                    continue;
+                }
+
+                known.Add(normalized);
+                if (normalized.Length >= 4)
+                {
+                    nameStems.Add(normalized);
+                    nameStems.Add(normalized[..^1]);
+                }
+            }
+
+            foreach (
+                var part in employee.Position.Split(
+                    [' ', '-'],
+                    StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries
+                )
+            )
+            {
+                var normalized = NormalizeName(part);
+                if (normalized.Length > 0)
+                {
+                    known.Add(normalized);
+                }
+            }
+        }
+
+        bool IsKnown(string rawToken)
+        {
+            var token = NormalizeName(rawToken);
+            return token.Length < 3
+                || known.Contains(token)
+                || nameStems.Any(stem => stem.Length >= 3 && token.StartsWith(stem, StringComparison.Ordinal))
+                || nonEmployee.Contains(token)
+                || MonthOrWeekdayRegex.IsMatch(token);
+        }
+
+        var matches = Regex.Matches(instruction, @"\b\p{Lu}[\p{L}'’-]+\b", RegexOptions.CultureInvariant);
+        var mentioned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (var index = 0; index < matches.Count; index++)
+        {
+            var match = matches[index];
+            var token = match.Value.Trim();
+            if (IsKnown(token))
+            {
+                continue;
+            }
+
+            var paired = false;
+            for (
+                var neighborIndex = Math.Max(0, index - 1);
+                neighborIndex <= Math.Min(matches.Count - 1, index + 1);
+                neighborIndex++
+            )
+            {
+                if (neighborIndex == index)
+                {
+                    continue;
+                }
+
+                var neighbor = matches[neighborIndex];
+                var left = match.Index < neighbor.Index ? match : neighbor;
+                var right = match.Index < neighbor.Index ? neighbor : match;
+                var between = instruction[(left.Index + left.Length)..right.Index];
+                if (between.Length is > 0 and <= 2 && string.IsNullOrWhiteSpace(between) && !IsKnown(neighbor.Value))
+                {
+                    paired = true;
+                    break;
+                }
+            }
+
+            if (paired && mentioned.Add(token))
+            {
+                addClarification("unknown_employee", token, null);
+            }
+        }
+    }
+
+    private static bool ContainsWishWord(string segment)
+    {
+        return ContainsAny(segment, "хоч", "просит", "просить", "просити", "предпочита", "желательн")
+            || System.Text.RegularExpressions.Regex.IsMatch(
+                segment,
+                @"\b(wants?|prefers?|asks?)\b",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase
+            );
+    }
+
+    private static bool ContainsAny(string text, params string[] values)
+    {
+        return values.Any(value => text.Contains(value, StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool TryBuildDemand(
@@ -558,7 +2355,7 @@ public static class AiInterpretationParser
             int? maxMinutes = null;
             if (minHours is double minValue)
             {
-                if (!TryConvertHours(minValue, allowZeroOrNegative: false, 31 * 1440, out var minutes))
+                if (!TryConvertHours(minValue, 31 * 1440, out var minutes))
                 {
                     addClarification("invalid_rule", "hours", null);
                     hoursOk = false;
@@ -571,7 +2368,7 @@ public static class AiInterpretationParser
 
             if (maxHours is double maxValue)
             {
-                if (!TryConvertHours(maxValue, allowZeroOrNegative: false, 31 * 1440, out var minutes))
+                if (!TryConvertHours(maxValue, 31 * 1440, out var minutes))
                 {
                     addClarification("invalid_rule", "hours", null);
                     hoursOk = false;
@@ -618,7 +2415,7 @@ public static class AiInterpretationParser
             int? maxMinutes = null;
             if (minDailyHours is double minValue)
             {
-                if (!TryConvertHours(minValue, allowZeroOrNegative: false, 1440, out var minutes))
+                if (!TryConvertHours(minValue, 1440, out var minutes))
                 {
                     addClarification("invalid_rule", "dailyHours", null);
                     dailyHoursOk = false;
@@ -631,7 +2428,7 @@ public static class AiInterpretationParser
 
             if (maxDailyHours is double maxValue)
             {
-                if (!TryConvertHours(maxValue, allowZeroOrNegative: false, 1440, out var minutes))
+                if (!TryConvertHours(maxValue, 1440, out var minutes))
                 {
                     addClarification("invalid_rule", "dailyHours", null);
                     dailyHoursOk = false;
@@ -707,16 +2504,6 @@ public static class AiInterpretationParser
         }
 
         return result;
-    }
-
-    private static FairnessWeights BuildFairness(AiRawRules raw, FairnessWeights defaults)
-    {
-        return new FairnessWeights(
-            raw.DistributeLoad == false ? 0 : defaults.Hours,
-            raw.DistributeNight == false ? 0 : defaults.Night,
-            raw.DistributeWeekend == false ? 0 : defaults.Weekend,
-            raw.MinimizeHours == false ? 0 : defaults.TotalHours
-        );
     }
 
     private static void TryAddPreference(
@@ -795,7 +2582,11 @@ public static class AiInterpretationParser
                 break;
         }
 
-        preferences.Add(new EmployeePreference(employee.Id, type, date, startMinute, priority));
+        var preference = new EmployeePreference(employee.Id, type, date, startMinute, priority);
+        if (!preferences.Contains(preference))
+        {
+            preferences.Add(preference);
+        }
     }
 
     private static void TryAddCycle(
@@ -812,13 +2603,34 @@ public static class AiInterpretationParser
             return;
         }
 
-        var employee = ResolveEmployee(raw.Employee, employees, out var candidates);
-        if (employee is null)
+        var allEmployees = IsAllEmployeesReference(raw.Employee);
+        IReadOnlyList<Employee> targets;
+        if (allEmployees)
         {
-            AddEmployeeClarification(raw.Employee, candidates, addClarification);
+            targets = employees;
+        }
+        else
+        {
+            var employee = ResolveEmployee(raw.Employee, employees, out var candidates);
+            if (employee is null)
+            {
+                AddEmployeeClarification(raw.Employee, candidates, addClarification);
+                return;
+            }
+
+            targets = [employee];
+        }
+
+        if (targets.Count == 0)
+        {
             return;
         }
 
+        var targetLabel = allEmployees
+            ? raw.Employee?.Trim() is { Length: > 0 } label
+                ? label
+                : AllEmployeesCycleReference
+            : targets[0].DisplayName;
         if (
             raw.WorkDays is not int workDays
             || raw.OffDays is not int offDays
@@ -826,23 +2638,30 @@ public static class AiInterpretationParser
             || offDays is < 1 or > 14
         )
         {
-            addClarification("invalid_cycle", "days:" + employee.DisplayName, null);
+            addClarification("invalid_cycle", "days:" + targetLabel, null);
             return;
         }
 
-        if (!TryParseDate(raw.AnchorDate, out var anchor) || anchor < periodStart || anchor > periodEnd)
+        var anchor = periodStart;
+        if (!string.IsNullOrWhiteSpace(raw.AnchorDate))
         {
-            addClarification("invalid_cycle", "anchor:" + employee.DisplayName, null);
-            return;
+            if (!TryParseDate(raw.AnchorDate, out anchor) || anchor < periodStart || anchor > periodEnd)
+            {
+                addClarification("invalid_cycle", "anchor:" + targetLabel, null);
+                return;
+            }
         }
 
-        if (cycles.Any(cycle => cycle.EmployeeId == employee.Id))
+        foreach (var employee in targets)
         {
-            addClarification("invalid_cycle", "duplicate:" + employee.DisplayName, null);
-            return;
-        }
+            if (cycles.Any(cycle => cycle.EmployeeId == employee.Id))
+            {
+                addClarification("invalid_cycle", "duplicate:" + employee.DisplayName, null);
+                continue;
+            }
 
-        cycles.Add(new CycleRule(employee.Id, workDays, offDays, anchor));
+            cycles.Add(new CycleRule(employee.Id, workDays, offDays, anchor));
+        }
     }
 
     private static void TryAddJointRule(
@@ -992,323 +2811,5 @@ public static class AiInterpretationParser
         }
 
         absences.Add(new AiPlanAbsence(employee.Id, employee.DisplayName, status.Value, from, to));
-    }
-
-    internal static Employee? ResolveEmployee(
-        string? text,
-        IReadOnlyList<Employee> employees,
-        out IReadOnlyList<string> candidates
-    )
-    {
-        var query = NormalizeText(text);
-        candidates = [];
-        if (query.Length == 0)
-        {
-            return null;
-        }
-
-        var matches = new List<Employee>();
-        foreach (var employee in employees)
-        {
-            var keys = new[]
-            {
-                NormalizeText(employee.LastName),
-                NormalizeText(employee.FirstName),
-                NormalizeText(employee.LastName + " " + employee.FirstName),
-                NormalizeText(employee.FirstName + " " + employee.LastName),
-            };
-            if (keys.Any(key => key.Length > 0 && string.Equals(key, query, StringComparison.Ordinal)))
-            {
-                matches.Add(employee);
-            }
-        }
-
-        if (matches.Count == 1)
-        {
-            return matches[0];
-        }
-
-        if (matches.Count > 1)
-        {
-            candidates = matches.Select(employee => employee.DisplayName).Distinct().ToArray();
-            return null;
-        }
-
-        var suggestions = employees
-            .Where(employee =>
-            {
-                var keys = new[]
-                {
-                    NormalizeText(employee.LastName),
-                    NormalizeText(employee.LastName + " " + employee.FirstName),
-                };
-                return keys.Any(key =>
-                    key.Length >= 3
-                    && (key.Contains(query, StringComparison.Ordinal) || query.Contains(key, StringComparison.Ordinal))
-                );
-            })
-            .Select(employee => employee.DisplayName)
-            .Distinct()
-            .Take(5)
-            .ToArray();
-        candidates = suggestions;
-        return null;
-    }
-
-    private static void AddEmployeeClarification(
-        string? name,
-        IReadOnlyList<string> candidates,
-        Action<string, string, IReadOnlyList<string>?> addClarification
-    )
-    {
-        var text = (name ?? string.Empty).Trim();
-        if (candidates.Count > 1)
-        {
-            addClarification("ambiguous_employee", text, candidates);
-        }
-        else
-        {
-            addClarification("unknown_employee", text, candidates);
-        }
-    }
-
-    internal static bool TryParseDay(string? text, out DayOfWeek day)
-    {
-        day = default;
-        var normalized = NormalizeText(text);
-        if (normalized.Length == 0)
-        {
-            return false;
-        }
-
-        normalized = normalized.TrimEnd('.');
-        if (DayNames.TryGetValue(normalized, out day))
-        {
-            return true;
-        }
-
-        if (normalized.Length > 3 && DayNames.TryGetValue(normalized[..3], out day))
-        {
-            return true;
-        }
-
-        return false;
-    }
-
-    internal static bool TryParseDate(string? text, out DateOnly date)
-    {
-        date = default;
-        var value = (text ?? string.Empty).Trim();
-        if (value.Length == 0)
-        {
-            return false;
-        }
-
-        var spaceIndex = value.IndexOfAny([' ', 'T']);
-        if (spaceIndex > 0)
-        {
-            value = value[..spaceIndex];
-        }
-
-        string[] formats =
-        [
-            "yyyy-MM-dd",
-            "yyyy-M-d",
-            "yyyy.MM.dd",
-            "yyyy/M/d",
-            "dd.MM.yyyy",
-            "d.M.yyyy",
-            "dd/MM/yyyy",
-            "d/M/yyyy",
-        ];
-        if (DateOnly.TryParseExact(value, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
-        {
-            return true;
-        }
-
-        return DateOnly.TryParse(value, CultureInfo.GetCultureInfo("ru-RU"), DateTimeStyles.None, out date)
-            || DateOnly.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
-    }
-
-    internal static bool IsEmptyNightWindow(AiRawNightWindow raw)
-    {
-        return string.IsNullOrWhiteSpace(raw.Start) && string.IsNullOrWhiteSpace(raw.End);
-    }
-
-    internal static bool TryParseNightWindow(AiRawNightWindow? raw, out NightWindow window)
-    {
-        window = NightWindow.Default;
-        if (raw is null)
-        {
-            return false;
-        }
-
-        if (!TryParseTime(raw.Start, out var start) || !TryParseTime(raw.End, out var end))
-        {
-            return false;
-        }
-
-        return NightWindow.TryValidate(new NightWindow(start, end), out window);
-    }
-
-    internal static bool TryParseTime(string? text, out int minute)
-    {
-        minute = 0;
-        var value = (text ?? string.Empty).Trim();
-        if (value.Length == 0)
-        {
-            return false;
-        }
-
-        if (!value.Contains(':'))
-        {
-            if (
-                !int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var hours)
-                || hours is < 0 or > 24
-            )
-            {
-                return false;
-            }
-
-            minute = hours * 60;
-            return hours != 24 || value == "24";
-        }
-
-        var parts = value.Split(':');
-        if (
-            parts.Length != 2
-            || !int.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out var h)
-            || !int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var m)
-        )
-        {
-            return false;
-        }
-
-        if (h == 24 && m == 0)
-        {
-            minute = 1440;
-            return true;
-        }
-
-        if (h is < 0 or > 23 || m is < 0 or > 59)
-        {
-            return false;
-        }
-
-        minute = h * 60 + m;
-        return minute % 30 == 0;
-    }
-
-    internal static bool TryParseRestUnit(string? text, out MinRestUnit unit)
-    {
-        unit = NormalizeText(text) switch
-        {
-            "hours" or "hour" or "h" or "часы" or "час" or "часа" or "часов" or "години" or "година" or "годин" =>
-                MinRestUnit.Hours,
-            "days" or "day" or "d" or "дни" or "день" or "дня" or "дней" or "дні" or "день" or "днів" =>
-                MinRestUnit.Days,
-            _ => (MinRestUnit)(-1),
-        };
-        return unit is MinRestUnit.Hours or MinRestUnit.Days;
-    }
-
-    internal static bool TryParsePreferenceType(string? text, out PreferenceType type)
-    {
-        type = NormalizeText(text) switch
-        {
-            "day_off_on_date" or "dayoffondate" => PreferenceType.DayOffOnDate,
-            "latest_start" or "lateststart" => PreferenceType.LatestStart,
-            "avoid_night" or "avoidnight" => PreferenceType.AvoidNight,
-            _ => (PreferenceType)(-1),
-        };
-        return Enum.IsDefined(type);
-    }
-
-    internal static bool TryParsePriority(string? text, PriorityLevel defaultPriority, out PriorityLevel priority)
-    {
-        priority = defaultPriority;
-        var normalized = NormalizeText(text);
-        if (normalized.Length == 0)
-        {
-            return true;
-        }
-
-        switch (normalized)
-        {
-            case "mandatory":
-            case "required":
-            case "обязательный":
-            case "обязательно":
-            case "обов'язковий":
-            case "обов’язковий":
-            case "обов'язково":
-            case "обов’язково":
-                priority = PriorityLevel.Mandatory;
-                return true;
-            case "high":
-            case "высокий":
-            case "високий":
-                priority = PriorityLevel.High;
-                return true;
-            case "medium":
-            case "normal":
-            case "средний":
-            case "середній":
-                priority = PriorityLevel.Medium;
-                return true;
-            case "low":
-            case "низкий":
-            case "низький":
-                priority = PriorityLevel.Low;
-                return true;
-            default:
-                return false;
-        }
-    }
-
-    private static bool TryConvertHours(double hours, bool allowZeroOrNegative, int maxMinutes, out int minutes)
-    {
-        minutes = 0;
-        if (!double.IsFinite(hours) || (allowZeroOrNegative ? hours < 0 : hours <= 0))
-        {
-            return false;
-        }
-
-        return TryRoundAligned(hours * 60d, out minutes) && minutes <= maxMinutes;
-    }
-
-    internal static bool TryRoundAligned(double minutes, out int aligned)
-    {
-        aligned = 0;
-        if (!double.IsFinite(minutes) || minutes < 0 || minutes > int.MaxValue / 2d)
-        {
-            return false;
-        }
-
-        var rounded = Math.Round(minutes);
-        if (Math.Abs(minutes - rounded) > 1e-6 || ((int)rounded) % 30 != 0)
-        {
-            return false;
-        }
-
-        aligned = (int)rounded;
-        return true;
-    }
-
-    internal static string NormalizeText(string? text)
-    {
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return string.Empty;
-        }
-
-        return string.Join(
-            ' ',
-            text.Trim()
-                .ToLowerInvariant()
-                .Replace('ё', 'е')
-                .Replace('ґ', 'г')
-                .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
-        );
     }
 }

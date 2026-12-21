@@ -663,6 +663,9 @@
   <data name="AiClarifyInvalidEditStatusTitle" xml:space="preserve"><value>Не распознан статус</value></data>
   <data name="AiClarifyInvalidEditTimeAction" xml:space="preserve"><value>Напишите, например: «с 9:00 до 18:00».</value></data>
   <data name="AiClarifyInvalidEditTimeDetail" xml:space="preserve"><value>Укажите начало и конец с шагом 30 минут; окончание позже начала; смена не длиннее 24 часов.</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityTitle" xml:space="preserve"><value>Смена вне доступности сотрудника</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityDetailFormat" xml:space="preserve"><value>Сотрудник «{0}» доступен {1}-{2}.</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityAction" xml:space="preserve"><value>Поставьте смену на дату в пределах доступности или измените доступность вручную в разделе «Сотрудники месяца…».</value></data>
   <data name="AiClarifyInvalidEditTimeTitle" xml:space="preserve"><value>Не подходит время смены</value></data>
   <data name="AiClarifyInvalidEditTitle" xml:space="preserve"><value>Не удалось применить правку назначения</value></data>
   <data name="AiClarifyInvalidEditToDateTitle" xml:space="preserve"><value>Не подходит конец периода правки</value></data>
@@ -690,10 +693,20 @@
   <data name="AiClarifyInvalidRuleConsecutiveAction" xml:space="preserve"><value>Укажите целое число от 1 до 60. Правило необязательно: исправьте число или уберите его из текста.</value></data>
   <data name="AiClarifyInvalidRuleConsecutiveTitle" xml:space="preserve"><value>Не подходит максимум дней подряд</value></data>
   <data name="AiClarifyInvalidRuleDaysDetail" xml:space="preserve"><value>Укажите целые дни от 1 до 31; минимум не должен быть больше максимума.</value></data>
+  <data name="AiClarifyInvalidRuleDaysRangeDetailFormat" xml:space="preserve"><value>Минимум {0} рабочих дней больше максимума {1}.</value></data>
   <data name="AiClarifyInvalidRuleDaysTitle" xml:space="preserve"><value>Не подходят рабочие дни на сотрудника</value></data>
-  <data name="AiClarifyInvalidRuleHoursDetail" xml:space="preserve"><value>Укажите положительные часы с шагом 30 минут; минимум не должен быть больше максимума.</value></data>
-  <data name="AiClarifyInvalidRuleHoursTitle" xml:space="preserve"><value>Не подходят часы на сотрудника</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictAction" xml:space="preserve"><value>Уменьшите месячный минимум, увеличьте суточный максимум или уберите одно из правил.</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictDetailFormat" xml:space="preserve"><value>Минимум {0} ч в месяц несовместим с максимумом {1} ч в сутки: даже при работе каждый день выходит не больше {2} ч за {3} дн.</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictTitle" xml:space="preserve"><value>Правила противоречат друг другу</value></data>
+  <data name="AiClarifyInvalidRuleHoursDetail" xml:space="preserve"><value>Укажите положительные часы с шагом 30 минут, не больше 744 часов в месяц; минимум не должен быть больше максимума.</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsDetailFormat" xml:space="preserve"><value>Указано {0} ч в месяц. Это больше допустимого максимума: не больше {1} ч за месяц (31 день по 24 ч).</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsWithDailyAction" xml:space="preserve"><value>Уменьшите месячное ограничение, увеличьте суточный максимум или уберите одно из правил.</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsWithDailyDetailFormat" xml:space="preserve"><value>Указано {0} ч в месяц. Это больше допустимого максимума {1} ч (31 день по 24 ч), а при ограничении {2} ч в сутки выходит не больше {3} ч за {4} дн.</value></data>
+  <data name="AiClarifyInvalidRuleHoursRangeDetailFormat" xml:space="preserve"><value>Минимум {0} ч в месяц больше максимума {1} ч.</value></data>
+  <data name="AiClarifyInvalidRuleHoursTitle" xml:space="preserve"><value>Не подходят часы на сотрудника за месяц</value></data>
   <data name="AiClarifyInvalidRuleDailyHoursDetail" xml:space="preserve"><value>Укажите положительные часы с шагом 30 минут, не больше 24 часов; минимум не должен быть больше максимума.</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursExceedsDetailFormat" xml:space="preserve"><value>Указано {0} ч в сутки, а допустимо не больше {1} ч.</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursRangeDetailFormat" xml:space="preserve"><value>Минимум {0} ч в сутки больше максимума {1} ч.</value></data>
   <data name="AiClarifyInvalidRuleDailyHoursTitle" xml:space="preserve"><value>Не подходят часы на сотрудника за сутки</value></data>
   <data name="AiClarifyInvalidRuleMinRestAction" xml:space="preserve"><value>Исправьте значение или уберите правило - оно необязательно.</value></data>
   <data name="AiClarifyInvalidRuleMinRestDetail" xml:space="preserve"><value>Минимальный отдых между сменами не может быть отрицательным. Укажите число от 0 до 7 дней (до 168 часов) с шагом 30 минут.</value></data>
@@ -701,6 +714,7 @@
   <data name="AiClarifyInvalidRuleOptionalAction" xml:space="preserve"><value>Исправьте значение или уберите правило - оно необязательно.</value></data>
   <data name="AiClarifyInvalidRulePriorityAction" xml:space="preserve"><value>Укажите приоритет: обязательное, высокий, средний или низкий. Правило можно не указывать.</value></data>
   <data name="AiClarifyInvalidRulePriorityTitle" xml:space="preserve"><value>Не распознан приоритет</value></data>
+  <data name="AiClarifyInvalidRuleRangeAction" xml:space="preserve"><value>Исправьте минимум или максимум: минимум не должен быть больше максимума.</value></data>
   <data name="AiClarifyInvalidRuleRestUnitAction" xml:space="preserve"><value>Укажите «часы» или «дни».</value></data>
   <data name="AiClarifyInvalidRuleRestUnitTitle" xml:space="preserve"><value>Не распознана единица отдыха</value></data>
   <data name="AiClarifyInvalidRuleTitle" xml:space="preserve"><value>Не подходит значение правила</value></data>
@@ -753,7 +767,7 @@
   <data name="AiCommandRegenerationOptionTitle" xml:space="preserve"><value>Пересчёт области</value></data>
   <data name="AiCommandRulesConsequence" xml:space="preserve"><value>Будет создан новый черновик с новыми условиями и расчётом. Действующий график не изменится до утверждения.</value></data>
   <data name="AiCommandRulesOptionTitle" xml:space="preserve"><value>Новые условия и пересчёт</value></data>
-  <data name="AiCommandUnsupportedNote" xml:space="preserve"><value>Не поддерживаются: замена или удаление пожеланий, циклов и совместных правил, обмен сменами.</value></data>
+  <data name="AiCommandUnsupportedNote" xml:space="preserve"><value>Не поддерживаются: удаление пожеланий, циклов и совместных правил, замена пожеланий, обмен сменами.</value></data>
   <data name="AiCommandVisibilityNote" xml:space="preserve"><value>Состав и доступность из «Сотрудники месяца…» командой не меняются. Условия из «Условия расчёта…», включая ночное время и часы на сотрудника за месяц и за сутки, команда учитывает и может изменить.</value></data>
   <data name="AiCommandVisibilitySection" xml:space="preserve"><value>Что видит ИИ</value></data>
   <data name="AiConfirmBlockedHint" xml:space="preserve"><value>Исправьте замечания или уберите неподдерживаемые требования и проверьте описание снова.</value></data>
@@ -1084,4 +1098,6 @@
   <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Пожелание {0} ({1}): дата {2} вне месяца {3}. Выберите дату внутри месяца.</value></data>
   <data name="AiErrorGenerationFailed" xml:space="preserve"><value>Модель вернула неполный или некорректный ответ. Повторите попытку или сократите текст.</value></data>
   <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Нет данных</value></data>
+  <data name="SettingsImportFileDialogTitle" xml:space="preserve"><value>Импорт настроек из файла</value></data>
+  <data name="SettingsExportFileDialogTitle" xml:space="preserve"><value>Экспорт настроек в файл</value></data>
 </root>

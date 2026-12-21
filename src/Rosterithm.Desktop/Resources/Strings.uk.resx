@@ -663,6 +663,9 @@
   <data name="AiClarifyInvalidEditStatusTitle" xml:space="preserve"><value>Не розпізнано статус</value></data>
   <data name="AiClarifyInvalidEditTimeAction" xml:space="preserve"><value>Напишіть, наприклад: «з 9:00 до 18:00».</value></data>
   <data name="AiClarifyInvalidEditTimeDetail" xml:space="preserve"><value>Вкажіть початок і кінець із кроком 30 хвилин; закінчення пізніше за початок; зміна не довша за 24 години.</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityTitle" xml:space="preserve"><value>Зміна поза доступністю співробітника</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityDetailFormat" xml:space="preserve"><value>Співробітник «{0}» доступний {1}-{2}.</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityAction" xml:space="preserve"><value>Поставте зміну на дату в межах доступності або змініть доступність вручну в розділі «Співробітники місяця…».</value></data>
   <data name="AiClarifyInvalidEditTimeTitle" xml:space="preserve"><value>Не підходить час зміни</value></data>
   <data name="AiClarifyInvalidEditTitle" xml:space="preserve"><value>Не вдалося застосувати правку призначення</value></data>
   <data name="AiClarifyInvalidEditToDateTitle" xml:space="preserve"><value>Не підходить кінець періоду правки</value></data>
@@ -690,10 +693,20 @@
   <data name="AiClarifyInvalidRuleConsecutiveAction" xml:space="preserve"><value>Вкажіть ціле число від 1 до 60. Правило необов&apos;язкове: виправте число або приберіть його з тексту.</value></data>
   <data name="AiClarifyInvalidRuleConsecutiveTitle" xml:space="preserve"><value>Не підходить максимум днів підряд</value></data>
   <data name="AiClarifyInvalidRuleDaysDetail" xml:space="preserve"><value>Вкажіть цілі дні від 1 до 31; мінімум не має бути більшим за максимум.</value></data>
+  <data name="AiClarifyInvalidRuleDaysRangeDetailFormat" xml:space="preserve"><value>Мінімум {0} робочих днів більший за максимум {1}.</value></data>
   <data name="AiClarifyInvalidRuleDaysTitle" xml:space="preserve"><value>Не підходять робочі дні на співробітника</value></data>
-  <data name="AiClarifyInvalidRuleHoursDetail" xml:space="preserve"><value>Вкажіть додатні години з кроком 30 хвилин; мінімум не має бути більшим за максимум.</value></data>
-  <data name="AiClarifyInvalidRuleHoursTitle" xml:space="preserve"><value>Не підходять години на співробітника</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictAction" xml:space="preserve"><value>Зменште місячний мінімум, збільште добовий максимум або приберіть одне з правил.</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictDetailFormat" xml:space="preserve"><value>Мінімум {0} год на місяць несумісний із максимумом {1} год на добу: навіть за щоденної роботи виходить не більше {2} год за {3} дн.</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictTitle" xml:space="preserve"><value>Правила суперечать одне одному</value></data>
+  <data name="AiClarifyInvalidRuleHoursDetail" xml:space="preserve"><value>Вкажіть додатні години з кроком 30 хвилин, не більше 744 годин на місяць; мінімум не має бути більшим за максимум.</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsDetailFormat" xml:space="preserve"><value>Вказано {0} год на місяць. Це більше за допустимий максимум: не більше {1} год на місяць (31 день по 24 год).</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsWithDailyAction" xml:space="preserve"><value>Зменште місячне обмеження, збільште добовий максимум або приберіть одне з правил.</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsWithDailyDetailFormat" xml:space="preserve"><value>Вказано {0} год на місяць. Це більше за допустимий максимум {1} год (31 день по 24 год), а з обмеженням {2} год на добу виходить не більше {3} год за {4} дн.</value></data>
+  <data name="AiClarifyInvalidRuleHoursRangeDetailFormat" xml:space="preserve"><value>Мінімум {0} год на місяць більший за максимум {1} год.</value></data>
+  <data name="AiClarifyInvalidRuleHoursTitle" xml:space="preserve"><value>Не підходять години на співробітника за місяць</value></data>
   <data name="AiClarifyInvalidRuleDailyHoursDetail" xml:space="preserve"><value>Вкажіть додатні години з кроком 30 хвилин, не більше 24 годин; мінімум не має бути більшим за максимум.</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursExceedsDetailFormat" xml:space="preserve"><value>Вказано {0} год на добу, а допустимо не більше {1} год.</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursRangeDetailFormat" xml:space="preserve"><value>Мінімум {0} год на добу більший за максимум {1} год.</value></data>
   <data name="AiClarifyInvalidRuleDailyHoursTitle" xml:space="preserve"><value>Не підходять години на співробітника за добу</value></data>
   <data name="AiClarifyInvalidRuleMinRestAction" xml:space="preserve"><value>Виправте значення або приберіть правило - воно необов&apos;язкове.</value></data>
   <data name="AiClarifyInvalidRuleMinRestDetail" xml:space="preserve"><value>Мінімальний відпочинок між змінами не може бути від&apos;ємним. Вкажіть число від 0 до 7 днів (до 168 годин) із кроком 30 хвилин.</value></data>
@@ -701,6 +714,7 @@
   <data name="AiClarifyInvalidRuleOptionalAction" xml:space="preserve"><value>Виправте значення або приберіть правило - воно необов&apos;язкове.</value></data>
   <data name="AiClarifyInvalidRulePriorityAction" xml:space="preserve"><value>Вкажіть пріоритет: обов&apos;язковий, високий, середній або низький. Правило можна не вказувати.</value></data>
   <data name="AiClarifyInvalidRulePriorityTitle" xml:space="preserve"><value>Не розпізнано пріоритет</value></data>
+  <data name="AiClarifyInvalidRuleRangeAction" xml:space="preserve"><value>Виправте мінімум або максимум: мінімум не має бути більшим за максимум.</value></data>
   <data name="AiClarifyInvalidRuleRestUnitAction" xml:space="preserve"><value>Вкажіть «години» або «дні».</value></data>
   <data name="AiClarifyInvalidRuleRestUnitTitle" xml:space="preserve"><value>Не розпізнано одиницю відпочинку</value></data>
   <data name="AiClarifyInvalidRuleTitle" xml:space="preserve"><value>Не підходить значення правила</value></data>
@@ -753,7 +767,7 @@
   <data name="AiCommandRegenerationOptionTitle" xml:space="preserve"><value>Перерахунок області</value></data>
   <data name="AiCommandRulesConsequence" xml:space="preserve"><value>Буде створено нову чернетку з новими умовами й розрахунком. Чинний графік не зміниться до затвердження.</value></data>
   <data name="AiCommandRulesOptionTitle" xml:space="preserve"><value>Нові умови й перерахунок</value></data>
-  <data name="AiCommandUnsupportedNote" xml:space="preserve"><value>Не підтримуються: заміна або видалення побажань, циклів і спільних правил, обмін змінами.</value></data>
+  <data name="AiCommandUnsupportedNote" xml:space="preserve"><value>Не підтримуються: видалення побажань, циклів і спільних правил, заміна побажань, обмін змінами.</value></data>
   <data name="AiCommandVisibilityNote" xml:space="preserve"><value>Склад і доступність із «Співробітники місяця…» командою не змінюються. Умови з «Умови розрахунку…», зокрема нічний час і години на співробітника за місяць і за добу, команда враховує й може змінити.</value></data>
   <data name="AiCommandVisibilitySection" xml:space="preserve"><value>Що бачить ШІ</value></data>
   <data name="AiConfirmBlockedHint" xml:space="preserve"><value>Виправте зауваження або приберіть непідтримувані вимоги й перевірте опис знову.</value></data>
@@ -1084,4 +1098,6 @@
   <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Побажання {0} ({1}): дата {2} поза місяцем {3}. Виберіть дату в межах місяця.</value></data>
   <data name="AiErrorGenerationFailed" xml:space="preserve"><value>Модель повернула неповну або некоректну відповідь. Повторіть спробу або скоротіть текст.</value></data>
   <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Немає даних</value></data>
+  <data name="SettingsImportFileDialogTitle" xml:space="preserve"><value>Імпорт налаштувань із файлу</value></data>
+  <data name="SettingsExportFileDialogTitle" xml:space="preserve"><value>Експорт налаштувань у файл</value></data>
 </root>

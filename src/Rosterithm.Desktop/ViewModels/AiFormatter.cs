@@ -198,6 +198,7 @@ internal static class AiFormatter
             ),
             "invalid_config" => FormatInvalidConfig(detail, localization),
             "invalid_edit" => FormatInvalidEdit(prefix, value, localization, context),
+            "edit_outside_availability" => FormatEditOutsideAvailability(detail, localization),
             "edit_outside_period" => FormatRangeOutside(
                 detail,
                 localization,
@@ -474,24 +475,9 @@ internal static class AiFormatter
                 localization["AiClarifyInvalidRuleMinRestDetail"],
                 localization["AiClarifyInvalidRuleMinRestAction"]
             ),
-            "hours" => Compose(
-                localization,
-                localization["AiClarifyInvalidRuleHoursTitle"],
-                localization["AiClarifyInvalidRuleHoursDetail"],
-                localization["AiClarifyInvalidRuleOptionalAction"]
-            ),
-            "dailyHours" => Compose(
-                localization,
-                localization["AiClarifyInvalidRuleDailyHoursTitle"],
-                localization["AiClarifyInvalidRuleDailyHoursDetail"],
-                localization["AiClarifyInvalidRuleOptionalAction"]
-            ),
-            "days" => Compose(
-                localization,
-                localization["AiClarifyInvalidRuleDaysTitle"],
-                localization["AiClarifyInvalidRuleDaysDetail"],
-                localization["AiClarifyInvalidRuleOptionalAction"]
-            ),
+            "hours" => FormatMonthlyHoursRuleError(value, localization),
+            "dailyHours" => FormatDailyHoursRuleError(value, localization),
+            "days" => FormatDaysRuleError(value, localization),
             "priority" => Compose(
                 localization,
                 localization["AiClarifyInvalidRulePriorityTitle"],
@@ -505,6 +491,147 @@ internal static class AiFormatter
                 localization["AiClarifyInvalidRuleAction"]
             ),
         };
+    }
+
+    private static string FormatMonthlyHoursRuleError(string value, LocalizationService localization)
+    {
+        var parts = value.Split('|', StringSplitOptions.None);
+        if (parts.Length >= 3 && parts[0] == "max")
+        {
+            var requested = FormatRuleValue(parts[1], localization);
+            var maximum = FormatRuleValue(parts[2], localization);
+            if (parts.Length >= 6)
+            {
+                return Compose(
+                    localization,
+                    localization["AiClarifyInvalidRuleHoursTitle"],
+                    localization.Format(
+                        "AiClarifyInvalidRuleHoursExceedsWithDailyDetailFormat",
+                        requested,
+                        maximum,
+                        FormatRuleValue(parts[3], localization),
+                        FormatRuleValue(parts[4], localization),
+                        parts[5]
+                    ),
+                    localization["AiClarifyInvalidRuleHoursExceedsWithDailyAction"]
+                );
+            }
+
+            return Compose(
+                localization,
+                localization["AiClarifyInvalidRuleHoursTitle"],
+                localization.Format("AiClarifyInvalidRuleHoursExceedsDetailFormat", requested, maximum),
+                localization["AiClarifyInvalidRuleOptionalAction"]
+            );
+        }
+
+        if (parts.Length >= 3 && parts[0] == "range")
+        {
+            return Compose(
+                localization,
+                localization["AiClarifyInvalidRuleHoursTitle"],
+                localization.Format(
+                    "AiClarifyInvalidRuleHoursRangeDetailFormat",
+                    FormatRuleValue(parts[1], localization),
+                    FormatRuleValue(parts[2], localization)
+                ),
+                localization["AiClarifyInvalidRuleRangeAction"]
+            );
+        }
+
+        if (parts.Length >= 5 && parts[0] == "daily_conflict")
+        {
+            return Compose(
+                localization,
+                localization["AiClarifyInvalidRuleHoursConflictTitle"],
+                localization.Format(
+                    "AiClarifyInvalidRuleHoursConflictDetailFormat",
+                    FormatRuleValue(parts[1], localization),
+                    FormatRuleValue(parts[2], localization),
+                    FormatRuleValue(parts[3], localization),
+                    parts[4]
+                ),
+                localization["AiClarifyInvalidRuleHoursConflictAction"]
+            );
+        }
+
+        return Compose(
+            localization,
+            localization["AiClarifyInvalidRuleHoursTitle"],
+            localization["AiClarifyInvalidRuleHoursDetail"],
+            localization["AiClarifyInvalidRuleOptionalAction"]
+        );
+    }
+
+    private static string FormatDailyHoursRuleError(string value, LocalizationService localization)
+    {
+        var parts = value.Split('|', StringSplitOptions.None);
+        if (parts.Length >= 3 && parts[0] == "max")
+        {
+            return Compose(
+                localization,
+                localization["AiClarifyInvalidRuleDailyHoursTitle"],
+                localization.Format(
+                    "AiClarifyInvalidRuleDailyHoursExceedsDetailFormat",
+                    FormatRuleValue(parts[1], localization),
+                    FormatRuleValue(parts[2], localization)
+                ),
+                localization["AiClarifyInvalidRuleOptionalAction"]
+            );
+        }
+
+        if (parts.Length >= 3 && parts[0] == "range")
+        {
+            return Compose(
+                localization,
+                localization["AiClarifyInvalidRuleDailyHoursTitle"],
+                localization.Format(
+                    "AiClarifyInvalidRuleDailyHoursRangeDetailFormat",
+                    FormatRuleValue(parts[1], localization),
+                    FormatRuleValue(parts[2], localization)
+                ),
+                localization["AiClarifyInvalidRuleRangeAction"]
+            );
+        }
+
+        return Compose(
+            localization,
+            localization["AiClarifyInvalidRuleDailyHoursTitle"],
+            localization["AiClarifyInvalidRuleDailyHoursDetail"],
+            localization["AiClarifyInvalidRuleOptionalAction"]
+        );
+    }
+
+    private static string FormatDaysRuleError(string value, LocalizationService localization)
+    {
+        var parts = value.Split('|', StringSplitOptions.None);
+        if (parts.Length >= 3 && parts[0] == "range")
+        {
+            return Compose(
+                localization,
+                localization["AiClarifyInvalidRuleDaysTitle"],
+                localization.Format(
+                    "AiClarifyInvalidRuleDaysRangeDetailFormat",
+                    FormatRuleValue(parts[1], localization),
+                    FormatRuleValue(parts[2], localization)
+                ),
+                localization["AiClarifyInvalidRuleRangeAction"]
+            );
+        }
+
+        return Compose(
+            localization,
+            localization["AiClarifyInvalidRuleDaysTitle"],
+            localization["AiClarifyInvalidRuleDaysDetail"],
+            localization["AiClarifyInvalidRuleOptionalAction"]
+        );
+    }
+
+    private static string FormatRuleValue(string value, LocalizationService localization)
+    {
+        return double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
+            ? number.ToString("0.##", localization.Culture)
+            : value;
     }
 
     private static string FormatInvalidCycle(
@@ -745,6 +872,22 @@ internal static class AiFormatter
                 localization["AiClarifyInvalidConfigSettingsAction"]
             ),
         };
+    }
+
+    private static string FormatEditOutsideAvailability(string detail, LocalizationService localization)
+    {
+        var separator = detail.IndexOf(':');
+        var name = separator > 0 ? detail[..separator].Trim() : detail;
+        var range = separator > 0 ? detail[(separator + 1)..].Trim() : string.Empty;
+        var rangeParts = range.Split("..", StringSplitOptions.None);
+        var from = FormatDateValue(rangeParts.Length > 0 ? rangeParts[0] : string.Empty, localization);
+        var to = FormatDateValue(rangeParts.Length > 1 ? rangeParts[1] : rangeParts[0], localization);
+        return Compose(
+            localization,
+            localization["AiClarifyEditOutsideAvailabilityTitle"],
+            localization.Format("AiClarifyEditOutsideAvailabilityDetailFormat", name, from, to),
+            localization["AiClarifyEditOutsideAvailabilityAction"]
+        );
     }
 
     private static string FormatInvalidEdit(

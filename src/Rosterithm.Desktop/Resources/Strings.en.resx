@@ -663,6 +663,9 @@ The active schedule will not change until approval. Continue?</value></data>
   <data name="AiClarifyInvalidEditStatusTitle" xml:space="preserve"><value>Status not recognized</value></data>
   <data name="AiClarifyInvalidEditTimeAction" xml:space="preserve"><value>Write, for example: “from 9:00 to 18:00”.</value></data>
   <data name="AiClarifyInvalidEditTimeDetail" xml:space="preserve"><value>Specify start and end in 30-minute steps; end after start; shift no longer than 24 hours.</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityTitle" xml:space="preserve"><value>Shift outside employee availability</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityDetailFormat" xml:space="preserve"><value>Employee {0} is available {1}-{2}.</value></data>
+  <data name="AiClarifyEditOutsideAvailabilityAction" xml:space="preserve"><value>Schedule the shift within the employee availability or change availability manually in Month employees….</value></data>
   <data name="AiClarifyInvalidEditTimeTitle" xml:space="preserve"><value>Shift time is invalid</value></data>
   <data name="AiClarifyInvalidEditTitle" xml:space="preserve"><value>Could not apply the assignment edit</value></data>
   <data name="AiClarifyInvalidEditToDateTitle" xml:space="preserve"><value>Edit end date is invalid</value></data>
@@ -690,10 +693,20 @@ The active schedule will not change until approval. Continue?</value></data>
   <data name="AiClarifyInvalidRuleConsecutiveAction" xml:space="preserve"><value>Specify an integer from 1 to 60. The rule is optional: fix the number or remove it from the text.</value></data>
   <data name="AiClarifyInvalidRuleConsecutiveTitle" xml:space="preserve"><value>Max consecutive days is invalid</value></data>
   <data name="AiClarifyInvalidRuleDaysDetail" xml:space="preserve"><value>Specify whole days from 1 to 31; minimum must not exceed maximum.</value></data>
+  <data name="AiClarifyInvalidRuleDaysRangeDetailFormat" xml:space="preserve"><value>The minimum of {0} work days is greater than the maximum of {1}.</value></data>
   <data name="AiClarifyInvalidRuleDaysTitle" xml:space="preserve"><value>Work days per employee are invalid</value></data>
-  <data name="AiClarifyInvalidRuleHoursDetail" xml:space="preserve"><value>Specify positive hours in 30-minute steps; minimum must not exceed maximum.</value></data>
-  <data name="AiClarifyInvalidRuleHoursTitle" xml:space="preserve"><value>Hours per employee are invalid</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictAction" xml:space="preserve"><value>Lower the monthly minimum, raise the daily maximum, or remove one of the rules.</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictDetailFormat" xml:space="preserve"><value>The minimum of {0} h per month is incompatible with the maximum of {1} h per day: even working every day gives at most {2} h in {3} days.</value></data>
+  <data name="AiClarifyInvalidRuleHoursConflictTitle" xml:space="preserve"><value>Rules contradict each other</value></data>
+  <data name="AiClarifyInvalidRuleHoursDetail" xml:space="preserve"><value>Specify positive hours in 30-minute steps, up to 744 hours per month; minimum must not exceed maximum.</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsDetailFormat" xml:space="preserve"><value>You specified {0} h per month. This exceeds the allowed maximum of {1} h per month (31 days x 24 h).</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsWithDailyAction" xml:space="preserve"><value>Lower the monthly limit, raise the daily maximum, or remove one of the rules.</value></data>
+  <data name="AiClarifyInvalidRuleHoursExceedsWithDailyDetailFormat" xml:space="preserve"><value>You specified {0} h per month. This exceeds the allowed maximum of {1} h (31 days x 24 h), and with a {2} h per day limit an employee can work at most {3} h in {4} days.</value></data>
+  <data name="AiClarifyInvalidRuleHoursRangeDetailFormat" xml:space="preserve"><value>The monthly minimum {0} h is greater than the maximum {1} h.</value></data>
+  <data name="AiClarifyInvalidRuleHoursTitle" xml:space="preserve"><value>Hours per employee per month are invalid</value></data>
   <data name="AiClarifyInvalidRuleDailyHoursDetail" xml:space="preserve"><value>Specify positive hours in 30-minute steps, up to 24 hours; minimum must not exceed maximum.</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursExceedsDetailFormat" xml:space="preserve"><value>You specified {0} h per day; the allowed maximum is {1} h.</value></data>
+  <data name="AiClarifyInvalidRuleDailyHoursRangeDetailFormat" xml:space="preserve"><value>The daily minimum {0} h is greater than the maximum {1} h.</value></data>
   <data name="AiClarifyInvalidRuleDailyHoursTitle" xml:space="preserve"><value>Hours per employee per day are invalid</value></data>
   <data name="AiClarifyInvalidRuleMinRestAction" xml:space="preserve"><value>Fix the value or remove the rule - it is optional.</value></data>
   <data name="AiClarifyInvalidRuleMinRestDetail" xml:space="preserve"><value>Minimum rest between shifts cannot be negative. Specify a number from 0 to 7 days (up to 168 hours) in 30-minute steps.</value></data>
@@ -701,6 +714,7 @@ The active schedule will not change until approval. Continue?</value></data>
   <data name="AiClarifyInvalidRuleOptionalAction" xml:space="preserve"><value>Fix the value or remove the rule - it is optional.</value></data>
   <data name="AiClarifyInvalidRulePriorityAction" xml:space="preserve"><value>Specify priority: mandatory, high, medium or low. The rule can be omitted.</value></data>
   <data name="AiClarifyInvalidRulePriorityTitle" xml:space="preserve"><value>Priority not recognized</value></data>
+  <data name="AiClarifyInvalidRuleRangeAction" xml:space="preserve"><value>Fix the minimum or maximum: the minimum must not exceed the maximum.</value></data>
   <data name="AiClarifyInvalidRuleRestUnitAction" xml:space="preserve"><value>Use “hours” or “days”.</value></data>
   <data name="AiClarifyInvalidRuleRestUnitTitle" xml:space="preserve"><value>Rest unit not recognized</value></data>
   <data name="AiClarifyInvalidRuleTitle" xml:space="preserve"><value>Rule value is invalid</value></data>
@@ -753,7 +767,7 @@ The active schedule will not change until approval. Continue?</value></data>
   <data name="AiCommandRegenerationOptionTitle" xml:space="preserve"><value>Area recalculation</value></data>
   <data name="AiCommandRulesConsequence" xml:space="preserve"><value>A new draft will be created with the new conditions and calculation. The active schedule stays unchanged until approval.</value></data>
   <data name="AiCommandRulesOptionTitle" xml:space="preserve"><value>New conditions and recalculation</value></data>
-  <data name="AiCommandUnsupportedNote" xml:space="preserve"><value>Not supported: replacing or removing preferences, cycles and joint rules, swapping shifts.</value></data>
+  <data name="AiCommandUnsupportedNote" xml:space="preserve"><value>Not supported: removing preferences, cycles and joint rules, replacing preferences, swapping shifts.</value></data>
   <data name="AiCommandVisibilityNote" xml:space="preserve"><value>Roster and availability from Month employees… are not changed by the command. Conditions from Calculation settings…, including night time and hours per employee per month and per day, are taken into account and can be changed by the command.</value></data>
   <data name="AiCommandVisibilitySection" xml:space="preserve"><value>What the AI sees</value></data>
   <data name="AiConfirmBlockedHint" xml:space="preserve"><value>Fix the issues or remove unsupported requirements and check the description again.</value></data>
@@ -1084,4 +1098,6 @@ Continue?</value></data>
   <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Preference {0} ({1}): date {2} is outside {3}. Choose a date inside the month.</value></data>
   <data name="AiErrorGenerationFailed" xml:space="preserve"><value>The model returned an incomplete or invalid response. Try again or shorten the text.</value></data>
   <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Not available</value></data>
+  <data name="SettingsImportFileDialogTitle" xml:space="preserve"><value>Import settings from file</value></data>
+  <data name="SettingsExportFileDialogTitle" xml:space="preserve"><value>Export settings to file</value></data>
 </root>

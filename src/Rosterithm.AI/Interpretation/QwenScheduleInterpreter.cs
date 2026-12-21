@@ -93,7 +93,7 @@ public sealed class QwenScheduleInterpreter : IScheduleDescriptionInterpreter
 
         try
         {
-            return AiInterpretationParser.Parse(context, raw, rawText);
+            return AiInterpretationParser.Parse(context, raw, rawText, normalizedText);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
