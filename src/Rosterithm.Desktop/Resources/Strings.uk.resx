@@ -790,6 +790,9 @@
   <data name="AiDiagnosisRunButton" xml:space="preserve"><value>Допомогти розібратися</value></data>
   <data name="AiDiagnosisSuggestionsTitle" xml:space="preserve"><value>Що можна зробити</value></data>
   <data name="AiDiagnosisTitle" xml:space="preserve"><value>Розібрати результат за допомогою ШІ</value></data>
+  <data name="AiFailureHelpButton" xml:space="preserve"><value>Розібрати зі ШІ</value></data>
+  <data name="AiFailureHelpHint" xml:space="preserve"><value>ШІ розбере умови, покаже, що заважає розрахунку, і запропонує, що змінити.</value></data>
+  <data name="AiFailureHelpTitle" xml:space="preserve"><value>Не вдалося скласти графік?</value></data>
   <data name="AiEmployeeLineFormat" xml:space="preserve"><value>{0} - {1}</value></data>
   <data name="AiHelpNotSetText" xml:space="preserve"><value>Склад місяця й доступність співробітників, ліміт часу та ваги критеріїв. Це задається в «Співробітники місяця…» і «Умови розрахунку…».</value></data>
   <data name="AiHelpNotSetTitle" xml:space="preserve"><value>Тут не задається</value></data>

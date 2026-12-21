@@ -56,6 +56,61 @@
                             </StackPanel>
                         </Grid>
 
+                        <Border Margin="{StaticResource SpacingTop16}"
+                                Padding="{StaticResource DensePadding}"
+                                Background="{DynamicResource PanelBrush}"
+                                BorderBrush="{DynamicResource AiBrush}"
+                                BorderThickness="{StaticResource BorderThicknessThin}"
+                                CornerRadius="{StaticResource CornerRadiusLarge}"
+                                Visibility="{Binding ShowFailureAiHelpCallout, Converter={StaticResource BoolToVis}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0"
+                                        Width="{StaticResource IconBadgeSizeSmall}"
+                                        Height="{StaticResource IconBadgeSizeSmall}"
+                                        Margin="{StaticResource SpacingRight12}"
+                                        VerticalAlignment="Center"
+                                        Background="{DynamicResource SurfaceBrush}"
+                                        BorderBrush="{DynamicResource AiBrush}"
+                                        BorderThickness="{StaticResource BorderThicknessThin}"
+                                        CornerRadius="{StaticResource CornerRadiusRound}">
+                                    <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                                  Height="{StaticResource IconSizeMedium}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Foreground="{DynamicResource AiBrush}"
+                                                  Glyph="Diagnosis" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock FontWeight="SemiBold"
+                                               Text="{loc:Loc AiFailureHelpTitle}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Margin="{StaticResource SpacingTop4}"
+                                               Style="{StaticResource HintTextStyle}"
+                                               Text="{loc:Loc AiFailureHelpHint}" />
+                                </StackPanel>
+                                <Button Grid.Column="2"
+                                        MinWidth="150"
+                                        Margin="{StaticResource SpacingLeft12}"
+                                        VerticalAlignment="Center"
+                                        Click="AiFailureHelpButton_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <views:AiIcon Width="{StaticResource IconSizeMedium}"
+                                                      Height="{StaticResource IconSizeMedium}"
+                                                      Margin="{StaticResource InlineSpacing}"
+                                                      VerticalAlignment="Center"
+                                                      Glyph="Diagnosis" />
+                                        <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiFailureHelpButton}" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Border>
+
                         <TextBlock Margin="{StaticResource FieldSpacing}"
                                    FontWeight="SemiBold"
                                    Foreground="{DynamicResource ErrorBrush}"
@@ -123,7 +178,7 @@
                         </Expander>
                     </StackPanel>
                 </Border>
-                <views:AiDiagnosisPanel DataContext="{Binding Diagnosis}" />
+                <views:AiDiagnosisPanel x:Name="AiHelpPanel" DataContext="{Binding Diagnosis}" />
             </StackPanel>
         </ScrollViewer>
 

@@ -790,6 +790,9 @@ The active schedule will not change until approval. Continue?</value></data>
   <data name="AiDiagnosisRunButton" xml:space="preserve"><value>Help to understand</value></data>
   <data name="AiDiagnosisSuggestionsTitle" xml:space="preserve"><value>What you can do</value></data>
   <data name="AiDiagnosisTitle" xml:space="preserve"><value>Analyze the result with AI</value></data>
+  <data name="AiFailureHelpButton" xml:space="preserve"><value>Analyze with AI</value></data>
+  <data name="AiFailureHelpHint" xml:space="preserve"><value>AI will review the conditions, explain what blocks the calculation, and suggest what to change.</value></data>
+  <data name="AiFailureHelpTitle" xml:space="preserve"><value>Could not build the schedule?</value></data>
   <data name="AiEmployeeLineFormat" xml:space="preserve"><value>{0} - {1}</value></data>
   <data name="AiHelpNotSetText" xml:space="preserve"><value>Month roster and employee availability, time limit and criterion weights. Set these in Month employees… and Calculation settings….</value></data>
   <data name="AiHelpNotSetTitle" xml:space="preserve"><value>Not set here</value></data>

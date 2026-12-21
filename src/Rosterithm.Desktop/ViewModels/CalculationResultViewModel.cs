@@ -59,6 +59,10 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
 
     public bool ShowInfeasibleReasons => _report.Status == OptimizationStatus.Infeasible;
 
+    public bool ShowFailureAiHelpCallout =>
+        Diagnosis.HasHelp
+        && _report.Status is OptimizationStatus.Infeasible or OptimizationStatus.Unknown or OptimizationStatus.Error;
+
     public IReadOnlyList<CalculationReportReasonItem> Reasons => _reasons;
 
     public bool HasReasons => _reasons.Count > 0;
