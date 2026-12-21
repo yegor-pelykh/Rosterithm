@@ -227,8 +227,114 @@ internal static class ScheduleReportFormatter
                 ScheduleFormatting.FormatDuration(reason.Required ?? 0, localization),
                 ScheduleFormatting.FormatDuration(reason.Actual ?? 0, localization)
             ),
+            InfeasibilityReasonCode.MinDailyHoursExceedsDemandWindow => localization.Format(
+                "InfeasibleMinDailyExceedsDemandFormat",
+                ScheduleFormatting.FormatDuration(reason.Required ?? 0, localization),
+                ScheduleFormatting.FormatTime(DemandStart(reason)),
+                ScheduleFormatting.FormatTime(DemandEnd(reason)),
+                ScheduleFormatting.FormatDuration(reason.Actual ?? 0, localization),
+                date,
+                reason.Count ?? 1
+            ),
+            InfeasibilityReasonCode.MandatoryMinHoursUnattainable => localization.Format(
+                "InfeasibleMandatoryMinHoursUnattainableFormat",
+                reason.Subject ?? string.Empty,
+                ScheduleFormatting.FormatDuration(reason.Required ?? 0, localization),
+                ScheduleFormatting.FormatDuration(reason.Actual ?? 0, localization)
+            ),
+            InfeasibilityReasonCode.MandatoryMinHoursExceedDemandCapacity => localization.Format(
+                "InfeasibleMandatoryMinHoursDemandCapacityFormat",
+                ScheduleFormatting.FormatDuration(reason.Required ?? 0, localization),
+                ScheduleFormatting.FormatDuration(reason.Actual ?? 0, localization)
+            ),
+            InfeasibilityReasonCode.MandatoryMinDaysUnattainable => localization.Format(
+                "InfeasibleMandatoryMinDaysUnattainableFormat",
+                reason.Subject ?? string.Empty,
+                reason.Required ?? 0,
+                reason.Actual ?? 0
+            ),
+            InfeasibilityReasonCode.MandatoryMinDaysExceedDemandCapacity => localization.Format(
+                "InfeasibleMandatoryMinDaysDemandCapacityFormat",
+                reason.Required ?? 0,
+                reason.Actual ?? 0
+            ),
+            InfeasibilityReasonCode.MandatoryMaxDaysInsufficient => localization.Format(
+                "InfeasibleMandatoryMaxDaysInsufficientFormat",
+                reason.Required ?? 0,
+                reason.Limit ?? 0,
+                reason.Actual ?? 0
+            ),
+            InfeasibilityReasonCode.MandatoryMaxConsecutiveConflict => localization.Format(
+                "InfeasibleMandatoryMaxConsecutiveFormat",
+                date,
+                reason.Date2 is DateOnly endDate ? ScheduleFormatting.FormatDate(endDate, culture) : string.Empty,
+                reason.Required ?? 0,
+                reason.Limit ?? 0,
+                reason.Actual ?? 0
+            ),
+            InfeasibilityReasonCode.FixedAssignmentViolatesRule => FormatFixedAssignmentReason(reason, localization),
+            InfeasibilityReasonCode.RelaxationMakesFeasible => FormatRelaxation(reason.Relaxation, localization),
             _ => reason.Code.ToString(),
         };
+    }
+
+    private static string FormatRelaxation(InfeasibilityRelaxation? relaxation, LocalizationService localization)
+    {
+        var key = relaxation switch
+        {
+            InfeasibilityRelaxation.MandatoryHoursRules => "InfeasibleRelaxMandatoryHoursRules",
+            InfeasibilityRelaxation.MandatoryDailyHoursRules => "InfeasibleRelaxMandatoryDailyHoursRules",
+            InfeasibilityRelaxation.MandatoryWorkDaysRules => "InfeasibleRelaxMandatoryWorkDaysRules",
+            InfeasibilityRelaxation.MandatoryMaxConsecutiveRule => "InfeasibleRelaxMandatoryMaxConsecutiveRule",
+            InfeasibilityRelaxation.MandatoryRestRule => "InfeasibleRelaxMandatoryRestRule",
+            InfeasibilityRelaxation.JointRules => "InfeasibleRelaxJointRules",
+            InfeasibilityRelaxation.Availability => "InfeasibleRelaxAvailability",
+            InfeasibilityRelaxation.Cycles => "InfeasibleRelaxCycles",
+            InfeasibilityRelaxation.PositionRequirements => "InfeasibleRelaxPositionRequirements",
+            InfeasibilityRelaxation.DemandMaxStaff => "InfeasibleRelaxDemandMaxStaff",
+            InfeasibilityRelaxation.DemandMinStaff => "InfeasibleRelaxDemandMinStaff",
+            InfeasibilityRelaxation.DemandHours => "InfeasibleRelaxDemandHours",
+            InfeasibilityRelaxation.FixedArea => "InfeasibleRelaxFixedArea",
+            InfeasibilityRelaxation.FixedAbsences => "InfeasibleRelaxFixedAbsences",
+            InfeasibilityRelaxation.PreviousContext => "InfeasibleRelaxPreviousContext",
+            _ => "CalculationInfeasibleUnknownReason",
+        };
+        return localization[key];
+    }
+
+    private static string FormatFixedAssignmentReason(InfeasibilityReason reason, LocalizationService localization)
+    {
+        var parameters = reason.Parameters ?? [];
+        var ruleText = string.Join(
+            "; ",
+            parameters
+                .Where(parameter => parameter.Code != InfeasibilityParameterCode.FixedAssignment)
+                .Select(parameter => FormatInfeasibilityParameter(parameter, localization))
+        );
+        return reason.Date is DateOnly date
+            ? localization.Format(
+                "InfeasibleFixedAssignmentDateFormat",
+                reason.Subject ?? string.Empty,
+                ScheduleFormatting.FormatDate(date, localization.Culture),
+                ruleText
+            )
+            : localization.Format("InfeasibleFixedAssignmentFormat", reason.Subject ?? string.Empty, ruleText);
+    }
+
+    private static int DemandStart(InfeasibilityReason reason)
+    {
+        return reason
+            .Parameters?.FirstOrDefault(parameter => parameter.Code == InfeasibilityParameterCode.DemandDay)
+            ?.First
+            ?? 0;
+    }
+
+    private static int DemandEnd(InfeasibilityReason reason)
+    {
+        return reason
+            .Parameters?.FirstOrDefault(parameter => parameter.Code == InfeasibilityParameterCode.DemandDay)
+            ?.Second
+            ?? 0;
     }
 
     private static string FormatInfeasibilityParameter(
@@ -267,11 +373,44 @@ internal static class ScheduleReportFormatter
                 ScheduleFormatting.FormatDuration(parameter.First ?? 0, localization),
                 PriorityText(parameter.Priority, localization)
             ),
+            InfeasibilityParameterCode.MinHoursPerEmployee => localization.Format(
+                "InfeasibleParamMinHoursRuleFormat",
+                ScheduleFormatting.FormatDuration(parameter.First ?? 0, localization),
+                PriorityText(parameter.Priority, localization)
+            ),
             InfeasibilityParameterCode.MaxHoursPerDay => localization.Format(
                 "InfeasibleParamMaxHoursPerDayRuleFormat",
                 ScheduleFormatting.FormatDuration(parameter.First ?? 0, localization),
                 PriorityText(parameter.Priority, localization)
             ),
+            InfeasibilityParameterCode.MinHoursPerDay => localization.Format(
+                "InfeasibleParamMinHoursPerDayRuleFormat",
+                ScheduleFormatting.FormatDuration(parameter.First ?? 0, localization),
+                PriorityText(parameter.Priority, localization)
+            ),
+            InfeasibilityParameterCode.MinDaysPerEmployee => localization.Format(
+                "InfeasibleParamMinDaysRuleFormat",
+                parameter.First ?? 0,
+                PriorityText(parameter.Priority, localization)
+            ),
+            InfeasibilityParameterCode.MaxDaysPerEmployee => localization.Format(
+                "InfeasibleParamMaxDaysRuleFormat",
+                parameter.First ?? 0,
+                PriorityText(parameter.Priority, localization)
+            ),
+            InfeasibilityParameterCode.MaxConsecutiveDays => localization.Format(
+                "InfeasibleParamMaxConsecutiveRuleFormat",
+                parameter.First ?? 0,
+                PriorityText(parameter.Priority, localization)
+            ),
+            InfeasibilityParameterCode.FixedAssignment => localization.Format(
+                "InfeasibleParamFixedAssignmentFormat",
+                parameter.Subject ?? string.Empty,
+                FormatDate(parameter.Date),
+                ScheduleFormatting.FormatTime(parameter.First ?? 0),
+                ScheduleFormatting.FormatDuration(parameter.Second ?? 0, localization)
+            ),
+            InfeasibilityParameterCode.RuleLimit => FormatRuleLimitParameter(parameter, localization),
             InfeasibilityParameterCode.PositionRequirement => localization.Format(
                 "InfeasibleParamPositionRequirementFormat",
                 parameter.Subject ?? string.Empty,
@@ -296,6 +435,26 @@ internal static class ScheduleReportFormatter
                 FormatDate(parameter.Date2)
             ),
             _ => parameter.Code.ToString(),
+        };
+    }
+
+    private static string FormatRuleLimitParameter(InfeasibilityParameter parameter, LocalizationService localization)
+    {
+        return parameter.Subject switch
+        {
+            "minRest" => localization.Format(
+                "InfeasibleParamMinRestRuleFormat",
+                ScheduleFormatting.FormatDuration(parameter.First ?? 0, localization)
+            ),
+            "jointRule" => localization.Format(
+                "InfeasibleParamJointRuleFormat",
+                localization[
+                    (parameter.First ?? 0) == (int)JointRuleType.Together
+                        ? "InfeasibleJointTogether"
+                        : "InfeasibleJointApart"
+                ]
+            ),
+            _ => string.Empty,
         };
     }
 

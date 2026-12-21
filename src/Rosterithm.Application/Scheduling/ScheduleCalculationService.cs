@@ -159,7 +159,11 @@ public sealed class ScheduleCalculationService
             }
 
             var infeasibilityReasons =
-                result.Status == OptimizationStatus.Infeasible ? InfeasibilityAnalyzer.Analyze(request) : null;
+                result.Status == OptimizationStatus.Infeasible
+                    ? await InfeasibilityAnalyzer
+                        .AnalyzeAsync(request, _optimizer, cancellationToken)
+                        .ConfigureAwait(false)
+                    : null;
             var nonSuccessReport = new SolverReport(
                 result.Status,
                 objective,

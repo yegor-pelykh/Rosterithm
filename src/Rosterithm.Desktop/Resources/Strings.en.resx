@@ -931,15 +931,39 @@ You can change this later in Month employees… (roster and availability) and Ca
   <data name="ButtonRestoreEmployee" xml:space="preserve"><value>Restore</value></data>
   <data name="EmployeeRestoredStatus" xml:space="preserve"><value>Employee restored</value></data>
   <data name="CalculationInfeasibleReasonsHeader" xml:space="preserve"><value>Why it failed:</value></data>
-  <data name="CalculationInfeasibleUnknownReason" xml:space="preserve"><value>Could not determine the exact cause. Check demand, month roster, employee availability, cycles, position requirements and mandatory constraints.</value></data>
-  <data name="InfeasibleEmptyRoster" xml:space="preserve"><value>There are no employees in the month roster, but demand requires someone to work.</value></data>
-  <data name="InfeasibleAvailableBelowDemandFormat" xml:space="preserve"><value>Demand requires at least {0} employees, but on some days only {1} are available (for example, {2}; days with shortage: {3}).</value></data>
-  <data name="InfeasibleCycleLeavesBelowMinStaffFormat" xml:space="preserve"><value>Because of cycles, fewer employees are available on some days than demand requires: {0} with a minimum of {1} (for example, {2}; days with shortage: {3}).</value></data>
-  <data name="InfeasibleCycleForcesWorkAboveMaxStaffFormat" xml:space="preserve"><value>Cycles require {0} employees to work while demand allows at most {1} (for example, {2}; days exceeding the limit: {3}).</value></data>
-  <data name="InfeasibleCycleRequiresUnavailableWorkFormat" xml:space="preserve"><value>The cycle for {0} requires work on a day when the employee is unavailable, absent, or the day is non-working (for example, {1}; days: {2}).</value></data>
-  <data name="InfeasiblePositionRequirementRosterFormat" xml:space="preserve"><value>Position {0} requires at least {1} people at the same time, but the month roster has only {2} employees in this position.</value></data>
-  <data name="InfeasiblePositionRequirementDateFormat" xml:space="preserve"><value>Position {0} requires at least {1} people at the same time, but on some days only {2} are available (for example, {3}; days with shortage: {4}).</value></data>
-  <data name="InfeasibleTotalWorkCapacityFormat" xml:space="preserve"><value>Demand requires at least {0} of work per month, but employees can work at most {1} considering availability and mandatory daily and monthly hours limits.</value></data>
+  <data name="CalculationInfeasibleUnknownReason" xml:space="preserve"><value>Could not determine the exact cause. Use the AI analysis help button or check demand, month roster, employee availability, cycles, position requirements and mandatory constraints.</value></data>
+  <data name="InfeasibleEmptyRoster" xml:space="preserve"><value>There are no employees in the month roster, but demand requires someone to work. Add employees to the month roster or change demand.</value></data>
+  <data name="InfeasibleAvailableBelowDemandFormat" xml:space="preserve"><value>Demand requires at least {0} employees, but on some days only {1} are available (for example, {2}; days with shortage: {3}). Expand employee availability, add employees, or lower the minimum headcount on those days.</value></data>
+  <data name="InfeasibleCycleLeavesBelowMinStaffFormat" xml:space="preserve"><value>Because of cycles, fewer employees are available on some days than demand requires: {0} with a minimum of {1} (for example, {2}; days with shortage: {3}). Change cycles, add employees, or lower the minimum headcount on those days.</value></data>
+  <data name="InfeasibleCycleForcesWorkAboveMaxStaffFormat" xml:space="preserve"><value>Cycles require {0} employees to work while demand allows at most {1} (for example, {2}; days exceeding the limit: {3}). Change cycles or increase the maximum headcount on those days.</value></data>
+  <data name="InfeasibleCycleRequiresUnavailableWorkFormat" xml:space="preserve"><value>The cycle for {0} requires work on a day when the employee is unavailable, absent, or the day is non-working (for example, {1}; days: {2}). Change the cycle, employee availability, or the working day in demand.</value></data>
+  <data name="InfeasiblePositionRequirementRosterFormat" xml:space="preserve"><value>Position {0} requires at least {1} people at the same time, but the month roster has only {2} employees in this position. Add employees in this position to the month roster or lower the position minimum.</value></data>
+  <data name="InfeasiblePositionRequirementDateFormat" xml:space="preserve"><value>Position {0} requires at least {1} people at the same time, but on some days only {2} are available (for example, {3}; days with shortage: {4}). Expand availability, change cycles, or lower the position minimum on those days.</value></data>
+  <data name="InfeasibleTotalWorkCapacityFormat" xml:space="preserve"><value>Demand requires at least {0} of work per month, but employees can work at most {1} considering availability and mandatory daily and monthly hours limits. Expand availability or roster, widen shift windows, or relax mandatory hours limits.</value></data>
+  <data name="InfeasibleMinDailyExceedsDemandFormat" xml:space="preserve"><value>On {4} demand requires staff, but the shift window {1}-{2} gives only {3}, while the mandatory daily minimum per employee is {0} (days with this shortage: {5}). Lower the daily minimum hours, widen the demand window, or make the rule non-mandatory.</value></data>
+  <data name="InfeasibleMandatoryMinHoursUnattainableFormat" xml:space="preserve"><value>Employee {0} must work at least {1} per month, but considering availability, demand, cycles and mandatory limits can work at most {2}. Lower the monthly minimum, expand availability or demand, or relax the limits.</value></data>
+  <data name="InfeasibleMandatoryMinHoursDemandCapacityFormat" xml:space="preserve"><value>Mandatory monthly minimums require {0}, but demand can absorb at most {1} considering shift windows and maximum headcount. Lower the minimums, increase the maximum headcount, or widen shift windows.</value></data>
+  <data name="InfeasibleMandatoryMinDaysUnattainableFormat" xml:space="preserve"><value>Employee {0} must work at least {1} days, but can work at most {2} days. Lower the minimum work days or expand availability, demand or cycles.</value></data>
+  <data name="InfeasibleMandatoryMinDaysDemandCapacityFormat" xml:space="preserve"><value>Mandatory minimums require {0} employee work days, but demand can absorb at most {1}. Lower the minimums or increase the maximum headcount and working days.</value></data>
+  <data name="InfeasibleMandatoryMaxDaysInsufficientFormat" xml:space="preserve"><value>Demand requires {0} employee work days, but with a mandatory maximum of {1} work days per employee at most {2} are available. Increase the maximum work days, add employees, or reduce demand.</value></data>
+  <data name="InfeasibleMandatoryMaxConsecutiveFormat" xml:space="preserve"><value>From {0} to {1} demand requires {2} employee work days, but with a mandatory maximum of {3} consecutive days employees can provide at most {4}. Increase the maximum consecutive days, add employees, or lower the minimum headcount.</value></data>
+  <data name="InfeasibleFixedAssignmentDateFormat" xml:space="preserve"><value>The fixed shift for {0} on {1} violates a mandatory rule: {2}. Change or clear this cell (or recalculate the whole month), or relax the rule.</value></data>
+  <data name="InfeasibleFixedAssignmentFormat" xml:space="preserve"><value>The fixed shifts for {0} violate a mandatory rule: {1}. Change or clear the fixed cells (or recalculate the whole month), or relax the rule.</value></data>
+  <data name="InfeasibleRelaxMandatoryHoursRules" xml:space="preserve"><value>A solution appears if mandatory monthly hours limits are relaxed (made optional or changed).</value></data>
+  <data name="InfeasibleRelaxMandatoryDailyHoursRules" xml:space="preserve"><value>A solution appears if mandatory daily hours limits are relaxed.</value></data>
+  <data name="InfeasibleRelaxMandatoryWorkDaysRules" xml:space="preserve"><value>A solution appears if mandatory monthly work days limits are relaxed.</value></data>
+  <data name="InfeasibleRelaxMandatoryMaxConsecutiveRule" xml:space="preserve"><value>A solution appears if the mandatory maximum consecutive work days rule is relaxed.</value></data>
+  <data name="InfeasibleRelaxMandatoryRestRule" xml:space="preserve"><value>A solution appears if the mandatory minimum rest between shifts is relaxed.</value></data>
+  <data name="InfeasibleRelaxJointRules" xml:space="preserve"><value>A solution appears if mandatory joint rules are made non-mandatory.</value></data>
+  <data name="InfeasibleRelaxAvailability" xml:space="preserve"><value>A solution appears if employee availability is expanded within the month.</value></data>
+  <data name="InfeasibleRelaxCycles" xml:space="preserve"><value>A solution appears if employee cycles are removed or changed.</value></data>
+  <data name="InfeasibleRelaxPositionRequirements" xml:space="preserve"><value>A solution appears if position minimums are removed or lowered.</value></data>
+  <data name="InfeasibleRelaxDemandMaxStaff" xml:space="preserve"><value>A solution appears if the maximum headcount in demand is increased.</value></data>
+  <data name="InfeasibleRelaxDemandMinStaff" xml:space="preserve"><value>A solution appears if the minimum headcount in demand is lowered.</value></data>
+  <data name="InfeasibleRelaxDemandHours" xml:space="preserve"><value>A solution appears if the shift windows in demand are widened.</value></data>
+  <data name="InfeasibleRelaxFixedArea" xml:space="preserve"><value>A solution appears if the whole month is recalculated without fixing cells outside the recalculation area.</value></data>
+  <data name="InfeasibleRelaxFixedAbsences" xml:space="preserve"><value>A solution appears if fixed absences (vacations, sick leave, days off) are removed from the calculation.</value></data>
+  <data name="InfeasibleRelaxPreviousContext" xml:space="preserve"><value>A solution appears if previous month constraints (rest and consecutive work days) are ignored.</value></data>
   <data name="CalculationInfeasibleParametersHeader" xml:space="preserve"><value>Details:</value></data>
   <data name="InfeasibleParamDemandGroupFormat" xml:space="preserve"><value>Demand: {0} days, {1}-{2}, minimum {3}, maximum {4}</value></data>
   <data name="InfeasibleParamDemandDayFormat" xml:space="preserve"><value>Demand on {0}: {1}-{2}, minimum {3}, maximum {4}</value></data>
@@ -950,6 +974,16 @@ You can change this later in Month employees… (roster and availability) and Ca
   <data name="InfeasibleParamPositionStaffFormat" xml:space="preserve"><value>Employees in position {0} this month: {1}</value></data>
   <data name="InfeasibleParamCycleRuleFormat" xml:space="preserve"><value>Cycle for {0}: {1} work / {2} off, anchor {3}</value></data>
   <data name="InfeasibleParamAvailabilityFormat" xml:space="preserve"><value>Availability of {0}: {1}-{2}</value></data>
+  <data name="InfeasibleParamFixedAssignmentFormat" xml:space="preserve"><value>Fixed shift for {0} on {1}: start {2}, duration {3}</value></data>
+  <data name="InfeasibleParamJointRuleFormat" xml:space="preserve"><value>Joint rule: {0}</value></data>
+  <data name="InfeasibleParamMaxConsecutiveRuleFormat" xml:space="preserve"><value>Maximum consecutive work days: {0} (priority: {1})</value></data>
+  <data name="InfeasibleParamMaxDaysRuleFormat" xml:space="preserve"><value>Maximum work days per employee: {0} (priority: {1})</value></data>
+  <data name="InfeasibleParamMinDaysRuleFormat" xml:space="preserve"><value>Minimum work days per employee: {0} (priority: {1})</value></data>
+  <data name="InfeasibleParamMinHoursPerDayRuleFormat" xml:space="preserve"><value>Minimum hours per employee per day: {0} (priority: {1})</value></data>
+  <data name="InfeasibleParamMinHoursRuleFormat" xml:space="preserve"><value>Minimum hours per employee per month: {0} (priority: {1})</value></data>
+  <data name="InfeasibleParamMinRestRuleFormat" xml:space="preserve"><value>Minimum rest between shifts: {0}</value></data>
+  <data name="InfeasibleJointApart" xml:space="preserve"><value>apart</value></data>
+  <data name="InfeasibleJointTogether" xml:space="preserve"><value>together</value></data>
   <data name="PlanningMinMaxHours" xml:space="preserve"><value>Hours per employee per month: min / max</value></data>
   <data name="PlanningMinMaxDailyHours" xml:space="preserve"><value>Hours per employee per day: min / max</value></data>
   <data name="CalculationTechnicalObjectiveFormat" xml:space="preserve"><value>Objective value: {0}</value></data>

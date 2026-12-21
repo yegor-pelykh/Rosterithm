@@ -100,6 +100,34 @@ public enum InfeasibilityReasonCode
     CycleRequiresUnavailableWork,
     PositionRequirementExceedsRoster,
     TotalWorkCapacityExceeded,
+    MinDailyHoursExceedsDemandWindow,
+    MandatoryMinHoursUnattainable,
+    MandatoryMinHoursExceedDemandCapacity,
+    MandatoryMinDaysUnattainable,
+    MandatoryMinDaysExceedDemandCapacity,
+    MandatoryMaxDaysInsufficient,
+    MandatoryMaxConsecutiveConflict,
+    FixedAssignmentViolatesRule,
+    RelaxationMakesFeasible,
+}
+
+public enum InfeasibilityRelaxation
+{
+    MandatoryHoursRules,
+    MandatoryDailyHoursRules,
+    MandatoryWorkDaysRules,
+    MandatoryMaxConsecutiveRule,
+    MandatoryRestRule,
+    JointRules,
+    Availability,
+    Cycles,
+    PositionRequirements,
+    DemandMaxStaff,
+    DemandMinStaff,
+    DemandHours,
+    FixedArea,
+    FixedAbsences,
+    PreviousContext,
 }
 
 public enum InfeasibilityParameterCode
@@ -108,11 +136,18 @@ public enum InfeasibilityParameterCode
     DemandDay,
     RosterCount,
     MaxHoursPerEmployee,
+    MinHoursPerEmployee,
     MaxHoursPerDay,
+    MinHoursPerDay,
+    MinDaysPerEmployee,
+    MaxDaysPerEmployee,
+    MaxConsecutiveDays,
     PositionRequirement,
     PositionStaffCount,
     CycleRule,
     AvailabilityRange,
+    FixedAssignment,
+    RuleLimit,
 }
 
 public sealed record InfeasibilityParameter(
@@ -136,7 +171,9 @@ public sealed record InfeasibilityReason(
     int? Actual = null,
     int? Limit = null,
     int? Count = null,
-    IReadOnlyList<InfeasibilityParameter>? Parameters = null
+    IReadOnlyList<InfeasibilityParameter>? Parameters = null,
+    InfeasibilityRelaxation? Relaxation = null,
+    DateOnly? Date2 = null
 );
 
 public enum VerificationFindingCode

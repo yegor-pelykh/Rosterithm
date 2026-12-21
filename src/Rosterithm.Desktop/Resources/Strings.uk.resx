@@ -931,15 +931,39 @@
   <data name="ButtonRestoreEmployee" xml:space="preserve"><value>Відновити</value></data>
   <data name="EmployeeRestoredStatus" xml:space="preserve"><value>Співробітника відновлено</value></data>
   <data name="CalculationInfeasibleReasonsHeader" xml:space="preserve"><value>Чому не вийшло:</value></data>
-  <data name="CalculationInfeasibleUnknownReason" xml:space="preserve"><value>Точну причину визначити не вдалося. Перевірте потребу, склад місяця, доступність співробітників, цикли, вимоги за посадами й обов&apos;язкові обмеження.</value></data>
-  <data name="InfeasibleEmptyRoster" xml:space="preserve"><value>У складі місяця немає співробітників, а потреба вимагає виходу на роботу.</value></data>
-  <data name="InfeasibleAvailableBelowDemandFormat" xml:space="preserve"><value>Потреба вимагає мінімум {0} співробітників, але в деякі дні доступно лише {1} (наприклад, {2}; днів із нестачею: {3}).</value></data>
-  <data name="InfeasibleCycleLeavesBelowMinStaffFormat" xml:space="preserve"><value>Через цикли в деякі дні доступно менше співробітників, ніж вимагає потреба: {0} за мінімуму {1} (наприклад, {2}; днів із нестачею: {3}).</value></data>
-  <data name="InfeasibleCycleForcesWorkAboveMaxStaffFormat" xml:space="preserve"><value>Цикли вимагають виходу на роботу {0} співробітників за максимальної чисельності {1} за потребою (наприклад, {2}; днів із перевищенням: {3}).</value></data>
-  <data name="InfeasibleCycleRequiresUnavailableWorkFormat" xml:space="preserve"><value>Цикл співробітника «{0}» вимагає працювати в день, коли співробітник недоступний, відсутній або день неробочий (наприклад, {1}; днів: {2}).</value></data>
-  <data name="InfeasiblePositionRequirementRosterFormat" xml:space="preserve"><value>Для посади «{0}» потрібно одночасно щонайменше {1} осіб, а у складі місяця таких співробітників лише {2}.</value></data>
-  <data name="InfeasiblePositionRequirementDateFormat" xml:space="preserve"><value>Для посади «{0}» потрібно одночасно щонайменше {1} осіб, але в деякі дні доступно лише {2} (наприклад, {3}; днів із нестачею: {4}).</value></data>
-  <data name="InfeasibleTotalWorkCapacityFormat" xml:space="preserve"><value>Потреба вимагає мінімум {0} роботи за місяць, а співробітники можуть відпрацювати максимум {1} з урахуванням доступності й обов&apos;язкових лімітів годин за добу й за місяць.</value></data>
+  <data name="CalculationInfeasibleUnknownReason" xml:space="preserve"><value>Точну причину визначити не вдалося. Скористайтеся кнопкою аналізу за допомогою ШІ або перевірте потребу, склад місяця, доступність співробітників, цикли, вимоги за посадами й обов&apos;язкові обмеження.</value></data>
+  <data name="InfeasibleEmptyRoster" xml:space="preserve"><value>У складі місяця немає співробітників, а потреба вимагає виходу на роботу. Додайте співробітників у склад місяця або змініть потребу.</value></data>
+  <data name="InfeasibleAvailableBelowDemandFormat" xml:space="preserve"><value>Потреба вимагає мінімум {0} співробітників, але в деякі дні доступно лише {1} (наприклад, {2}; днів із нестачею: {3}). Розширте доступність співробітників, додайте співробітників або зменшіть мінімальну чисельність у ці дні.</value></data>
+  <data name="InfeasibleCycleLeavesBelowMinStaffFormat" xml:space="preserve"><value>Через цикли в деякі дні доступно менше співробітників, ніж вимагає потреба: {0} за мінімуму {1} (наприклад, {2}; днів із нестачею: {3}). Змініть цикли, додайте співробітників або зменшіть мінімальну чисельність у ці дні.</value></data>
+  <data name="InfeasibleCycleForcesWorkAboveMaxStaffFormat" xml:space="preserve"><value>Цикли вимагають виходу на роботу {0} співробітників за максимальної чисельності {1} за потребою (наприклад, {2}; днів із перевищенням: {3}). Змініть цикли або збільште максимальну чисельність у ці дні.</value></data>
+  <data name="InfeasibleCycleRequiresUnavailableWorkFormat" xml:space="preserve"><value>Цикл співробітника «{0}» вимагає працювати в день, коли співробітник недоступний, відсутній або день неробочий (наприклад, {1}; днів: {2}). Змініть цикл, доступність співробітника або робочий день у потребі.</value></data>
+  <data name="InfeasiblePositionRequirementRosterFormat" xml:space="preserve"><value>Для посади «{0}» потрібно одночасно щонайменше {1} осіб, а у складі місяця таких співробітників лише {2}. Додайте співробітників цієї посади в склад місяця або зменшіть мінімум за посадою.</value></data>
+  <data name="InfeasiblePositionRequirementDateFormat" xml:space="preserve"><value>Для посади «{0}» потрібно одночасно щонайменше {1} осіб, але в деякі дні доступно лише {2} (наприклад, {3}; днів із нестачею: {4}). Розширте доступність, змініть цикли або зменшіть мінімум за посадою в ці дні.</value></data>
+  <data name="InfeasibleTotalWorkCapacityFormat" xml:space="preserve"><value>Потреба вимагає мінімум {0} роботи за місяць, а співробітники можуть відпрацювати максимум {1} з урахуванням доступності й обов&apos;язкових лімітів годин за добу й за місяць. Розширте доступність або склад, збільште вікна змін чи ослабте обов&apos;язкові ліміти годин.</value></data>
+  <data name="InfeasibleMinDailyExceedsDemandFormat" xml:space="preserve"><value>На {4} потреба вимагає виходу співробітників, але вікно зміни {1}-{2} дає лише {3}, хоча обов&apos;язковий мінімум на співробітника за добу - {0} (днів із такою нестачею: {5}). Зменшіть мінімум годин за добу, розширте вікно потреби або зробіть правило необов&apos;язковим.</value></data>
+  <data name="InfeasibleMandatoryMinHoursUnattainableFormat" xml:space="preserve"><value>Співробітник «{0}» зобов&apos;язаний відпрацювати мінімум {1} за місяць, але з урахуванням доступності, потреби, циклів і обов&apos;язкових лімітів може не більше {2}. Зменшіть місячний мінімум, розширте доступність або потребу чи ослабте обмеження.</value></data>
+  <data name="InfeasibleMandatoryMinHoursDemandCapacityFormat" xml:space="preserve"><value>Обов&apos;язкові місячні мінімуми вимагають {0}, а потреба може прийняти не більше {1} з урахуванням вікон змін і максимальної чисельності. Зменшіть мінімуми, збільште максимальну чисельність або розширте вікна змін.</value></data>
+  <data name="InfeasibleMandatoryMinDaysUnattainableFormat" xml:space="preserve"><value>Співробітник «{0}» зобов&apos;язаний працювати мінімум {1} дн., але може вийти не більше {2} дн. Зменшіть мінімум робочих днів або розширте доступність, потребу чи цикли.</value></data>
+  <data name="InfeasibleMandatoryMinDaysDemandCapacityFormat" xml:space="preserve"><value>Обов&apos;язкові мінімуми вимагають {0} робочих днів співробітників, а потреба може прийняти не більше {1}. Зменшіть мінімуми або збільште максимальну чисельність і робочі дні.</value></data>
+  <data name="InfeasibleMandatoryMaxDaysInsufficientFormat" xml:space="preserve"><value>Потреба вимагає {0} виходів співробітників, а за обов&apos;язкового максимуму {1} роб. дн. на співробітника доступно не більше {2}. Збільште максимум робочих днів, додайте співробітників або зменшіть потребу.</value></data>
+  <data name="InfeasibleMandatoryMaxConsecutiveFormat" xml:space="preserve"><value>На ділянці {0}-{1} потреба вимагає {2} виходів співробітників, а за обов&apos;язкового максимуму {3} дн. підряд співробітники можуть забезпечити не більше {4}. Збільште максимум днів підряд, додайте співробітників або зменшіть мінімум чисельності.</value></data>
+  <data name="InfeasibleFixedAssignmentDateFormat" xml:space="preserve"><value>Фіксована зміна співробітника «{0}» на {1} порушує обов&apos;язкове правило: {2}. Змініть або очистіть цю клітинку (чи перерахуйте весь місяць) або ослабте правило.</value></data>
+  <data name="InfeasibleFixedAssignmentFormat" xml:space="preserve"><value>Фіксовані зміни співробітника «{0}» порушують обов&apos;язкове правило: {1}. Змініть або очистіть фіксовані клітинки (чи перерахуйте весь місяць) або ослабте правило.</value></data>
+  <data name="InfeasibleRelaxMandatoryHoursRules" xml:space="preserve"><value>Рішення з&apos;являється, якщо ослабити обов&apos;язкові ліміти годин за місяць (зробити їх необов&apos;язковими або змінити значення).</value></data>
+  <data name="InfeasibleRelaxMandatoryDailyHoursRules" xml:space="preserve"><value>Рішення з&apos;являється, якщо ослабити обов&apos;язкові ліміти годин за добу.</value></data>
+  <data name="InfeasibleRelaxMandatoryWorkDaysRules" xml:space="preserve"><value>Рішення з&apos;являється, якщо ослабити обов&apos;язкові ліміти робочих днів за місяць.</value></data>
+  <data name="InfeasibleRelaxMandatoryMaxConsecutiveRule" xml:space="preserve"><value>Рішення з&apos;являється, якщо ослабити обов&apos;язковий максимум робочих днів підряд.</value></data>
+  <data name="InfeasibleRelaxMandatoryRestRule" xml:space="preserve"><value>Рішення з&apos;являється, якщо ослабити обов&apos;язковий мінімальний відпочинок між змінами.</value></data>
+  <data name="InfeasibleRelaxJointRules" xml:space="preserve"><value>Рішення з&apos;являється, якщо зробити обов&apos;язкові спільні правила необов&apos;язковими.</value></data>
+  <data name="InfeasibleRelaxAvailability" xml:space="preserve"><value>Рішення з&apos;являється, якщо розширити доступність співробітників у межах місяця.</value></data>
+  <data name="InfeasibleRelaxCycles" xml:space="preserve"><value>Рішення з&apos;являється, якщо прибрати або змінити цикли співробітників.</value></data>
+  <data name="InfeasibleRelaxPositionRequirements" xml:space="preserve"><value>Рішення з&apos;являється, якщо прибрати або зменшити мінімуми за посадами.</value></data>
+  <data name="InfeasibleRelaxDemandMaxStaff" xml:space="preserve"><value>Рішення з&apos;являється, якщо збільшити максимальну чисельність у потребі.</value></data>
+  <data name="InfeasibleRelaxDemandMinStaff" xml:space="preserve"><value>Рішення з&apos;являється, якщо зменшити мінімальну чисельність у потребі.</value></data>
+  <data name="InfeasibleRelaxDemandHours" xml:space="preserve"><value>Рішення з&apos;являється, якщо розширити вікно змін у потребі.</value></data>
+  <data name="InfeasibleRelaxFixedArea" xml:space="preserve"><value>Рішення з&apos;являється, якщо перерахувати весь місяць без фіксації клітинок поза областю перерахунку.</value></data>
+  <data name="InfeasibleRelaxFixedAbsences" xml:space="preserve"><value>Рішення з&apos;являється, якщо прибрати фіксовані відсутності (відпустки, лікарняні, вихідні) з розрахунку.</value></data>
+  <data name="InfeasibleRelaxPreviousContext" xml:space="preserve"><value>Рішення з&apos;являється, якщо не враховувати обмеження попереднього місяця (відпочинок і серію робочих днів).</value></data>
   <data name="CalculationInfeasibleParametersHeader" xml:space="preserve"><value>Подробиці:</value></data>
   <data name="InfeasibleParamDemandGroupFormat" xml:space="preserve"><value>Потреба: {0} дн., {1}-{2}, мінімум {3}, максимум {4}</value></data>
   <data name="InfeasibleParamDemandDayFormat" xml:space="preserve"><value>Потреба на {0}: {1}-{2}, мінімум {3}, максимум {4}</value></data>
@@ -950,6 +974,16 @@
   <data name="InfeasibleParamPositionStaffFormat" xml:space="preserve"><value>Співробітників посади «{0}» у місяці: {1}</value></data>
   <data name="InfeasibleParamCycleRuleFormat" xml:space="preserve"><value>Цикл «{0}»: {1} робочих / {2} вихідних, початок {3}</value></data>
   <data name="InfeasibleParamAvailabilityFormat" xml:space="preserve"><value>Доступність «{0}»: {1}-{2}</value></data>
+  <data name="InfeasibleParamFixedAssignmentFormat" xml:space="preserve"><value>Фіксована зміна «{0}» на {1}: початок {2}, тривалість {3}</value></data>
+  <data name="InfeasibleParamJointRuleFormat" xml:space="preserve"><value>Спільне правило: {0}</value></data>
+  <data name="InfeasibleParamMaxConsecutiveRuleFormat" xml:space="preserve"><value>Макс. робочих днів підряд: {0} (пріоритет: {1})</value></data>
+  <data name="InfeasibleParamMaxDaysRuleFormat" xml:space="preserve"><value>Макс. робочих днів на співробітника: {0} (пріоритет: {1})</value></data>
+  <data name="InfeasibleParamMinDaysRuleFormat" xml:space="preserve"><value>Мін. робочих днів на співробітника: {0} (пріоритет: {1})</value></data>
+  <data name="InfeasibleParamMinHoursPerDayRuleFormat" xml:space="preserve"><value>Мін. годин на співробітника за добу: {0} (пріоритет: {1})</value></data>
+  <data name="InfeasibleParamMinHoursRuleFormat" xml:space="preserve"><value>Мін. годин на співробітника за місяць: {0} (пріоритет: {1})</value></data>
+  <data name="InfeasibleParamMinRestRuleFormat" xml:space="preserve"><value>Мінімальний відпочинок між змінами: {0}</value></data>
+  <data name="InfeasibleJointApart" xml:space="preserve"><value>окремо</value></data>
+  <data name="InfeasibleJointTogether" xml:space="preserve"><value>разом</value></data>
   <data name="PlanningMinMaxHours" xml:space="preserve"><value>Годин на співробітника за місяць: мін. / макс.</value></data>
   <data name="PlanningMinMaxDailyHours" xml:space="preserve"><value>Годин на співробітника за добу: мін. / макс.</value></data>
   <data name="CalculationTechnicalObjectiveFormat" xml:space="preserve"><value>Цільова оцінка: {0}</value></data>

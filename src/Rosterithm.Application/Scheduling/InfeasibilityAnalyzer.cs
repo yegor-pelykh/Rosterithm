@@ -5,6 +5,222 @@ namespace Rosterithm.Application.Scheduling;
 
 public static class InfeasibilityAnalyzer
 {
+    public static async Task<IReadOnlyList<InfeasibilityReason>> AnalyzeAsync(
+        ScheduleOptimizationRequest request,
+        IScheduleOptimizer optimizer,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var reasons = Analyze(request).ToList();
+        cancellationToken.ThrowIfCancellationRequested();
+        if (reasons.Count > 0 || request.Roster.Count == 0)
+        {
+            return reasons;
+        }
+
+        using var budgetCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budgetCts.CancelAfter(TimeSpan.FromSeconds(12));
+        var probes = ScheduleDiagnosticProbes.Build(request);
+        foreach (var (relaxation, variant) in probes)
+        {
+            if (cancellationToken.IsCancellationRequested)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+            }
+
+            if (budgetCts.IsCancellationRequested)
+            {
+                break;
+            }
+
+            OptimizationResult result;
+            try
+            {
+                result = await optimizer.OptimizeAsync(variant, budgetCts.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+
+            if (
+                result.Status is not (OptimizationStatus.Optimal or OptimizationStatus.Feasible)
+                || result.VerificationFindings.Count > 0
+            )
+            {
+                continue;
+            }
+
+            reasons.Add(
+                new InfeasibilityReason(
+                    InfeasibilityReasonCode.RelaxationMakesFeasible,
+                    Relaxation: relaxation,
+                    Parameters: BuildRelaxationParameters(request, relaxation)
+                )
+            );
+            if (reasons.Count >= 5)
+            {
+                break;
+            }
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        return reasons;
+    }
+
+    private static IReadOnlyList<InfeasibilityParameter> BuildRelaxationParameters(
+        ScheduleOptimizationRequest request,
+        InfeasibilityRelaxation relaxation
+    )
+    {
+        var config = request.Config;
+        var rules = config.Rules;
+        var parameters = new List<InfeasibilityParameter>();
+        switch (relaxation)
+        {
+            case InfeasibilityRelaxation.MandatoryHoursRules:
+                AddRuleParameters(
+                    parameters,
+                    rules.MinWorkMinutes,
+                    rules.MaxWorkMinutes,
+                    rules.HoursPriority,
+                    InfeasibilityParameterCode.MinHoursPerEmployee,
+                    InfeasibilityParameterCode.MaxHoursPerEmployee
+                );
+                break;
+            case InfeasibilityRelaxation.MandatoryDailyHoursRules:
+                AddRuleParameters(
+                    parameters,
+                    rules.MinDailyWorkMinutes,
+                    rules.MaxDailyWorkMinutes,
+                    rules.DailyHoursPriority,
+                    InfeasibilityParameterCode.MinHoursPerDay,
+                    InfeasibilityParameterCode.MaxHoursPerDay
+                );
+                break;
+            case InfeasibilityRelaxation.MandatoryWorkDaysRules:
+                if (rules.MinWorkDays is int minDays)
+                {
+                    parameters.Add(
+                        new InfeasibilityParameter(
+                            InfeasibilityParameterCode.MinDaysPerEmployee,
+                            First: minDays,
+                            Priority: rules.DaysPriority
+                        )
+                    );
+                }
+
+                if (rules.MaxWorkDays is int maxDays)
+                {
+                    parameters.Add(
+                        new InfeasibilityParameter(
+                            InfeasibilityParameterCode.MaxDaysPerEmployee,
+                            First: maxDays,
+                            Priority: rules.DaysPriority
+                        )
+                    );
+                }
+
+                break;
+            case InfeasibilityRelaxation.MandatoryMaxConsecutiveRule:
+                if (rules.MaxConsecutiveDays is int maxConsecutive)
+                {
+                    parameters.Add(
+                        new InfeasibilityParameter(
+                            InfeasibilityParameterCode.MaxConsecutiveDays,
+                            First: maxConsecutive,
+                            Priority: rules.MaxConsecutivePriority
+                        )
+                    );
+                }
+
+                break;
+            case InfeasibilityRelaxation.MandatoryRestRule:
+                if (rules.MinRestMinutes > 0)
+                {
+                    parameters.Add(
+                        new InfeasibilityParameter(
+                            InfeasibilityParameterCode.RuleLimit,
+                            Subject: "minRest",
+                            First: rules.MinRestMinutes,
+                            Second: (int)rules.MinRestUnit
+                        )
+                    );
+                }
+
+                break;
+            case InfeasibilityRelaxation.JointRules:
+                foreach (var rule in config.JointRules.Where(rule => rule.Priority == PriorityLevel.Mandatory))
+                {
+                    parameters.Add(
+                        new InfeasibilityParameter(
+                            InfeasibilityParameterCode.RuleLimit,
+                            Subject: "jointRule",
+                            First: (int)rule.Type,
+                            Priority: rule.Priority
+                        )
+                    );
+                }
+
+                break;
+            case InfeasibilityRelaxation.Cycles:
+                parameters.AddRange(BuildCycleParameters(config, request.Roster));
+                break;
+            case InfeasibilityRelaxation.PositionRequirements:
+                foreach (var requirement in config.Demand.Positions.Where(item => item.Minimum > 0))
+                {
+                    parameters.Add(
+                        new InfeasibilityParameter(
+                            InfeasibilityParameterCode.PositionRequirement,
+                            Subject: requirement.Position,
+                            First: requirement.Minimum
+                        )
+                    );
+                }
+
+                break;
+            case InfeasibilityRelaxation.Availability:
+                var periodStart = ScheduleValidator.GetPeriodStart(request.Year, request.Month);
+                var periodEnd = ScheduleValidator.GetPeriodEndExclusive(request.Year, request.Month).AddDays(-1);
+                parameters.AddRange(BuildRestrictedAvailabilityParameters(request.Roster, periodStart, periodEnd));
+                break;
+            case InfeasibilityRelaxation.DemandMaxStaff:
+            case InfeasibilityRelaxation.DemandMinStaff:
+            case InfeasibilityRelaxation.DemandHours:
+                var days = ScheduleValidator.GetDaysInPeriod(request.Year, request.Month);
+                parameters.AddRange(
+                    BuildDemandGroupParameters(
+                        config,
+                        ScheduleValidator.GetPeriodStart(request.Year, request.Month),
+                        days
+                    )
+                );
+                break;
+        }
+
+        return parameters;
+    }
+
+    private static void AddRuleParameters(
+        List<InfeasibilityParameter> parameters,
+        int? minMinutes,
+        int? maxMinutes,
+        PriorityLevel priority,
+        InfeasibilityParameterCode minCode,
+        InfeasibilityParameterCode maxCode
+    )
+    {
+        if (minMinutes is int min)
+        {
+            parameters.Add(new InfeasibilityParameter(minCode, First: min, Priority: priority));
+        }
+
+        if (maxMinutes is int max)
+        {
+            parameters.Add(new InfeasibilityParameter(maxCode, First: max, Priority: priority));
+        }
+    }
+
     public static IReadOnlyList<InfeasibilityReason> Analyze(ScheduleOptimizationRequest request)
     {
         var reasons = new List<InfeasibilityReason>();
@@ -414,8 +630,643 @@ public static class InfeasibilityAnalyzer
             );
         }
 
+        AppendRuleAndDataDiagnostics(
+            request,
+            config,
+            roster,
+            days,
+            periodStart,
+            cycles,
+            maxSlots,
+            demandGroupParameters,
+            reasons
+        );
+
         return reasons;
     }
+
+    private static void AppendRuleAndDataDiagnostics(
+        ScheduleOptimizationRequest request,
+        PlanningConfig config,
+        IReadOnlyList<VersionEmployee> roster,
+        int days,
+        DateOnly periodStart,
+        IReadOnlyDictionary<Guid, CycleRule> cycles,
+        int technicalMaxSlots,
+        IReadOnlyList<InfeasibilityParameter> demandGroupParameters,
+        List<InfeasibilityReason> reasons
+    )
+    {
+        var rules = config.Rules;
+        var minDailyMandatory = rules.DailyHoursPriority == PriorityLevel.Mandatory ? rules.MinDailyWorkMinutes : null;
+        var maxDailyMandatory = rules.DailyHoursPriority == PriorityLevel.Mandatory ? rules.MaxDailyWorkMinutes : null;
+        var minMonthlyMandatory = rules.HoursPriority == PriorityLevel.Mandatory ? rules.MinWorkMinutes : null;
+        var maxMonthlyMandatory = rules.HoursPriority == PriorityLevel.Mandatory ? rules.MaxWorkMinutes : null;
+        var minDaysMandatory = rules.DaysPriority == PriorityLevel.Mandatory ? rules.MinWorkDays : null;
+        var maxDaysMandatory = rules.DaysPriority == PriorityLevel.Mandatory ? rules.MaxWorkDays : null;
+        var maxConsecutiveMandatory =
+            rules.MaxConsecutivePriority == PriorityLevel.Mandatory ? rules.MaxConsecutiveDays : null;
+
+        var minDailySlots = minDailyMandatory is int minDailyValue ? minDailyValue / ScheduleTimeRules.StepMinutes : 0;
+        var maxDailySlots = maxDailyMandatory is int maxDailyValue
+            ? maxDailyValue / ScheduleTimeRules.StepMinutes
+            : technicalMaxSlots;
+
+        if (minDailyMandatory is int mandatoryMinDaily && minDailySlots > 0)
+        {
+            DateOnly? firstDate = null;
+            var mismatchCount = 0;
+            var firstIntervalMinutes = 0;
+            for (var d = 0; d < days; d++)
+            {
+                var demandDate = periodStart.AddDays(d);
+                var demand = config.Demand.Resolve(demandDate);
+                if (!demand.IsWorking || demand.MinStaff <= 0)
+                {
+                    continue;
+                }
+
+                var intervalSlots = Math.Max(
+                    0,
+                    (demand.EndMinute - demand.StartMinute) / ScheduleTimeRules.StepMinutes
+                );
+                if (intervalSlots >= minDailySlots)
+                {
+                    continue;
+                }
+
+                var fixedWorkCover = roster.Count(employee =>
+                    TryGetFixedWork(request, employee.EmployeeId, demandDate, out var assignment)
+                    && (assignment.DurationMinutes ?? 0) >= mandatoryMinDaily
+                );
+                if (fixedWorkCover >= demand.MinStaff)
+                {
+                    continue;
+                }
+
+                mismatchCount++;
+                if (firstDate is null)
+                {
+                    firstDate = demandDate;
+                    firstIntervalMinutes = intervalSlots * ScheduleTimeRules.StepMinutes;
+                }
+            }
+
+            if (firstDate is DateOnly demandDateValue)
+            {
+                var demandDay = config.Demand.Resolve(demandDateValue);
+                reasons.Add(
+                    new InfeasibilityReason(
+                        InfeasibilityReasonCode.MinDailyHoursExceedsDemandWindow,
+                        Date: demandDateValue,
+                        Required: mandatoryMinDaily,
+                        Actual: firstIntervalMinutes,
+                        Count: mismatchCount,
+                        Parameters:
+                        [
+                            DemandDayParameter(demandDateValue, demandDay),
+                            new InfeasibilityParameter(
+                                InfeasibilityParameterCode.MinHoursPerDay,
+                                First: mandatoryMinDaily,
+                                Priority: rules.DailyHoursPriority
+                            ),
+                        ]
+                    )
+                );
+            }
+        }
+
+        var fixedViolations = new List<FixedViolation>();
+        foreach (var employee in roster)
+        {
+            var capacities = new List<int>(days);
+            var possibleDays = 0;
+            var fixedSlotsTotal = 0;
+            DateOnly? firstFixedDate = null;
+            ScheduleAssignment? firstFixedAssignment = null;
+
+            for (var d = 0; d < days; d++)
+            {
+                var date = periodStart.AddDays(d);
+                var profile = GetDayProfile(
+                    request,
+                    config,
+                    cycles,
+                    employee,
+                    date,
+                    minDailySlots,
+                    maxDailySlots,
+                    technicalMaxSlots
+                );
+                if (profile.HasFixedWork)
+                {
+                    TryGetFixedWork(request, employee.EmployeeId, date, out var assignment);
+                    var fixedSlots = Math.Max(0, (assignment.DurationMinutes ?? 0) / ScheduleTimeRules.StepMinutes);
+                    fixedSlotsTotal += fixedSlots;
+                    firstFixedDate ??= date;
+                    firstFixedAssignment ??= assignment;
+                    if (minDailyMandatory is int minDailyLimit && fixedSlots * 30 < minDailyLimit)
+                    {
+                        fixedViolations.Add(
+                            new FixedViolation(
+                                employee.DisplayName,
+                                date,
+                                "minDaily",
+                                fixedSlots * 30,
+                                minDailyLimit,
+                                assignment
+                            )
+                        );
+                    }
+
+                    if (maxDailyMandatory is int maxDailyLimit && fixedSlots * 30 > maxDailyLimit)
+                    {
+                        fixedViolations.Add(
+                            new FixedViolation(
+                                employee.DisplayName,
+                                date,
+                                "maxDaily",
+                                fixedSlots * 30,
+                                maxDailyLimit,
+                                assignment
+                            )
+                        );
+                    }
+                }
+
+                if (profile.CanWorkDay)
+                {
+                    possibleDays++;
+                }
+
+                if (profile.CapacitySlots > 0)
+                {
+                    capacities.Add(profile.CapacitySlots);
+                }
+            }
+
+            if (maxMonthlyMandatory is int maxMonthlyLimit && fixedSlotsTotal * 30 > maxMonthlyLimit)
+            {
+                fixedViolations.Add(
+                    new FixedViolation(
+                        employee.DisplayName,
+                        firstFixedDate,
+                        "maxMonthly",
+                        fixedSlotsTotal * 30,
+                        maxMonthlyLimit,
+                        firstFixedAssignment
+                    )
+                );
+            }
+
+            if (minMonthlyMandatory is int minMonthlyLimit)
+            {
+                var limitSlots = minMonthlyLimit / ScheduleTimeRules.StepMinutes;
+                if (maxDaysMandatory is int maxDays)
+                {
+                    capacities = capacities.OrderByDescending(value => value).Take(maxDays).ToList();
+                }
+
+                var capacitySlots = capacities.Sum();
+                if (capacitySlots < limitSlots)
+                {
+                    var parameters = new List<InfeasibilityParameter>
+                    {
+                        new(
+                            InfeasibilityParameterCode.MinHoursPerEmployee,
+                            First: minMonthlyLimit,
+                            Priority: rules.HoursPriority
+                        ),
+                    };
+                    if (maxDailyMandatory is int maxDaily)
+                    {
+                        parameters.Add(
+                            new InfeasibilityParameter(
+                                InfeasibilityParameterCode.MaxHoursPerDay,
+                                First: maxDaily,
+                                Priority: rules.DailyHoursPriority
+                            )
+                        );
+                    }
+
+                    if (maxDaysMandatory is int maxDaysLimit)
+                    {
+                        parameters.Add(
+                            new InfeasibilityParameter(
+                                InfeasibilityParameterCode.MaxDaysPerEmployee,
+                                First: maxDaysLimit,
+                                Priority: rules.DaysPriority
+                            )
+                        );
+                    }
+
+                    if (employee.AvailableFrom > periodStart || employee.AvailableTo < periodStart.AddDays(days - 1))
+                    {
+                        parameters.Add(
+                            new InfeasibilityParameter(
+                                InfeasibilityParameterCode.AvailabilityRange,
+                                Date: employee.AvailableFrom,
+                                Date2: employee.AvailableTo,
+                                Subject: employee.DisplayName
+                            )
+                        );
+                    }
+
+                    if (cycles.TryGetValue(employee.EmployeeId, out var employeeCycle))
+                    {
+                        parameters.Add(CycleRuleParameter(employee.DisplayName, employeeCycle));
+                    }
+
+                    reasons.Add(
+                        new InfeasibilityReason(
+                            InfeasibilityReasonCode.MandatoryMinHoursUnattainable,
+                            Subject: employee.DisplayName,
+                            Required: minMonthlyLimit,
+                            Actual: capacitySlots * ScheduleTimeRules.StepMinutes,
+                            Parameters: parameters
+                        )
+                    );
+                }
+            }
+
+            if (minDaysMandatory is int minDaysLimit && possibleDays < minDaysLimit)
+            {
+                var parameters = new List<InfeasibilityParameter>
+                {
+                    new(
+                        InfeasibilityParameterCode.MinDaysPerEmployee,
+                        First: minDaysLimit,
+                        Priority: rules.DaysPriority
+                    ),
+                };
+                if (employee.AvailableFrom > periodStart || employee.AvailableTo < periodStart.AddDays(days - 1))
+                {
+                    parameters.Add(
+                        new InfeasibilityParameter(
+                            InfeasibilityParameterCode.AvailabilityRange,
+                            Date: employee.AvailableFrom,
+                            Date2: employee.AvailableTo,
+                            Subject: employee.DisplayName
+                        )
+                    );
+                }
+
+                if (cycles.TryGetValue(employee.EmployeeId, out var employeeCycle))
+                {
+                    parameters.Add(CycleRuleParameter(employee.DisplayName, employeeCycle));
+                }
+
+                reasons.Add(
+                    new InfeasibilityReason(
+                        InfeasibilityReasonCode.MandatoryMinDaysUnattainable,
+                        Subject: employee.DisplayName,
+                        Required: minDaysLimit,
+                        Actual: possibleDays,
+                        Parameters: parameters
+                    )
+                );
+            }
+        }
+
+        foreach (var group in fixedViolations.GroupBy(item => (item.Employee, item.Rule)))
+        {
+            var first = group.First();
+            var ruleParameters = new List<InfeasibilityParameter>
+            {
+                new(
+                    InfeasibilityParameterCode.FixedAssignment,
+                    Date: first.Date,
+                    Subject: first.Employee,
+                    First: first.Assignment?.StartMinute,
+                    Second: first.Assignment?.DurationMinutes
+                ),
+            };
+            InfeasibilityParameter ruleParameter;
+            if (first.Rule == "minDaily")
+            {
+                ruleParameter = new InfeasibilityParameter(
+                    InfeasibilityParameterCode.MinHoursPerDay,
+                    First: first.Limit,
+                    Priority: rules.DailyHoursPriority
+                );
+            }
+            else if (first.Rule == "maxDaily")
+            {
+                ruleParameter = new InfeasibilityParameter(
+                    InfeasibilityParameterCode.MaxHoursPerDay,
+                    First: first.Limit,
+                    Priority: rules.DailyHoursPriority
+                );
+            }
+            else
+            {
+                ruleParameter = new InfeasibilityParameter(
+                    InfeasibilityParameterCode.MaxHoursPerEmployee,
+                    First: first.Limit,
+                    Priority: rules.HoursPriority
+                );
+            }
+
+            ruleParameters.Add(ruleParameter);
+            reasons.Add(
+                new InfeasibilityReason(
+                    InfeasibilityReasonCode.FixedAssignmentViolatesRule,
+                    Date: first.Rule == "maxMonthly" ? null : first.Date,
+                    Subject: first.Employee,
+                    Required: first.Actual,
+                    Limit: first.Limit,
+                    Count: group.Count(),
+                    Parameters: ruleParameters
+                )
+            );
+        }
+
+        var maxDemandHoursSlots = 0L;
+        var maxDemandWorkDays = 0L;
+        var totalDemandMinStaffDays = 0L;
+        for (var d = 0; d < days; d++)
+        {
+            var date = periodStart.AddDays(d);
+            var demand = config.Demand.Resolve(date);
+            if (!demand.IsWorking)
+            {
+                continue;
+            }
+
+            var intervalSlots = Math.Max(0, (demand.EndMinute - demand.StartMinute) / ScheduleTimeRules.StepMinutes);
+            maxDemandHoursSlots += (long)intervalSlots * Math.Max(0, demand.MaxStaff);
+            totalDemandMinStaffDays += Math.Max(0, demand.MinStaff);
+
+            var fixedWorkCount = 0;
+            var looseCount = 0;
+            foreach (var employee in roster)
+            {
+                var profile = GetDayProfile(
+                    request,
+                    config,
+                    cycles,
+                    employee,
+                    date,
+                    minDailySlots,
+                    maxDailySlots,
+                    technicalMaxSlots
+                );
+                if (profile.HasFixedWork && profile.CapacitySlots > 0)
+                {
+                    fixedWorkCount++;
+                }
+                else if (profile.CanWorkDay)
+                {
+                    looseCount++;
+                }
+            }
+
+            maxDemandWorkDays += fixedWorkCount + Math.Min(Math.Max(0, demand.MaxStaff), looseCount);
+        }
+
+        if (minMonthlyMandatory is int requiredPerEmployee)
+        {
+            var requiredSlots = (long)roster.Count * (requiredPerEmployee / ScheduleTimeRules.StepMinutes);
+            if (requiredSlots > maxDemandHoursSlots)
+            {
+                var parameters = new List<InfeasibilityParameter>();
+                parameters.AddRange(demandGroupParameters);
+                parameters.Add(new InfeasibilityParameter(InfeasibilityParameterCode.RosterCount, First: roster.Count));
+                parameters.Add(
+                    new InfeasibilityParameter(
+                        InfeasibilityParameterCode.MinHoursPerEmployee,
+                        First: requiredPerEmployee,
+                        Priority: rules.HoursPriority
+                    )
+                );
+                reasons.Add(
+                    new InfeasibilityReason(
+                        InfeasibilityReasonCode.MandatoryMinHoursExceedDemandCapacity,
+                        Required: (int)Math.Min(int.MaxValue, requiredSlots * ScheduleTimeRules.StepMinutes),
+                        Actual: (int)Math.Min(int.MaxValue, maxDemandHoursSlots * ScheduleTimeRules.StepMinutes),
+                        Parameters: parameters
+                    )
+                );
+            }
+        }
+
+        if (minDaysMandatory is int requiredMinDays && roster.Count > 0)
+        {
+            var requiredWorkDays = (long)roster.Count * requiredMinDays;
+            if (requiredWorkDays > maxDemandWorkDays)
+            {
+                var parameters = new List<InfeasibilityParameter>();
+                parameters.AddRange(demandGroupParameters);
+                parameters.Add(new InfeasibilityParameter(InfeasibilityParameterCode.RosterCount, First: roster.Count));
+                parameters.Add(
+                    new InfeasibilityParameter(
+                        InfeasibilityParameterCode.MinDaysPerEmployee,
+                        First: requiredMinDays,
+                        Priority: rules.DaysPriority
+                    )
+                );
+                reasons.Add(
+                    new InfeasibilityReason(
+                        InfeasibilityReasonCode.MandatoryMinDaysExceedDemandCapacity,
+                        Required: (int)Math.Min(int.MaxValue, requiredWorkDays),
+                        Actual: (int)Math.Min(int.MaxValue, maxDemandWorkDays),
+                        Parameters: parameters
+                    )
+                );
+            }
+        }
+
+        if (maxDaysMandatory is int limitMaxDays && roster.Count > 0)
+        {
+            long possibleEmployeeDays = 0;
+            foreach (var employee in roster)
+            {
+                var possibleDays = 0;
+                for (var d = 0; d < days; d++)
+                {
+                    var date = periodStart.AddDays(d);
+                    var profile = GetDayProfile(
+                        request,
+                        config,
+                        cycles,
+                        employee,
+                        date,
+                        minDailySlots,
+                        maxDailySlots,
+                        technicalMaxSlots
+                    );
+                    if (profile.CanWorkDay)
+                    {
+                        possibleDays++;
+                    }
+                }
+
+                possibleEmployeeDays += Math.Min(limitMaxDays, possibleDays);
+            }
+
+            if (totalDemandMinStaffDays > possibleEmployeeDays)
+            {
+                var parameters = new List<InfeasibilityParameter>();
+                parameters.AddRange(demandGroupParameters);
+                parameters.Add(new InfeasibilityParameter(InfeasibilityParameterCode.RosterCount, First: roster.Count));
+                parameters.Add(
+                    new InfeasibilityParameter(
+                        InfeasibilityParameterCode.MaxDaysPerEmployee,
+                        First: limitMaxDays,
+                        Priority: rules.DaysPriority
+                    )
+                );
+                reasons.Add(
+                    new InfeasibilityReason(
+                        InfeasibilityReasonCode.MandatoryMaxDaysInsufficient,
+                        Required: (int)Math.Min(int.MaxValue, totalDemandMinStaffDays),
+                        Actual: (int)Math.Min(int.MaxValue, possibleEmployeeDays),
+                        Limit: limitMaxDays,
+                        Parameters: parameters
+                    )
+                );
+            }
+        }
+
+        if (maxConsecutiveMandatory is int maxConsecutive && maxConsecutive > 0 && maxConsecutive < days)
+        {
+            InfeasibilityReason? worst = null;
+            var worstDeficit = 0;
+            for (var start = 0; start + maxConsecutive < days; start++)
+            {
+                var windowEnd = start + maxConsecutive;
+                var requiredInWindow = 0;
+                for (var d = start; d <= windowEnd; d++)
+                {
+                    var demand = config.Demand.Resolve(periodStart.AddDays(d));
+                    if (demand.IsWorking)
+                    {
+                        requiredInWindow += Math.Max(0, demand.MinStaff);
+                    }
+                }
+
+                if (requiredInWindow <= 0)
+                {
+                    continue;
+                }
+
+                var capacityInWindow = 0;
+                foreach (var employee in roster)
+                {
+                    var possibleInWindow = 0;
+                    for (var d = start; d <= windowEnd; d++)
+                    {
+                        var profile = GetDayProfile(
+                            request,
+                            config,
+                            cycles,
+                            employee,
+                            periodStart.AddDays(d),
+                            minDailySlots,
+                            maxDailySlots,
+                            technicalMaxSlots
+                        );
+                        if (profile.CanWorkDay)
+                        {
+                            possibleInWindow++;
+                        }
+                    }
+
+                    capacityInWindow += Math.Min(maxConsecutive, possibleInWindow);
+                }
+
+                var deficit = requiredInWindow - capacityInWindow;
+                if (deficit > worstDeficit)
+                {
+                    worstDeficit = deficit;
+                    var startDate = periodStart.AddDays(start);
+                    var endDate = periodStart.AddDays(windowEnd);
+                    var parameters = new List<InfeasibilityParameter>
+                    {
+                        new(
+                            InfeasibilityParameterCode.MaxConsecutiveDays,
+                            First: maxConsecutive,
+                            Priority: rules.MaxConsecutivePriority
+                        ),
+                        new(InfeasibilityParameterCode.RosterCount, First: roster.Count),
+                    };
+                    parameters.AddRange(demandGroupParameters);
+                    worst = new InfeasibilityReason(
+                        InfeasibilityReasonCode.MandatoryMaxConsecutiveConflict,
+                        Date: startDate,
+                        Date2: endDate,
+                        Required: requiredInWindow,
+                        Actual: capacityInWindow,
+                        Limit: maxConsecutive,
+                        Parameters: parameters
+                    );
+                }
+            }
+
+            if (worst is not null)
+            {
+                reasons.Add(worst);
+            }
+        }
+    }
+
+    private static (int CapacitySlots, bool CanWorkDay, bool HasFixedWork) GetDayProfile(
+        ScheduleOptimizationRequest request,
+        PlanningConfig config,
+        IReadOnlyDictionary<Guid, CycleRule> cycles,
+        VersionEmployee employee,
+        DateOnly date,
+        int minDailySlots,
+        int maxDailySlots,
+        int technicalMaxSlots
+    )
+    {
+        if (IsFixedAbsence(request, employee.EmployeeId, date))
+        {
+            return (0, false, false);
+        }
+
+        var isLoose = request.Area is null || request.Area.IsLoose(employee.EmployeeId, date);
+        if (!isLoose)
+        {
+            if (!TryGetFixedWork(request, employee.EmployeeId, date, out var assignment))
+            {
+                return (0, false, false);
+            }
+
+            var fixedSlots = Math.Max(0, (assignment.DurationMinutes ?? 0) / ScheduleTimeRules.StepMinutes);
+            return (fixedSlots, fixedSlots > 0, true);
+        }
+
+        var demand = config.Demand.Resolve(date);
+        if (!demand.IsWorking || date < employee.AvailableFrom || date > employee.AvailableTo)
+        {
+            return (0, false, false);
+        }
+
+        if (TryGetCycleDay(cycles, employee.EmployeeId, date, out var cycleWorks) && !cycleWorks)
+        {
+            return (0, false, false);
+        }
+
+        var intervalSlots = Math.Max(0, (demand.EndMinute - demand.StartMinute) / ScheduleTimeRules.StepMinutes);
+        var capacitySlots = Math.Min(Math.Min(technicalMaxSlots, intervalSlots), maxDailySlots);
+        if (capacitySlots <= 0 || capacitySlots < minDailySlots)
+        {
+            return (0, false, false);
+        }
+
+        return (capacitySlots, true, false);
+    }
+
+    private sealed record FixedViolation(
+        string Employee,
+        DateOnly? Date,
+        string Rule,
+        int Actual,
+        int Limit,
+        ScheduleAssignment? Assignment
+    );
 
     private static InfeasibilityParameter DemandDayParameter(DateOnly date, DemandDay demand)
     {
