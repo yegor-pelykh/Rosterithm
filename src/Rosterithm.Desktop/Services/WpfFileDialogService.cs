@@ -11,6 +11,7 @@ public sealed class WpfFileDialogService : IFileDialogService
     private readonly AppThemeService _themeService;
     private string? _lastDocumentDirectory;
     private string? _lastModelDirectory;
+    private string? _lastExportDirectory;
     private string? _lastSettingsDirectory;
 
     public WpfFileDialogService(LocalizationService localization, AppThemeService themeService)
@@ -101,6 +102,36 @@ public sealed class WpfFileDialogService : IFileDialogService
         return dialog.FileName;
     }
 
+    public string? ShowSaveExportFile(string title, string filter, string defaultExtension, string suggestedFileName)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = title,
+            Filter = filter,
+            AddExtension = true,
+            DefaultExt = defaultExtension,
+            OverwritePrompt = true,
+            CreatePrompt = false,
+            ValidateNames = true,
+            FileName = suggestedFileName,
+        };
+        ApplyInitialDirectory(dialog, _lastExportDirectory ?? _lastDocumentDirectory);
+
+        bool? accepted;
+        using (WindowsThemeInterop.BeginDialogTheme(_themeService.IsDark))
+        {
+            accepted = dialog.ShowDialog(GetOwner());
+        }
+
+        if (accepted != true)
+        {
+            return null;
+        }
+
+        _lastExportDirectory = Path.GetDirectoryName(dialog.FileName);
+        return dialog.FileName;
+    }
+
     public string? ShowOpenSettingsFile(string title, string filter)
     {
         var dialog = new OpenFileDialog
@@ -111,7 +142,7 @@ public sealed class WpfFileDialogService : IFileDialogService
             Multiselect = false,
             DefaultExt = ".json",
         };
-        ApplyInitialDirectory(dialog, _lastSettingsDirectory);
+        ApplyInitialDirectory(dialog, _lastSettingsDirectory ?? _lastExportDirectory);
 
         bool? accepted;
         using (WindowsThemeInterop.BeginDialogTheme(_themeService.IsDark))
@@ -141,7 +172,7 @@ public sealed class WpfFileDialogService : IFileDialogService
             ValidateNames = true,
             FileName = suggestedFileName,
         };
-        ApplyInitialDirectory(dialog, _lastSettingsDirectory);
+        ApplyInitialDirectory(dialog, _lastSettingsDirectory ?? _lastExportDirectory);
 
         bool? accepted;
         using (WindowsThemeInterop.BeginDialogTheme(_themeService.IsDark))

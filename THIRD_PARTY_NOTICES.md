@@ -16,8 +16,13 @@ The following packages are restored from NuGet and, directly or transitively, us
 
 | Package | Version | License |
 |---|---|---|
+| ClosedXML | 0.105.1 | MIT |
+| ClosedXML.Parser | 2.0.0 | MIT |
 | CommunityToolkit.HighPerformance | 8.4.2 | MIT |
 | CommunityToolkit.Mvvm | 8.4.2 | MIT |
+| DocumentFormat.OpenXml | 3.1.1 | MIT |
+| DocumentFormat.OpenXml.Framework | 3.1.1 | MIT |
+| ExcelNumberFormat | 1.1.0 | MIT |
 | Google.OrTools | 9.15.6755 | Apache-2.0 |
 | Google.OrTools.runtime.win-x64 | 9.15.6755 | Apache-2.0 |
 | Google.Protobuf | 3.33.1 | BSD-3-Clause |
@@ -32,6 +37,8 @@ The following packages are restored from NuGet and, directly or transitively, us
 | Microsoft.Extensions.DependencyInjection | 11.0.1 | MIT |
 | Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.1 | MIT |
 | Microsoft.Extensions.Logging.Abstractions | 11.0.1 | MIT |
+| RBush.Signed | 4.0.0 | MIT |
+| SixLabors.Fonts | 1.0.0 | Apache-2.0 |
 | SQLite | 3.53.4 | Public Domain |
 | SQLitePCLRaw.bundle_e_sqlite3 | 3.0.5 | Apache-2.0 |
 | SQLitePCLRaw.config.e_sqlite3 | 3.0.5 | Apache-2.0 |
@@ -39,6 +46,7 @@ The following packages are restored from NuGet and, directly or transitively, us
 | SQLitePCLRaw.provider.e_sqlite3 | 3.0.5 | Apache-2.0 |
 | System.Diagnostics.DiagnosticSource | 11.0.1 | MIT |
 | System.Interactive.Async | 7.0.1 | MIT |
+| System.IO.Packaging | 8.0.1 | MIT |
 | System.Linq.Async | 7.0.1 | MIT |
 | System.Linq.AsyncEnumerable | 11.0.1 | MIT |
 | System.Numerics.Tensors | 11.0.1 | MIT |
@@ -60,13 +68,16 @@ The model file SHA-256 is `03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa8
 | Project | License | Source |
 |---|---|---|
 | .NET | MIT | https://github.com/dotnet/runtime |
+| ClosedXML | MIT | https://github.com/ClosedXML/ClosedXML |
 | CommunityToolkit.Mvvm and CommunityToolkit.HighPerformance | MIT | https://github.com/CommunityToolkit/dotnet |
+| DocumentFormat.OpenXml | MIT | https://github.com/dotnet/Open-XML-SDK |
 | LLamaSharp | MIT | https://github.com/SciSharp/LLamaSharp |
 | Google OR-Tools | Apache-2.0 | https://github.com/google/or-tools |
 | Google Protobuf | BSD-3-Clause | https://github.com/protocolbuffers/protobuf |
 | Microsoft.Data.Sqlite | MIT | https://github.com/dotnet/efcore |
 | SQLitePCLRaw | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 | Qwen3.5-9B GGUF | Apache-2.0 | https://huggingface.co/unsloth/Qwen3.5-9B-GGUF |
+| SixLabors.Fonts | Apache-2.0 | https://github.com/SixLabors/Fonts |
 
 Standard license texts:
 

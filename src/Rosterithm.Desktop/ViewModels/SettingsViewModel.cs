@@ -137,6 +137,12 @@ public sealed partial class SettingsViewModel : ObservableObject
     private double _cellFontSize;
 
     [ObservableProperty]
+    private bool _showShiftTime;
+
+    [ObservableProperty]
+    private bool _showShiftDuration;
+
+    [ObservableProperty]
     private bool _showPosition;
 
     [ObservableProperty]
@@ -206,6 +212,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         _dayColumnWidth = appearance.DayColumnWidth;
         _employeeColumnWidth = appearance.EmployeeColumnWidth;
         _cellFontSize = appearance.CellFontSize;
+        _showShiftTime = appearance.ShowShiftTime;
+        _showShiftDuration = appearance.ShowShiftDuration;
         _showPosition = appearance.ShowPosition;
         _highlightWeekends = appearance.HighlightWeekends;
         ColorItems =
@@ -353,10 +361,28 @@ public sealed partial class SettingsViewModel : ObservableObject
         DayColumnWidth = defaults.DayColumnWidth;
         EmployeeColumnWidth = defaults.EmployeeColumnWidth;
         CellFontSize = defaults.CellFontSize;
+        ShowShiftTime = defaults.ShowShiftTime;
+        ShowShiftDuration = defaults.ShowShiftDuration;
         ShowPosition = defaults.ShowPosition;
         HighlightWeekends = defaults.HighlightWeekends;
         _initializingAppearance = false;
         ApplyColorPalette(defaults);
+    }
+
+    partial void OnShowShiftTimeChanged(bool value)
+    {
+        if (!_initializingAppearance && !value && !ShowShiftDuration)
+        {
+            ShowShiftDuration = true;
+        }
+    }
+
+    partial void OnShowShiftDurationChanged(bool value)
+    {
+        if (!_initializingAppearance && !value && !ShowShiftTime)
+        {
+            ShowShiftTime = true;
+        }
     }
 
     partial void OnDownloadStatusTextChanged(string value)
@@ -545,6 +571,8 @@ public sealed partial class SettingsViewModel : ObservableObject
             DayColumnWidth = DayColumnWidth,
             EmployeeColumnWidth = EmployeeColumnWidth,
             CellFontSize = CellFontSize,
+            ShowShiftTime = ShowShiftTime,
+            ShowShiftDuration = ShowShiftDuration,
             ShowPosition = ShowPosition,
             HighlightWeekends = HighlightWeekends,
         };
@@ -556,6 +584,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             Threads = SelectedThreads,
             Backend = SelectedBackend.Value,
             Appearance = appearance,
+            Export = _settingsService.Current.Export,
         };
 
         try

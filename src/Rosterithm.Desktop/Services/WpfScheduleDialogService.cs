@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Rosterithm.Application.AI;
 using Rosterithm.Application.Documents;
 using Rosterithm.Application.Scheduling;
+using Rosterithm.Application.Settings;
 using Rosterithm.Desktop.Localization;
 using Rosterithm.Desktop.ViewModels;
 using Rosterithm.Desktop.Views;
@@ -173,6 +174,36 @@ public sealed class WpfScheduleDialogService : IScheduleDialogService
         {
             viewModel.Dispose();
         }
+    }
+
+    public void ShowScheduleExport(ScheduleExportDialogContext context)
+    {
+        var viewModel = ActivatorUtilities.CreateInstance<ScheduleExportViewModel>(_services, context);
+        var window = new ScheduleExportWindow { DataContext = viewModel };
+        AttachOwner(window);
+        viewModel.CloseRequested += (_, _) => CloseDialog(window);
+        window.Closing += (_, e) =>
+        {
+            if (viewModel.IsExporting)
+            {
+                e.Cancel = true;
+            }
+        };
+        window.ShowDialog();
+    }
+
+    public ExportPalette? ShowScheduleExportColors(ExportPalette palette)
+    {
+        var viewModel = new ScheduleExportColorsViewModel(
+            palette,
+            _localization,
+            _services.GetRequiredService<IColorPickerService>()
+        );
+        var window = new ScheduleExportColorsWindow { DataContext = viewModel };
+        AttachOwner(window, preferActiveWindow: true);
+        viewModel.CloseRequested += (_, _) => CloseDialog(window);
+        window.ShowDialog();
+        return viewModel.Result;
     }
 
     public void ShowVersionCompare(VersionCompareContext context)

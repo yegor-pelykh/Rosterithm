@@ -53,4 +53,24 @@ public sealed class AppSettingsService
         Current = normalized;
         SettingsChanged?.Invoke(this, Current);
     }
+
+    public async Task SaveExportSettingsAsync(
+        ExportSettings exportSettings,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var candidate = Current with { Export = exportSettings };
+        if (!AppSettingsPolicy.TryValidate(candidate, LogicalProcessors, out var error, out var normalized))
+        {
+            var detail =
+                error == SettingsErrorCode.InvalidThreads
+                    ? LogicalProcessors.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                    : null;
+            throw new SettingsValidationException(error, detail);
+        }
+
+        await _store.SaveAsync(normalized, cancellationToken).ConfigureAwait(false);
+        Current = normalized;
+        SettingsChanged?.Invoke(this, Current);
+    }
 }

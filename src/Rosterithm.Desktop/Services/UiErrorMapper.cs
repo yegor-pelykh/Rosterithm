@@ -90,6 +90,7 @@ public static class UiErrorMapper
             SettingsErrorCode.InvalidBackend => localization["SettingsErrorInvalidBackend"],
             SettingsErrorCode.ModelFileNotFound => localization["SettingsErrorModelFileNotFound"],
             SettingsErrorCode.InvalidAppearance => localization["SettingsErrorInvalidAppearance"],
+            SettingsErrorCode.InvalidExport => localization["SettingsErrorInvalidExport"],
             _ => localization.Format("ErrorUnexpected", exception.Message),
         };
     }

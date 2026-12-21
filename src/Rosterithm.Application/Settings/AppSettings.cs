@@ -16,6 +16,8 @@ public sealed record AppSettings
     public InferenceBackendPreference Backend { get; init; } = InferenceBackendPreference.Auto;
 
     public AppearanceSettings Appearance { get; init; } = AppearanceSettingsPolicy.CreateLight();
+
+    public ExportSettings Export { get; init; } = new();
 }
 
 public static class AppSettingsPolicy
@@ -78,6 +80,7 @@ public static class AppSettingsPolicy
             Threads = threads,
             Backend = InferenceBackendPreference.Auto,
             Appearance = AppearanceSettingsPolicy.CreateLight(),
+            Export = new ExportSettings(),
         };
     }
 
@@ -108,6 +111,7 @@ public static class AppSettingsPolicy
             Threads = threads,
             Backend = backend,
             Appearance = AppearanceSettingsPolicy.Normalize(settings.Appearance),
+            Export = ExportSettingsPolicy.Normalize(settings.Export),
         };
     }
 
@@ -155,6 +159,13 @@ public static class AppSettingsPolicy
             return false;
         }
 
+        if (!ExportSettingsPolicy.TryValidate(settings.Export))
+        {
+            error = SettingsErrorCode.InvalidExport;
+            normalized = settings;
+            return false;
+        }
+
         string? modelPath = null;
         if (!string.IsNullOrWhiteSpace(settings.ModelPath))
         {
@@ -186,6 +197,7 @@ public static class AppSettingsPolicy
             Threads = settings.Threads,
             Backend = settings.Backend,
             Appearance = AppearanceSettingsPolicy.Normalize(settings.Appearance),
+            Export = ExportSettingsPolicy.Normalize(settings.Export),
         };
         error = default;
         return true;

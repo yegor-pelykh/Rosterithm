@@ -29,13 +29,33 @@ public sealed class LocalizationService : INotifyPropertyChanged
                 return string.Empty;
             }
 
-            return _resourceManager.GetString(key, Culture) ?? key;
+            return GetString(key, Culture);
         }
+    }
+
+    public string GetString(string key, string languageCode)
+    {
+        return GetString(key, ResolveCulture(languageCode));
+    }
+
+    public string GetString(string key, CultureInfo culture)
+    {
+        if (string.IsNullOrEmpty(key))
+        {
+            return string.Empty;
+        }
+
+        return _resourceManager.GetString(key, culture) ?? key;
     }
 
     public string Format(string key, params object?[] args)
     {
-        return string.Format(Culture, this[key], args);
+        return Format(key, Culture, args);
+    }
+
+    public string Format(string key, CultureInfo culture, params object?[] args)
+    {
+        return string.Format(culture, GetString(key, culture), args);
     }
 
     public void SetLanguage(string? languageCode)

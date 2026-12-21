@@ -89,6 +89,9 @@
         <KeyBinding Key="S"
                     Command="{Binding SaveAsCommand}"
                     Modifiers="Control+Shift" />
+        <KeyBinding Key="E"
+                    Command="{Binding Schedule.ShowExportCommand}"
+                    Modifiers="Control" />
     </Window.InputBindings>
 
     <DockPanel>
@@ -1017,6 +1020,25 @@
                                                                 <Path Width="16"
                                                                       Height="16"
                                                                       Data="M 3,1.5 H 13 V 14.5 H 3 Z M 5.5,5 H 10.5 M 5.5,8 H 10.5 M 5.5,11 H 8.5"
+                                                                      Fill="Transparent"
+                                                                      Stretch="Uniform"
+                                                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                                                      StrokeEndLineCap="Round"
+                                                                      StrokeLineJoin="Round"
+                                                                      StrokeStartLineCap="Round"
+                                                                      StrokeThickness="1.5" />
+                                                            </Viewbox>
+                                                        </Button>
+                                                        <Button AutomationProperties.Name="{loc:Loc ButtonExport}"
+                                                                Command="{Binding Schedule.ShowExportCommand}"
+                                                                Style="{StaticResource IconToolbarButtonStyle}"
+                                                                ToolTip="{loc:Loc ButtonExport}"
+                                                                ToolTipService.ShowOnDisabled="True"
+                                                                Visibility="{Binding Schedule.ShowExportButton, Converter={StaticResource BoolToVis}}">
+                                                            <Viewbox Width="18" Height="18">
+                                                                <Path Width="16"
+                                                                      Height="16"
+                                                                      Data="M 8.5,2 H 3.5 V 14 H 8.5 M 6.5,8 H 14 M 11.5,5.5 L 14,8 L 11.5,10.5"
                                                                       Fill="Transparent"
                                                                       Stretch="Uniform"
                                                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"

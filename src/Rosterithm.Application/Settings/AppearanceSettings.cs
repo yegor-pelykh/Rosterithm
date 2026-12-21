@@ -40,6 +40,10 @@ public sealed record AppearanceSettings
 
     public double CellFontSize { get; init; } = 12.5;
 
+    public bool ShowShiftTime { get; init; } = true;
+
+    public bool ShowShiftDuration { get; init; } = true;
+
     public bool ShowPosition { get; init; } = true;
 
     public bool HighlightWeekends { get; init; } = true;
@@ -77,6 +81,8 @@ public static class AppearanceSettingsPolicy
             DayColumnWidth = 124,
             EmployeeColumnWidth = 232,
             CellFontSize = 12.5,
+            ShowShiftTime = true,
+            ShowShiftDuration = true,
             ShowPosition = true,
             HighlightWeekends = true,
         };
@@ -93,6 +99,14 @@ public static class AppearanceSettingsPolicy
 
         var theme = Enum.IsDefined(settings.Theme) ? settings.Theme : AppTheme.Light;
         var defaults = CreateDefaults(theme);
+        var showShiftTime = settings.ShowShiftTime;
+        var showShiftDuration = settings.ShowShiftDuration;
+        if (!showShiftTime && !showShiftDuration)
+        {
+            showShiftTime = defaults.ShowShiftTime;
+            showShiftDuration = defaults.ShowShiftDuration;
+        }
+
         var result = settings with
         {
             Theme = theme,
@@ -129,6 +143,8 @@ public static class AppearanceSettingsPolicy
                 MaxCellFontSize,
                 defaults.CellFontSize
             ),
+            ShowShiftTime = showShiftTime,
+            ShowShiftDuration = showShiftDuration,
             ShowPosition = settings.ShowPosition,
             HighlightWeekends = settings.HighlightWeekends,
         };
@@ -211,7 +227,8 @@ public static class AppearanceSettingsPolicy
             && IsInRange(settings.RowHeight, MinRowHeight, MaxRowHeight)
             && IsInRange(settings.DayColumnWidth, MinDayColumnWidth, MaxDayColumnWidth)
             && IsInRange(settings.EmployeeColumnWidth, MinEmployeeColumnWidth, MaxEmployeeColumnWidth)
-            && IsInRange(settings.CellFontSize, MinCellFontSize, MaxCellFontSize);
+            && IsInRange(settings.CellFontSize, MinCellFontSize, MaxCellFontSize)
+            && (settings.ShowShiftTime || settings.ShowShiftDuration);
     }
 
     public static bool IsValidColor(string? value)

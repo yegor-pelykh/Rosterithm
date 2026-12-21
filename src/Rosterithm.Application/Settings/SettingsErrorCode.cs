@@ -8,6 +8,7 @@ public enum SettingsErrorCode
     InvalidBackend,
     ModelFileNotFound,
     InvalidAppearance,
+    InvalidExport,
 }
 
 public sealed class SettingsValidationException : Exception

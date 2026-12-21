@@ -540,7 +540,7 @@
   <data name="SettingsShowPosition" xml:space="preserve"><value>Показывать должность в первой колонке</value></data>
   <data name="SettingsHighlightWeekends" xml:space="preserve"><value>Подсвечивать выходные дни</value></data>
   <data name="SettingsAppearanceReset" xml:space="preserve"><value>Сбросить к теме</value></data>
-  <data name="SettingsErrorInvalidAppearance" xml:space="preserve"><value>Некорректные настройки оформления: проверьте цвета (#RRGGBB) и допустимые размеры.</value></data>
+  <data name="SettingsErrorInvalidAppearance" xml:space="preserve"><value>Некорректные настройки оформления: проверьте цвета (#RRGGBB), допустимые размеры и параметры отображения смены.</value></data>
   <data name="ButtonDescription" xml:space="preserve"><value>Описание графика…</value></data>
   <data name="DescriptionTitle" xml:space="preserve"><value>Полное описание графика</value></data>
   <data name="DescriptionIntro" xml:space="preserve"><value>Фактическая сводка формируется приложением без ИИ. Модель может составить по ней связный текст на выбранном языке; при недоступности модели сводку можно скопировать или сохранить.</value></data>
@@ -1136,6 +1136,91 @@
   <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Пожелание {0} ({1}): дата {2} вне месяца {3}. Выберите дату внутри месяца.</value></data>
   <data name="AiErrorGenerationFailed" xml:space="preserve"><value>Модель вернула неполный или некорректный ответ. Повторите попытку или сократите текст.</value></data>
   <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Нет данных</value></data>
+  <data name="ButtonExport" xml:space="preserve"><value>Экспорт графика…</value></data>
+  <data name="ExportWindowTitle" xml:space="preserve"><value>Экспорт графика</value></data>
+  <data name="ExportIntro" xml:space="preserve"><value>Экспортируется текущая выбранная версия графика. Выберите формат и параметры.</value></data>
+  <data name="ExportTargetFormat" xml:space="preserve"><value>{0}, версия {1} ({2})</value></data>
+  <data name="ExportSectionFormat" xml:space="preserve"><value>Формат</value></data>
+  <data name="ExportFormatXlsx" xml:space="preserve"><value>Книга Excel (.xlsx)</value></data>
+  <data name="ExportFormatXlsxHint" xml:space="preserve"><value>Готовая к печати книга с сеткой графика и отдельными листами.</value></data>
+  <data name="ExportFormatPng" xml:space="preserve"><value>Изображение (.png)</value></data>
+  <data name="ExportFormatPngHint" xml:space="preserve"><value>Одно готовое к печати изображение месяца с шапкой «месяц и год».</value></data>
+  <data name="ExportSectionOptions" xml:space="preserve"><value>Параметры экспорта</value></data>
+  <data name="ExportLanguageLabel" xml:space="preserve"><value>Язык текста</value></data>
+  <data name="ExportPaperSizeLabel" xml:space="preserve"><value>Размер бумаги</value></data>
+  <data name="ExportExcelSheetsLabel" xml:space="preserve"><value>Дополнительные листы</value></data>
+  <data name="ExportSheetLegendOption" xml:space="preserve"><value>Легенда</value></data>
+  <data name="ExportSheetTotalsOption" xml:space="preserve"><value>Итоги по сотрудникам</value></data>
+  <data name="ExportSheetConflictsOption" xml:space="preserve"><value>Конфликты и предупреждения</value></data>
+  <data name="ExportExcelHint" xml:space="preserve"><value>Альбомная ориентация, минимальные поля, вписать в одну страницу по ширине; шапка и колонка сотрудников повторяются на каждой странице печати.</value></data>
+  <data name="ExportPngHint" xml:space="preserve"><value>Одно изображение A4/A3 альбомной ориентации, 300 DPI, обрезанное по высоте графика с минимальными полями. Светлый фон страницы, только сетка графика и шапка «месяц и год».</value></data>
+  <data name="ExportPngSmallWarning" xml:space="preserve"><value>График может плохо читаться при печати одним изображением. Для многостраничной печати используйте экспорт в Excel.</value></data>
+  <data name="ExportSectionColors" xml:space="preserve"><value>Цвета графика</value></data>
+  <data name="ExportColorsHint" xml:space="preserve"><value>По умолчанию используются цвета светлой темы. Цвета применяются к Excel и PNG; оформление страницы остаётся светлым.</value></data>
+  <data name="ExportColorsCustomize" xml:space="preserve"><value>Настроить цвета…</value></data>
+  <data name="ExportColorsReset" xml:space="preserve"><value>Сбросить к светлой теме</value></data>
+  <data name="ExportButtonStart" xml:space="preserve"><value>Экспорт…</value></data>
+  <data name="ExportingStatus" xml:space="preserve"><value>Экспорт…</value></data>
+  <data name="ExportSuccessFormat" xml:space="preserve"><value>Файл сохранён: {0}</value></data>
+  <data name="ExportSuccessSettingsWarningFormat" xml:space="preserve"><value>Файл сохранён: {0}. Не удалось сохранить параметры экспорта, но файл создан успешно.</value></data>
+  <data name="ExportFailedFormat" xml:space="preserve"><value>Не удалось экспортировать файл: {0}</value></data>
+  <data name="ExportFileIoErrorFormat" xml:space="preserve"><value>Не удалось записать файл: {0}. Проверьте, что файл не открыт в другой программе, а папка доступна для записи.</value></data>
+  <data name="ExportFileDialogTitle" xml:space="preserve"><value>Экспорт графика</value></data>
+  <data name="ExportXlsxFileDialogFilter" xml:space="preserve"><value>Книга Excel (*.xlsx)|*.xlsx</value></data>
+  <data name="ExportPngFileDialogFilter" xml:space="preserve"><value>Изображение PNG (*.png)|*.png</value></data>
+  <data name="ExportDefaultFileNameFormat" xml:space="preserve"><value>График-{0}-{1:00}-v{2}</value></data>
+  <data name="ExportOpenFile" xml:space="preserve"><value>Открыть файл</value></data>
+  <data name="ExportShowInFolder" xml:space="preserve"><value>Показать в папке</value></data>
+  <data name="ExportOpenFailedFormat" xml:space="preserve"><value>Не удалось открыть: {0}</value></data>
+  <data name="SettingsErrorInvalidExport" xml:space="preserve"><value>Некорректные настройки экспорта: проверьте цвета (#RRGGBB) и параметры отображения смены.</value></data>
+  <data name="ExportColorsWindowTitle" xml:space="preserve"><value>Цвета графика для экспорта</value></data>
+  <data name="ExportColorsWindowIntro" xml:space="preserve"><value>Эти цвета используются только в экспортируемых графиках. По умолчанию они совпадают со светлой темой. Рамки ячеек вычисляются из фона и текста; цвет конфликта используется для рамки и знака предупреждения.</value></data>
+  <data name="ExportColorsResetToLight" xml:space="preserve"><value>Сбросить к светлой теме</value></data>
+  <data name="ExportSheetSchedule" xml:space="preserve"><value>График</value></data>
+  <data name="ExportSheetLegend" xml:space="preserve"><value>Легенда</value></data>
+  <data name="ExportSheetTotals" xml:space="preserve"><value>Итоги</value></data>
+  <data name="ExportSheetConflicts" xml:space="preserve"><value>Конфликты и предупреждения</value></data>
+  <data name="ExportEmployeeColumn" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="ExportLegendTitle" xml:space="preserve"><value>Легенда</value></data>
+  <data name="ExportLegendSampleColumn" xml:space="preserve"><value>Образец</value></data>
+  <data name="ExportLegendNameColumn" xml:space="preserve"><value>Статус</value></data>
+  <data name="ExportLegendDescriptionColumn" xml:space="preserve"><value>Описание</value></data>
+  <data name="ExportLegendNote" xml:space="preserve"><value>Рамки ячеек вычисляются из цвета фона и текста. Цвет конфликта отмечает ячейки с конфликтом и знак предупреждения. Пустые ячейки выходных используют фон выходного, если включено выделение выходных. Пометка следующего дня означает, что смена заканчивается на следующий день.</value></data>
+  <data name="ExportLegendWorkDescription" xml:space="preserve"><value>Время и/или длительность смены; пометка следующего дня означает, что смена заканчивается на следующий день.</value></data>
+  <data name="ExportLegendDayOffDescription" xml:space="preserve"><value>Явно указанный выходной.</value></data>
+  <data name="ExportLegendVacationDescription" xml:space="preserve"><value>День отпуска.</value></data>
+  <data name="ExportLegendSickLeaveDescription" xml:space="preserve"><value>День больничного.</value></data>
+  <data name="ExportLegendEmptyTitle" xml:space="preserve"><value>Нет назначения</value></data>
+  <data name="ExportLegendEmptyDescription" xml:space="preserve"><value>Ячейка без назначения; пустая ячейка отличается от явно указанного выходного.</value></data>
+  <data name="ExportLegendConflictTitle" xml:space="preserve"><value>Конфликт</value></data>
+  <data name="ExportLegendConflictDescription" xml:space="preserve"><value>Ячейка со знаком предупреждения; подробности на листе «Конфликты и предупреждения».</value></data>
+  <data name="ExportTotalsTitle" xml:space="preserve"><value>Итоги по сотрудникам</value></data>
+  <data name="ExportTotalsEmployeeColumn" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="ExportTotalsPositionColumn" xml:space="preserve"><value>Должность</value></data>
+  <data name="ExportTotalsWorkHoursColumn" xml:space="preserve"><value>Рабочие часы</value></data>
+  <data name="ExportTotalsShiftsColumn" xml:space="preserve"><value>Смен</value></data>
+  <data name="ExportTotalsNightHoursColumn" xml:space="preserve"><value>Ночные часы</value></data>
+  <data name="ExportTotalsTotalRow" xml:space="preserve"><value>Итого</value></data>
+  <data name="ExportConflictsTitle" xml:space="preserve"><value>Конфликты и предупреждения</value></data>
+  <data name="ExportConflictsSection" xml:space="preserve"><value>Конфликты</value></data>
+  <data name="ExportConflictEmployeeColumn" xml:space="preserve"><value>Сотрудник</value></data>
+  <data name="ExportConflictDateColumn" xml:space="preserve"><value>Дата</value></data>
+  <data name="ExportConflictDescriptionColumn" xml:space="preserve"><value>Описание</value></data>
+  <data name="ExportNoConflicts" xml:space="preserve"><value>Конфликтов нет</value></data>
+  <data name="ExportWarningsSection" xml:space="preserve"><value>Предупреждения</value></data>
+  <data name="ExportNoWarnings" xml:space="preserve"><value>Предупреждений нет</value></data>
+  <data name="ExportWarningDraft" xml:space="preserve"><value>Экспортируемая версия является черновиком и ещё не утверждена.</value></data>
+  <data name="ExportWarningArchived" xml:space="preserve"><value>Экспортируемая версия заменена и не является действующим графиком.</value></data>
+  <data name="ExportWarningRejected" xml:space="preserve"><value>Экспортируемая версия отклонена и не является действующим графиком.</value></data>
+  <data name="ExportWarningApprovedWithViolationsFormat" xml:space="preserve"><value>Действующая версия утверждена с нарушениями: {0}. Проверьте список конфликтов.</value></data>
+  <data name="ExportWarningContextStale" xml:space="preserve"><value>Источник контекста предыдущего периода изменился после расчёта; график требует перепроверки.</value></data>
+  <data name="ExportPageFooterFormat" xml:space="preserve"><value>Страница {0} из {1}</value></data>
+  <data name="SettingsShiftDisplayHint" xml:space="preserve"><value>Выберите хотя бы один вариант: время, длительность или оба.</value></data>
+  <data name="SettingsShowShiftTime" xml:space="preserve"><value>Показывать время смены</value></data>
+  <data name="SettingsShowShiftDuration" xml:space="preserve"><value>Показывать длительность смены</value></data>
+  <data name="ExportShiftDisplayLabel" xml:space="preserve"><value>Отображение смены</value></data>
+  <data name="ExportShowShiftTimeOption" xml:space="preserve"><value>Время смены</value></data>
+  <data name="ExportShowShiftDurationOption" xml:space="preserve"><value>Длительность смены</value></data>
   <data name="SettingsMenuMoreToolTip" xml:space="preserve"><value>Дополнительные действия</value></data>
   <data name="SettingsMenuImport" xml:space="preserve"><value>Импорт настроек...</value></data>
   <data name="SettingsMenuExport" xml:space="preserve"><value>Экспорт настроек...</value></data>

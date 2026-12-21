@@ -437,10 +437,18 @@
                                 Margin="0,16,0,14"
                                 Background="{DynamicResource BorderBrush}" />
 
-                        <CheckBox Margin="0,0,0,8"
+                        <CheckBox Margin="0,0,0,0"
+                                  Content="{loc:Loc SettingsShowShiftTime}"
+                                  IsChecked="{Binding ShowShiftTime}" />
+                        <CheckBox Margin="0,8,0,0"
+                                  Content="{loc:Loc SettingsShowShiftDuration}"
+                                  IsChecked="{Binding ShowShiftDuration}" />
+                        <CheckBox Margin="0,8,0,0"
                                   Content="{loc:Loc SettingsShowPosition}"
                                   IsChecked="{Binding ShowPosition}" />
-                        <CheckBox Content="{loc:Loc SettingsHighlightWeekends}" IsChecked="{Binding HighlightWeekends}" />
+                        <CheckBox Margin="0,8,0,0"
+                                  Content="{loc:Loc SettingsHighlightWeekends}"
+                                  IsChecked="{Binding HighlightWeekends}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

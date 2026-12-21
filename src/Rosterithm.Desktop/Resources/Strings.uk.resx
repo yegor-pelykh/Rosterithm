@@ -540,7 +540,7 @@
   <data name="SettingsShowPosition" xml:space="preserve"><value>Показувати посаду в першому стовпці</value></data>
   <data name="SettingsHighlightWeekends" xml:space="preserve"><value>Підсвічувати вихідні дні</value></data>
   <data name="SettingsAppearanceReset" xml:space="preserve"><value>Скинути до теми</value></data>
-  <data name="SettingsErrorInvalidAppearance" xml:space="preserve"><value>Некоректні налаштування оформлення: перевірте кольори (#RRGGBB) і припустимі розміри.</value></data>
+  <data name="SettingsErrorInvalidAppearance" xml:space="preserve"><value>Некоректні налаштування оформлення: перевірте кольори (#RRGGBB), припустимі розміри та параметри відображення зміни.</value></data>
   <data name="ButtonDescription" xml:space="preserve"><value>Опис графіка…</value></data>
   <data name="DescriptionTitle" xml:space="preserve"><value>Повний опис графіка</value></data>
   <data name="DescriptionIntro" xml:space="preserve"><value>Фактична зведення формується застосунком без ШІ. Модель може скласти за нею зв&apos;язний текст вибраною мовою; якщо модель недоступна, зведення можна скопіювати або зберегти.</value></data>
@@ -1136,6 +1136,91 @@
   <data name="PlanningErrorPreferenceDateOutsideFormat" xml:space="preserve"><value>Побажання {0} ({1}): дата {2} поза місяцем {3}. Виберіть дату в межах місяця.</value></data>
   <data name="AiErrorGenerationFailed" xml:space="preserve"><value>Модель повернула неповну або некоректну відповідь. Повторіть спробу або скоротіть текст.</value></data>
   <data name="DocumentInfoUnavailable" xml:space="preserve"><value>Немає даних</value></data>
+  <data name="ButtonExport" xml:space="preserve"><value>Експорт графіка…</value></data>
+  <data name="ExportWindowTitle" xml:space="preserve"><value>Експорт графіка</value></data>
+  <data name="ExportIntro" xml:space="preserve"><value>Експортується поточна вибрана версія графіка. Виберіть формат і параметри.</value></data>
+  <data name="ExportTargetFormat" xml:space="preserve"><value>{0}, версія {1} ({2})</value></data>
+  <data name="ExportSectionFormat" xml:space="preserve"><value>Формат</value></data>
+  <data name="ExportFormatXlsx" xml:space="preserve"><value>Книга Excel (.xlsx)</value></data>
+  <data name="ExportFormatXlsxHint" xml:space="preserve"><value>Готова до друку книга з сіткою графіка та окремими аркушами.</value></data>
+  <data name="ExportFormatPng" xml:space="preserve"><value>Зображення (.png)</value></data>
+  <data name="ExportFormatPngHint" xml:space="preserve"><value>Одне готове до друку зображення місяця із заголовком «місяць і рік».</value></data>
+  <data name="ExportSectionOptions" xml:space="preserve"><value>Параметри експорту</value></data>
+  <data name="ExportLanguageLabel" xml:space="preserve"><value>Мова тексту</value></data>
+  <data name="ExportPaperSizeLabel" xml:space="preserve"><value>Розмір паперу</value></data>
+  <data name="ExportExcelSheetsLabel" xml:space="preserve"><value>Додаткові аркуші</value></data>
+  <data name="ExportSheetLegendOption" xml:space="preserve"><value>Легенда</value></data>
+  <data name="ExportSheetTotalsOption" xml:space="preserve"><value>Підсумки за працівниками</value></data>
+  <data name="ExportSheetConflictsOption" xml:space="preserve"><value>Конфлікти та попередження</value></data>
+  <data name="ExportExcelHint" xml:space="preserve"><value>Альбомна орієнтація, мінімальні поля, вписати в одну сторінку по ширині; заголовок і стовпець працівників повторюються на кожній сторінці друку.</value></data>
+  <data name="ExportPngHint" xml:space="preserve"><value>Одне зображення A4/A3 альбомної орієнтації, 300 DPI, обрізане по висоті графіка з мінімальними полями. Світлий фон сторінки, лише сітка графіка та заголовок «місяць і рік».</value></data>
+  <data name="ExportPngSmallWarning" xml:space="preserve"><value>Графік може погано читатися під час друку одним зображенням. Для багатосторінкового друку використовуйте експорт в Excel.</value></data>
+  <data name="ExportSectionColors" xml:space="preserve"><value>Кольори графіка</value></data>
+  <data name="ExportColorsHint" xml:space="preserve"><value>За замовчуванням використовуються кольори світлої теми. Кольори застосовуються до Excel і PNG; оформлення сторінки залишається світлим.</value></data>
+  <data name="ExportColorsCustomize" xml:space="preserve"><value>Налаштувати кольори…</value></data>
+  <data name="ExportColorsReset" xml:space="preserve"><value>Скинути до світлої теми</value></data>
+  <data name="ExportButtonStart" xml:space="preserve"><value>Експорт…</value></data>
+  <data name="ExportingStatus" xml:space="preserve"><value>Експорт…</value></data>
+  <data name="ExportSuccessFormat" xml:space="preserve"><value>Файл збережено: {0}</value></data>
+  <data name="ExportSuccessSettingsWarningFormat" xml:space="preserve"><value>Файл збережено: {0}. Не вдалося зберегти параметри експорту, але файл створено успішно.</value></data>
+  <data name="ExportFailedFormat" xml:space="preserve"><value>Не вдалося експортувати файл: {0}</value></data>
+  <data name="ExportFileIoErrorFormat" xml:space="preserve"><value>Не вдалося записати файл: {0}. Перевірте, що файл не відкрито в іншій програмі, а папка доступна для запису.</value></data>
+  <data name="ExportFileDialogTitle" xml:space="preserve"><value>Експорт графіка</value></data>
+  <data name="ExportXlsxFileDialogFilter" xml:space="preserve"><value>Книга Excel (*.xlsx)|*.xlsx</value></data>
+  <data name="ExportPngFileDialogFilter" xml:space="preserve"><value>Зображення PNG (*.png)|*.png</value></data>
+  <data name="ExportDefaultFileNameFormat" xml:space="preserve"><value>Графік-{0}-{1:00}-v{2}</value></data>
+  <data name="ExportOpenFile" xml:space="preserve"><value>Відкрити файл</value></data>
+  <data name="ExportShowInFolder" xml:space="preserve"><value>Показати в папці</value></data>
+  <data name="ExportOpenFailedFormat" xml:space="preserve"><value>Не вдалося відкрити: {0}</value></data>
+  <data name="SettingsErrorInvalidExport" xml:space="preserve"><value>Некоректні налаштування експорту: перевірте кольори (#RRGGBB) і параметри відображення зміни.</value></data>
+  <data name="ExportColorsWindowTitle" xml:space="preserve"><value>Кольори графіка для експорту</value></data>
+  <data name="ExportColorsWindowIntro" xml:space="preserve"><value>Ці кольори використовуються лише в експортованих графіках. За замовчуванням вони збігаються зі світлою темою. Рамки клітинок обчислюються з фону й тексту; колір конфлікту використовується для рамки та знака попередження.</value></data>
+  <data name="ExportColorsResetToLight" xml:space="preserve"><value>Скинути до світлої теми</value></data>
+  <data name="ExportSheetSchedule" xml:space="preserve"><value>Графік</value></data>
+  <data name="ExportSheetLegend" xml:space="preserve"><value>Легенда</value></data>
+  <data name="ExportSheetTotals" xml:space="preserve"><value>Підсумки</value></data>
+  <data name="ExportSheetConflicts" xml:space="preserve"><value>Конфлікти та попередження</value></data>
+  <data name="ExportEmployeeColumn" xml:space="preserve"><value>Працівник</value></data>
+  <data name="ExportLegendTitle" xml:space="preserve"><value>Легенда</value></data>
+  <data name="ExportLegendSampleColumn" xml:space="preserve"><value>Зразок</value></data>
+  <data name="ExportLegendNameColumn" xml:space="preserve"><value>Статус</value></data>
+  <data name="ExportLegendDescriptionColumn" xml:space="preserve"><value>Опис</value></data>
+  <data name="ExportLegendNote" xml:space="preserve"><value>Рамки клітинок обчислюються з кольору фону й тексту. Колір конфлікту позначає клітинки з конфліктом і знак попередження. Порожні клітинки вихідних використовують фон вихідного, якщо увімкнено виділення вихідних. Позначка наступного дня означає, що зміна закінчується наступного дня.</value></data>
+  <data name="ExportLegendWorkDescription" xml:space="preserve"><value>Час і/або тривалість зміни; позначка наступного дня означає, що зміна закінчується наступного дня.</value></data>
+  <data name="ExportLegendDayOffDescription" xml:space="preserve"><value>Явно вказаний вихідний.</value></data>
+  <data name="ExportLegendVacationDescription" xml:space="preserve"><value>День відпустки.</value></data>
+  <data name="ExportLegendSickLeaveDescription" xml:space="preserve"><value>День лікарняного.</value></data>
+  <data name="ExportLegendEmptyTitle" xml:space="preserve"><value>Немає призначення</value></data>
+  <data name="ExportLegendEmptyDescription" xml:space="preserve"><value>Клітинка без призначення; порожня клітинка відрізняється від явно вказаного вихідного.</value></data>
+  <data name="ExportLegendConflictTitle" xml:space="preserve"><value>Конфлікт</value></data>
+  <data name="ExportLegendConflictDescription" xml:space="preserve"><value>Клітинка зі знаком попередження; подробиці на аркуші «Конфлікти та попередження».</value></data>
+  <data name="ExportTotalsTitle" xml:space="preserve"><value>Підсумки за працівниками</value></data>
+  <data name="ExportTotalsEmployeeColumn" xml:space="preserve"><value>Працівник</value></data>
+  <data name="ExportTotalsPositionColumn" xml:space="preserve"><value>Посада</value></data>
+  <data name="ExportTotalsWorkHoursColumn" xml:space="preserve"><value>Робочі години</value></data>
+  <data name="ExportTotalsShiftsColumn" xml:space="preserve"><value>Змін</value></data>
+  <data name="ExportTotalsNightHoursColumn" xml:space="preserve"><value>Нічні години</value></data>
+  <data name="ExportTotalsTotalRow" xml:space="preserve"><value>Разом</value></data>
+  <data name="ExportConflictsTitle" xml:space="preserve"><value>Конфлікти та попередження</value></data>
+  <data name="ExportConflictsSection" xml:space="preserve"><value>Конфлікти</value></data>
+  <data name="ExportConflictEmployeeColumn" xml:space="preserve"><value>Працівник</value></data>
+  <data name="ExportConflictDateColumn" xml:space="preserve"><value>Дата</value></data>
+  <data name="ExportConflictDescriptionColumn" xml:space="preserve"><value>Опис</value></data>
+  <data name="ExportNoConflicts" xml:space="preserve"><value>Конфліктів немає</value></data>
+  <data name="ExportWarningsSection" xml:space="preserve"><value>Попередження</value></data>
+  <data name="ExportNoWarnings" xml:space="preserve"><value>Попереджень немає</value></data>
+  <data name="ExportWarningDraft" xml:space="preserve"><value>Експортована версія є чернеткою й ще не затверджена.</value></data>
+  <data name="ExportWarningArchived" xml:space="preserve"><value>Експортована версія замінена й не є чинним графіком.</value></data>
+  <data name="ExportWarningRejected" xml:space="preserve"><value>Експортована версія відхилена й не є чинним графіком.</value></data>
+  <data name="ExportWarningApprovedWithViolationsFormat" xml:space="preserve"><value>Чинна версія затверджена з порушеннями: {0}. Перевірте список конфліктів.</value></data>
+  <data name="ExportWarningContextStale" xml:space="preserve"><value>Джерело контексту попереднього періоду змінилося після розрахунку; графік потребує перевірки.</value></data>
+  <data name="ExportPageFooterFormat" xml:space="preserve"><value>Сторінка {0} з {1}</value></data>
+  <data name="SettingsShiftDisplayHint" xml:space="preserve"><value>Виберіть принаймні один варіант: час, тривалість або обидва.</value></data>
+  <data name="SettingsShowShiftTime" xml:space="preserve"><value>Показувати час зміни</value></data>
+  <data name="SettingsShowShiftDuration" xml:space="preserve"><value>Показувати тривалість зміни</value></data>
+  <data name="ExportShiftDisplayLabel" xml:space="preserve"><value>Відображення зміни</value></data>
+  <data name="ExportShowShiftTimeOption" xml:space="preserve"><value>Час зміни</value></data>
+  <data name="ExportShowShiftDurationOption" xml:space="preserve"><value>Тривалість зміни</value></data>
   <data name="SettingsMenuMoreToolTip" xml:space="preserve"><value>Додаткові дії</value></data>
   <data name="SettingsMenuImport" xml:space="preserve"><value>Імпорт налаштувань...</value></data>
   <data name="SettingsMenuExport" xml:space="preserve"><value>Експорт налаштувань...</value></data>

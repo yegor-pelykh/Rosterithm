@@ -188,6 +188,8 @@ public sealed class DayCellViewModel
         ScheduleAssignment? assignment,
         IReadOnlyList<ScheduleConflict> conflicts,
         LocalizationService localization,
+        bool showShiftTime,
+        bool showShiftDuration,
         bool isWeekend,
         SchedulePalette palette,
         double fontSize
@@ -217,8 +219,26 @@ public sealed class DayCellViewModel
                     var endMinute = ScheduleTimeRules.GetEndMinuteOfDay(start, duration);
                     var nextDay = ScheduleTimeRules.CrossesIntoNextDay(start, duration);
                     var range = $"{ScheduleFormatting.FormatTime(start)}-{ScheduleFormatting.FormatTime(endMinute)}";
-                    text = nextDay ? $"{range} {localization["CellNextDaySuffix"]}" : range;
-                    tooltip = $"{range} · {ScheduleFormatting.FormatDuration(duration, localization)}";
+                    var timeText = nextDay ? $"{range} {localization["CellNextDaySuffix"]}" : range;
+                    var durationText = ScheduleFormatting.FormatDuration(duration, localization);
+                    var lines = new List<string>(2);
+                    if (showShiftTime)
+                    {
+                        lines.Add(timeText);
+                    }
+
+                    if (showShiftDuration)
+                    {
+                        lines.Add(durationText);
+                    }
+
+                    if (lines.Count == 0)
+                    {
+                        lines.Add(timeText);
+                    }
+
+                    text = string.Join(Environment.NewLine, lines);
+                    tooltip = $"{range} · {durationText}";
                     if (nextDay)
                     {
                         var endDate = date.AddDays(endAbsolute / ScheduleTimeRules.MinutesPerDay);

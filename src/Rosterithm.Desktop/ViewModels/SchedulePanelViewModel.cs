@@ -152,6 +152,8 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
 
     public bool ShowDescriptionButton => HasVersion;
 
+    public bool ShowExportButton => HasVersion;
+
     public bool ShowCancelCalculationButton => IsCalculating;
 
     public bool IsApprovePrimary => IsDraft && !_isBusy;
@@ -737,6 +739,18 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
                 view.VersionNumber
             )
         );
+    }
+
+    [RelayCommand(CanExecute = nameof(CanShowExport))]
+    private void ShowExport()
+    {
+        var view = _view;
+        if (view is null)
+        {
+            return;
+        }
+
+        _scheduleDialogs.ShowScheduleExport(new ScheduleExportDialogContext(view, _themeService.CurrentAppearance));
     }
 
     [RelayCommand(CanExecute = nameof(CanShowVersionCompare))]
@@ -1446,6 +1460,8 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
                             assignment,
                             cellConflicts ?? [],
                             _localization,
+                            _themeService.CurrentAppearance.ShowShiftTime,
+                            _themeService.CurrentAppearance.ShowShiftDuration,
                             date.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday,
                             _palette,
                             _themeService.CurrentAppearance.CellFontSize
@@ -1567,6 +1583,7 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
         OnPropertyChanged(nameof(ShowReportButton));
         OnPropertyChanged(nameof(ShowCompareButton));
         OnPropertyChanged(nameof(ShowDescriptionButton));
+        OnPropertyChanged(nameof(ShowExportButton));
         OnPropertyChanged(nameof(ShowCancelCalculationButton));
         OnPropertyChanged(nameof(IsApprovePrimary));
         OnPropertyChanged(nameof(IsRestorePrimary));
@@ -1616,6 +1633,7 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
         ShowReportCommand.NotifyCanExecuteChanged();
         ShowVersionCompareCommand.NotifyCanExecuteChanged();
         ShowDescriptionCommand.NotifyCanExecuteChanged();
+        ShowExportCommand.NotifyCanExecuteChanged();
     }
 
     private bool CanManageEmployees() => !_isBusy;
@@ -1648,6 +1666,8 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
     private bool CanShowVersionCompare() => !_isBusy && SelectedPeriod is { Versions.Count: > 1 };
 
     private bool CanShowDescription() => !_isBusy && _view is not null && _workspace.HasDocument;
+
+    private bool CanShowExport() => !_isBusy && _view is not null && _workspace.HasDocument;
 
     private bool CanCreateNewEditionCommand() =>
         !_isBusy

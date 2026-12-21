@@ -1,5 +1,6 @@
 using Rosterithm.Application.AI;
 using Rosterithm.Application.Scheduling;
+using Rosterithm.Application.Settings;
 using Rosterithm.Domain.Employees;
 using Rosterithm.Domain.Planning;
 using Rosterithm.Domain.Scheduling;
@@ -66,6 +67,8 @@ public sealed record ScheduleDescriptionDialogContext(
     int VersionNumber
 );
 
+public sealed record ScheduleExportDialogContext(ScheduleVersionView View, AppearanceSettings Appearance);
+
 public enum CalculationResultFollowUp
 {
     Close,
@@ -99,6 +102,10 @@ public interface IScheduleDialogService
     void ShowVersionCompare(VersionCompareContext context);
 
     void ShowScheduleDescription(ScheduleDescriptionDialogContext context);
+
+    void ShowScheduleExport(ScheduleExportDialogContext context);
+
+    ExportPalette? ShowScheduleExportColors(ExportPalette palette);
 
     CalculationResultFollowUp ShowCalculationResult(CalculationResultDialogContext context);
 }

@@ -8,6 +8,8 @@ public interface IFileDialogService
 
     string? ShowOpenModelFile();
 
+    string? ShowSaveExportFile(string title, string filter, string defaultExtension, string suggestedFileName);
+
     string? ShowOpenSettingsFile(string title, string filter);
 
     string? ShowSaveSettingsFile(string title, string filter, string defaultExtension, string suggestedFileName);
