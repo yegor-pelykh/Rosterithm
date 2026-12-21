@@ -1,4 +1,4 @@
-<Window x:Class="Rosterithm.Desktop.Views.AiCommandWindow"
+﻿<Window x:Class="Rosterithm.Desktop.Views.AiCommandWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
@@ -196,6 +196,8 @@
                                            Text="{loc:Loc AiUnsupportedActionHint}" />
                             </StackPanel>
                         </Border>
+
+                        <views:AiDiagnosisPanel DataContext="{Binding Diagnosis}" />
                     </StackPanel>
 
                     <Border Style="{StaticResource CardBorderStyle}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
@@ -247,14 +249,11 @@
                                            Text="{Binding ReportDetails}"
                                            TextWrapping="Wrap" />
                             </Expander>
-                            <Button Margin="0,12,0,0"
-                                    HorizontalAlignment="Left"
-                                    Command="{Binding OpenFailureAnalysisCommand}"
-                                    Content="{loc:Loc FailureAnalysisOpenButton}"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Visibility="{Binding ShowFailureAnalysis, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
                     </Border>
+                    <StackPanel Visibility="{Binding IsDone, Converter={StaticResource BoolToVis}}">
+                        <views:AiDiagnosisPanel DataContext="{Binding Diagnosis}" />
+                    </StackPanel>
                 </StackPanel>
             </ScrollViewer>
 
@@ -364,7 +363,12 @@
                     Command="{Binding BackToTextCommand}"
                     Content="{loc:Loc AiButtonBackToText}"
                     Style="{StaticResource SecondaryButtonStyle}"
-                    Visibility="{Binding IsReview, Converter={StaticResource BoolToVis}}" />
+                    Visibility="{Binding ShowBackSecondary, Converter={StaticResource BoolToVis}}" />
+            <Button MinWidth="150"
+                    Command="{Binding BackToTextCommand}"
+                    Content="{loc:Loc AiButtonEditText}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Visibility="{Binding ShowEditTextPrimary, Converter={StaticResource BoolToVis}}" />
             <Button Margin="{StaticResource ButtonGap}"
                     Command="{Binding ApplyAssignmentsCommand}"
                     Content="{loc:Loc AiCommandApplyAssignments}"

@@ -784,7 +784,10 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
         }
 
         var report = view.CalculationReport;
-        if (report.Status is OptimizationStatus.Optimal or OptimizationStatus.Feasible)
+        if (
+            report.Status is OptimizationStatus.Optimal or OptimizationStatus.Feasible
+            && !ScheduleReportFormatter.ShouldOfferAiDiagnosis(report)
+        )
         {
             _dialogs.ShowInformation(
                 _localization["CalculationReportTitle"],
@@ -1154,7 +1157,13 @@ public sealed partial class SchedulePanelViewModel : ObservableObject, IDisposab
             await dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.Background);
         }
 
-        if (calculationResult.Status is OptimizationStatus.Optimal or OptimizationStatus.Feasible)
+        if (
+            calculationResult.Status is OptimizationStatus.Optimal or OptimizationStatus.Feasible
+            && !ScheduleReportFormatter.ShouldOfferAiDiagnosis(
+                calculationResult.Report,
+                calculationResult.VerificationFindings
+            )
+        )
         {
             _dialogs.ShowInformation(
                 _localization["CalculationReportTitle"],

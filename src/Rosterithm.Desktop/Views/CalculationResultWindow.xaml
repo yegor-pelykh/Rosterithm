@@ -1,4 +1,4 @@
-<Window x:Class="Rosterithm.Desktop.Views.CalculationResultWindow"
+﻿<Window x:Class="Rosterithm.Desktop.Views.CalculationResultWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
@@ -30,100 +30,102 @@
                        Text="{Binding PeriodTitle}" />
         </StackPanel>
 
-        <Border Grid.Row="1"
-                Margin="{StaticResource FieldSpacing}"
-                Style="{StaticResource CardBorderStyle}">
-            <ScrollViewer Margin="{StaticResource CardPadding}"
-                          HorizontalScrollBarVisibility="Disabled"
-                          VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <views:ResultStatusIcon Grid.Column="0"
-                                                Margin="0,0,12,0"
-                                                VerticalAlignment="Top"
-                                                Status="{Binding Status}" />
-                        <StackPanel Grid.Column="1">
-                            <TextBlock Style="{StaticResource SectionTitleStyle}"
-                                       Text="{Binding StatusText}"
-                                       TextWrapping="Wrap" />
-                            <TextBlock Margin="0,6,0,0"
-                                       Style="{StaticResource HintTextStyle}"
-                                       Text="{Binding TimeText}" />
-                        </StackPanel>
-                    </Grid>
+        <ScrollViewer Grid.Row="1"
+                      Margin="{StaticResource FieldSpacing}"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Margin="{StaticResource CardPadding}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <views:ResultStatusIcon Grid.Column="0"
+                                                    Margin="0,0,12,0"
+                                                    VerticalAlignment="Top"
+                                                    Status="{Binding Status}" />
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Style="{StaticResource SectionTitleStyle}"
+                                           Text="{Binding StatusText}"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Margin="0,6,0,0"
+                                           Style="{StaticResource HintTextStyle}"
+                                           Text="{Binding TimeText}" />
+                            </StackPanel>
+                        </Grid>
 
-                    <TextBlock Margin="0,12,0,0"
-                               FontWeight="SemiBold"
-                               Foreground="{DynamicResource ErrorBrush}"
-                               Text="{Binding VerificationSummaryText}"
-                               TextWrapping="Wrap"
-                               Visibility="{Binding HasVerificationFindings, Converter={StaticResource BoolToVis}}" />
-
-                    <StackPanel Margin="0,16,0,0" Visibility="{Binding ShowInfeasibleReasons, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc CalculationInfeasibleReasonsHeader}" />
-                        <ItemsControl Margin="0,8,0,0"
-                                      ItemsSource="{Binding Reasons}"
-                                      Visibility="{Binding HasReasons, Converter={StaticResource BoolToVis}}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Margin="0,0,0,8"
-                                            Padding="12"
-                                            Background="{DynamicResource PanelBrush}"
-                                            BorderBrush="{DynamicResource BorderBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="6">
-                                        <StackPanel>
-                                            <TextBlock LineHeight="19"
-                                                       Text="{Binding Text}"
-                                                       TextWrapping="Wrap" />
-                                            <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Details}">
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock Margin="0,2,0,0"
-                                                                   FontSize="{StaticResource FontSizeCaption}"
-                                                                   Foreground="{DynamicResource SecondaryTextBrush}"
-                                                                   LineHeight="18"
-                                                                   TextWrapping="Wrap">
-                                                            <Run Text="- " />
-                                                            <Run Text="{Binding Mode=OneWay}" />
-                                                        </TextBlock>
-                                                    </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-                                        </StackPanel>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <TextBlock LineHeight="19"
-                                   Text="{Binding UnknownReasonText}"
+                        <TextBlock Margin="0,12,0,0"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource ErrorBrush}"
+                                   Text="{Binding VerificationSummaryText}"
                                    TextWrapping="Wrap"
-                                   Visibility="{Binding ShowUnknownReason, Converter={StaticResource BoolToVis}}" />
+                                   Visibility="{Binding HasVerificationFindings, Converter={StaticResource BoolToVis}}" />
+
+                        <TextBlock Margin="0,16,0,0"
+                                   LineHeight="20"
+                                   Text="{Binding SummaryText}"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding HasSummaryText, Converter={StaticResource BoolToVis}}" />
+
+                        <StackPanel Margin="0,16,0,0" Visibility="{Binding ShowInfeasibleReasons, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc CalculationInfeasibleReasonsHeader}" />
+                            <ItemsControl Margin="0,8,0,0"
+                                          ItemsSource="{Binding Reasons}"
+                                          Visibility="{Binding HasReasons, Converter={StaticResource BoolToVis}}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,8"
+                                                Padding="12"
+                                                Background="{DynamicResource PanelBrush}"
+                                                BorderBrush="{DynamicResource BorderBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="6">
+                                            <StackPanel>
+                                                <TextBlock LineHeight="19"
+                                                           Text="{Binding Text}"
+                                                           TextWrapping="Wrap" />
+                                                <ItemsControl Margin="0,6,0,0" ItemsSource="{Binding Details}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Margin="0,2,0,0"
+                                                                       FontSize="{StaticResource FontSizeCaption}"
+                                                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                       LineHeight="18"
+                                                                       TextWrapping="Wrap">
+                                                                <Run Text="- " />
+                                                                <Run Text="{Binding Mode=OneWay}" />
+                                                            </TextBlock>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock LineHeight="19"
+                                       Text="{Binding UnknownReasonText}"
+                                       TextWrapping="Wrap"
+                                       Visibility="{Binding ShowUnknownReason, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+
+                        <Expander Margin="0,16,0,0"
+                                  Header="{loc:Loc CalculationTechnicalDetailsHeader}"
+                                  Style="{StaticResource DetailsExpanderStyle}"
+                                  Visibility="{Binding HasTechnicalDetails, Converter={StaticResource BoolToVis}}">
+                            <TextBlock FontSize="{StaticResource FontSizeCaption}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       LineHeight="18"
+                                       Text="{Binding TechnicalDetailsText}"
+                                       TextWrapping="Wrap" />
+                        </Expander>
                     </StackPanel>
-
-                    <Border Height="1"
-                            Margin="0,16,0,0"
-                            Background="{DynamicResource BorderBrush}" />
-
-                    <views:FailureAnalysisPanel Margin="0,16,0,0" DataContext="{Binding Analysis}" />
-
-                    <Expander Margin="0,16,0,0"
-                              Header="{loc:Loc CalculationTechnicalDetailsHeader}"
-                              Style="{StaticResource DetailsExpanderStyle}"
-                              Visibility="{Binding HasTechnicalDetails, Converter={StaticResource BoolToVis}}">
-                        <TextBlock FontSize="{StaticResource FontSizeCaption}"
-                                   Foreground="{DynamicResource SecondaryTextBrush}"
-                                   LineHeight="18"
-                                   Text="{Binding TechnicalDetailsText}"
-                                   TextWrapping="Wrap" />
-                    </Expander>
-                </StackPanel>
-            </ScrollViewer>
-        </Border>
+                </Border>
+                <views:AiDiagnosisPanel DataContext="{Binding Diagnosis}" />
+            </StackPanel>
+        </ScrollViewer>
 
         <Grid Grid.Row="2" Margin="{StaticResource FooterSpacing}">
             <Grid.ColumnDefinitions>

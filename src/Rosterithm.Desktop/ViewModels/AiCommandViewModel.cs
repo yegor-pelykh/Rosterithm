@@ -23,7 +23,6 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
     private readonly IInferenceEngine _engine;
     private readonly ISettingsDialogService _settingsDialog;
     private readonly IUserDialogService _dialogs;
-    private readonly IScheduleDialogService _scheduleDialogs;
     private readonly LocalizationService _localization;
 
     private ScheduleVersionView? _sourceView;
@@ -82,11 +81,11 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         Guid periodId,
         Guid versionId,
         AiScheduleCommandService commandService,
+        ScheduleDiagnosisService diagnosisService,
         DocumentWorkspace workspace,
         IInferenceEngine engine,
         ISettingsDialogService settingsDialog,
         IUserDialogService dialogs,
-        IScheduleDialogService scheduleDialogs,
         LocalizationService localization
     )
     {
@@ -98,14 +97,16 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         _engine = engine;
         _settingsDialog = settingsDialog;
         _dialogs = dialogs;
-        _scheduleDialogs = scheduleDialogs;
         _localization = localization;
         _modelStatusText = AiFormatter.ModelStatusText(_engine.Status, _localization);
+        Diagnosis = new AiDiagnosisViewModel(diagnosisService, engine, settingsDialog, localization);
         _engine.StatusChanged += OnEngineStatusChanged;
         _localization.PropertyChanged += OnLocalizationChanged;
     }
 
     public event EventHandler<AiCommandApplyOutcome?>? CloseRequested;
+
+    public AiDiagnosisViewModel Diagnosis { get; }
 
     public ObservableCollection<AiClarificationItem> Clarifications { get; } = [];
 
@@ -172,17 +173,23 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         _result?.CanApply == true
         && (HasAssignmentAction ? 1 : 0) + (HasRulesAction ? 1 : 0) + (HasRegenerationAction ? 1 : 0) > 1;
 
-    public bool ShowApplyAssignments => HasAssignmentAction;
+    public bool HasBlockingReview => IsReview && (HasClarifications || HasUnsupported);
 
-    public bool ShowApplyRules => HasRulesAction;
+    public bool ShowBackSecondary => IsReview && !HasBlockingReview;
 
-    public bool ShowRegenerationCommand => HasRegenerationAction;
+    public bool ShowEditTextPrimary => IsReview && HasBlockingReview;
 
-    public bool ShowAssignmentConsequence => HasAssignmentEdits;
+    public bool ShowApplyAssignments => HasAssignmentAction && !HasBlockingReview;
 
-    public bool ShowRulesConsequence => HasRulesAction;
+    public bool ShowApplyRules => HasRulesAction && !HasBlockingReview;
 
-    public bool ShowRegenerationConsequence => HasRegenerationAction;
+    public bool ShowRegenerationCommand => HasRegenerationAction && !HasBlockingReview;
+
+    public bool ShowAssignmentConsequence => HasAssignmentEdits && !HasBlockingReview;
+
+    public bool ShowRulesConsequence => HasRulesAction && !HasBlockingReview;
+
+    public bool ShowRegenerationConsequence => HasRegenerationAction && !HasBlockingReview;
 
     private static bool HasCalculationChanges(AiCommandPlan plan) =>
         plan.RulesChanged || plan.Regenerate || plan.Area is not null;
@@ -222,11 +229,6 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         );
 
     public bool HasReportDetails => !string.IsNullOrEmpty(ReportDetails);
-
-    public bool ShowFailureAnalysis =>
-        IsDone
-        && Outcome is { Report: { } report, Request: not null }
-        && report.Status is OptimizationStatus.Infeasible or OptimizationStatus.Unknown or OptimizationStatus.Error;
 
     partial void OnReportDetailsChanged(string value)
     {
@@ -299,6 +301,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         _disposed = true;
         _engine.StatusChanged -= OnEngineStatusChanged;
         _localization.PropertyChanged -= OnLocalizationChanged;
+        Diagnosis.Dispose();
         try
         {
             _operationCts?.Cancel();
@@ -346,6 +349,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         _operationCts = cts;
         _closeRequested = false;
         Outcome = null;
+        Diagnosis.ClearContext();
         OperationMessage = _localization["AiStatusInterpreting"];
         SetStage(AiGenerationStage.Interpreting);
         try
@@ -359,6 +363,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
             ApplyResult(result);
             OperationMessage = _localization["AiStatusInterpretDone"];
             SetStage(AiGenerationStage.Review);
+            UpdateReviewDiagnosis();
         }
         catch (OperationCanceledException)
         {
@@ -382,6 +387,11 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
             if (ReferenceEquals(_operationCts, cts))
             {
                 _operationCts = null;
+            }
+
+            if (!_disposed)
+            {
+                RefreshModelStatus();
             }
 
             CompletePendingClose();
@@ -519,6 +529,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
     {
         if (!IsBusy)
         {
+            Diagnosis.ClearContext();
             SetStage(AiGenerationStage.Input);
         }
     }
@@ -531,28 +542,6 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
             CloseRequested?.Invoke(this, Outcome);
         }
     }
-
-    [RelayCommand(CanExecute = nameof(CanOpenFailureAnalysis))]
-    private void OpenFailureAnalysis()
-    {
-        if (!CanOpenFailureAnalysis() || Outcome is not { Report: { } report, Request: { } request })
-        {
-            return;
-        }
-
-        _scheduleDialogs.ShowCalculationResult(
-            new CalculationResultDialogContext(
-                report,
-                request,
-                Outcome.VerificationFindings,
-                AllowSettingsNavigation: false,
-                UserText: Outcome.SourceText,
-                SourceKind: FailureAnalysisSourceKind.TextCommand
-            )
-        );
-    }
-
-    private bool CanOpenFailureAnalysis() => ShowFailureAnalysis;
 
     private bool CanChooseOption() => !IsBusy;
 
@@ -634,6 +623,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         _operationCts = cts;
         _closeRequested = false;
         Outcome = null;
+        Diagnosis.ClearContext();
         OperationMessage = _localization["AiStatusGenerating"];
         SetStage(AiGenerationStage.Generating);
         try
@@ -646,6 +636,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
 
             Outcome = outcome;
             RefreshOutcomeText();
+            Diagnosis.SetContext(outcome.Request, outcome.Report, outcome.VerificationFindings);
             SetStage(AiGenerationStage.Done);
         }
         catch (OperationCanceledException)
@@ -663,6 +654,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         {
             if (!_disposed)
             {
+                Diagnosis.ClearContext();
                 OperationMessage = string.Empty;
                 SetStage(AiGenerationStage.Review);
                 _dialogs.ShowError(AiFormatter.DescribeError(ex, _localization));
@@ -673,6 +665,11 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
             if (ReferenceEquals(_operationCts, cts))
             {
                 _operationCts = null;
+            }
+
+            if (!_disposed)
+            {
+                RefreshModelStatus();
             }
 
             CompletePendingClose();
@@ -791,6 +788,43 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         HasUnsupported = Unsupported.Count > 0;
         HasClarifications = Clarifications.Count > 0;
         RaiseStageState();
+    }
+
+    private void UpdateReviewDiagnosis()
+    {
+        if (Stage != AiGenerationStage.Review)
+        {
+            return;
+        }
+
+        if (!HasBlockingReview || _sourceView is null)
+        {
+            Diagnosis.ClearContext();
+            return;
+        }
+
+        var view = _sourceView;
+        var request = new ScheduleOptimizationRequest(
+            view.Year,
+            view.Month,
+            view.Config,
+            view.Roster,
+            view.Assignments.Where(pair => pair.Value.Status != AssignmentStatus.Work)
+                .ToDictionary(pair => pair.Key, pair => pair.Value),
+            null,
+            view.Assignments,
+            ScheduleContext.Empty
+        );
+        Diagnosis.SetCommandHelpContext(
+            new CommandHelpContext(
+                (SourceText ?? string.Empty).Trim(),
+                SummaryText,
+                Clarifications.Select(item => item.Message).ToArray(),
+                Unsupported.ToArray(),
+                request,
+                ScheduleDescriptionService.NormalizeLanguage(_localization.Culture.TwoLetterISOLanguageName)
+            )
+        );
     }
 
     private AiFormatContext CreateFormatContext()
@@ -964,6 +998,7 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         ReportText = string.Empty;
         ReportDetails = string.Empty;
         ReportStatus = null;
+        Diagnosis.ClearContext();
         Unsupported.Clear();
         Clarifications.Clear();
         HasUnsupported = false;
@@ -1051,6 +1086,11 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
                     {
                         SetStage(stage);
                     }
+
+                    if (stage == AiGenerationStage.Review)
+                    {
+                        UpdateReviewDiagnosis();
+                    }
                 }
 
                 if (Outcome is not null)
@@ -1102,6 +1142,9 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(HasRulesAction));
         OnPropertyChanged(nameof(HasRegenerationAction));
         OnPropertyChanged(nameof(HasMultipleActions));
+        OnPropertyChanged(nameof(HasBlockingReview));
+        OnPropertyChanged(nameof(ShowBackSecondary));
+        OnPropertyChanged(nameof(ShowEditTextPrimary));
         OnPropertyChanged(nameof(ShowApplyAssignments));
         OnPropertyChanged(nameof(ShowApplyRules));
         OnPropertyChanged(nameof(ShowRegenerationCommand));
@@ -1115,7 +1158,6 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(ApplyBlockedReason));
         OnPropertyChanged(nameof(TextCounterText));
         OnPropertyChanged(nameof(HasNoSourceRoster));
-        OnPropertyChanged(nameof(ShowFailureAnalysis));
         InterpretCommand.NotifyCanExecuteChanged();
         ApplyAssignmentsCommand.NotifyCanExecuteChanged();
         ApplyRulesCommand.NotifyCanExecuteChanged();
@@ -1125,6 +1167,5 @@ public sealed partial class AiCommandViewModel : ObservableObject, IDisposable
         ChooseOptionCommand.NotifyCanExecuteChanged();
         BackToTextCommand.NotifyCanExecuteChanged();
         CloseCommand.NotifyCanExecuteChanged();
-        OpenFailureAnalysisCommand.NotifyCanExecuteChanged();
     }
 }

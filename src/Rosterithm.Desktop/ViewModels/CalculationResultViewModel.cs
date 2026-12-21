@@ -15,14 +15,14 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
     private readonly LocalizationService _localization;
     private readonly IReadOnlyList<VerificationFinding> _verificationFindings;
     private IReadOnlyList<CalculationReportReasonItem> _reasons;
+    private string _summaryText;
 
     private CalculationResultFollowUp _result = CalculationResultFollowUp.Close;
-    private bool _closeRequested;
     private bool _disposed;
 
     public CalculationResultViewModel(
         CalculationResultDialogContext context,
-        FailureAnalysisService analysisService,
+        ScheduleDiagnosisService diagnosisService,
         IInferenceEngine engine,
         ISettingsDialogService settingsDialog,
         LocalizationService localization
@@ -33,25 +33,15 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
         _verificationFindings = context.VerificationFindings ?? [];
         _localization = localization;
         _reasons = ScheduleReportFormatter.FormatFailureReasons(_report, _localization);
-        Analysis = new FailureAnalysisViewModel(
-            analysisService,
-            engine,
-            settingsDialog,
-            localization,
-            context.Request,
-            _report,
-            _verificationFindings,
-            context.UserText,
-            context.SourceKind
-        );
-
-        Analysis.PropertyChanged += OnAnalysisPropertyChanged;
+        _summaryText = BuildSummaryText();
+        Diagnosis = new AiDiagnosisViewModel(diagnosisService, engine, settingsDialog, localization);
+        Diagnosis.SetContext(context.Request, _report, _verificationFindings);
         _localization.PropertyChanged += OnLocalizationChanged;
     }
 
     public event EventHandler? CloseRequested;
 
-    public FailureAnalysisViewModel Analysis { get; }
+    public AiDiagnosisViewModel Diagnosis { get; }
 
     public OptimizationStatus Status => _report.Status;
 
@@ -77,6 +67,10 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
 
     public string UnknownReasonText => _localization["CalculationInfeasibleUnknownReason"];
 
+    public string SummaryText => _summaryText;
+
+    public bool HasSummaryText => !string.IsNullOrWhiteSpace(_summaryText);
+
     public string TechnicalDetailsText => ScheduleReportFormatter.FormatTechnicalDetails(_report, _localization);
 
     public bool HasTechnicalDetails => !string.IsNullOrWhiteSpace(TechnicalDetailsText);
@@ -85,23 +79,12 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
 
     public bool ShowSettingsHint => !AllowNavigation;
 
-    public bool IsAnalyzing => Analysis.IsAnalyzing;
-
-    public bool IsNotAnalyzing => !IsAnalyzing;
-
     public CalculationResultFollowUp Result => _result;
 
     public void RequestClose()
     {
         if (_disposed)
         {
-            return;
-        }
-
-        if (Analysis.IsAnalyzing)
-        {
-            _closeRequested = true;
-            Analysis.RequestCancel();
             return;
         }
 
@@ -116,9 +99,15 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
         }
 
         _disposed = true;
-        Analysis.PropertyChanged -= OnAnalysisPropertyChanged;
         _localization.PropertyChanged -= OnLocalizationChanged;
-        Analysis.Dispose();
+        Diagnosis.Dispose();
+    }
+
+    private string BuildSummaryText()
+    {
+        return _report.Status == OptimizationStatus.Infeasible
+            ? string.Empty
+            : ScheduleReportFormatter.FormatSummary(_report, _context.Request.Roster, _localization);
     }
 
     [RelayCommand]
@@ -142,29 +131,11 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
         RequestClose();
     }
 
-    private bool CanNavigate() => AllowNavigation && !Analysis.IsAnalyzing;
+    private bool CanNavigate() => AllowNavigation;
 
     private void Finish()
     {
         CloseRequested?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void OnAnalysisPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName != nameof(FailureAnalysisViewModel.IsAnalyzing))
-        {
-            return;
-        }
-
-        OnPropertyChanged(nameof(IsAnalyzing));
-        OnPropertyChanged(nameof(IsNotAnalyzing));
-        OpenPlanningSettingsCommand.NotifyCanExecuteChanged();
-        OpenPeriodSettingsCommand.NotifyCanExecuteChanged();
-        if (!Analysis.IsAnalyzing && _closeRequested)
-        {
-            _closeRequested = false;
-            Finish();
-        }
     }
 
     private void OnLocalizationChanged(object? sender, PropertyChangedEventArgs e)
@@ -175,6 +146,7 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
         }
 
         _reasons = ScheduleReportFormatter.FormatFailureReasons(_report, _localization);
+        _summaryText = BuildSummaryText();
         OnPropertyChanged(nameof(StatusText));
         OnPropertyChanged(nameof(TimeText));
         OnPropertyChanged(nameof(PeriodTitle));
@@ -183,6 +155,8 @@ public sealed partial class CalculationResultViewModel : ObservableObject, IDisp
         OnPropertyChanged(nameof(HasReasons));
         OnPropertyChanged(nameof(ShowUnknownReason));
         OnPropertyChanged(nameof(UnknownReasonText));
+        OnPropertyChanged(nameof(SummaryText));
+        OnPropertyChanged(nameof(HasSummaryText));
         OnPropertyChanged(nameof(TechnicalDetailsText));
         OnPropertyChanged(nameof(HasTechnicalDetails));
     }

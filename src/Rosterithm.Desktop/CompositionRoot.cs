@@ -40,8 +40,9 @@ public static class CompositionRoot
         services.AddSingleton<IScheduleDescriptionInterpreter, QwenScheduleInterpreter>();
         services.AddSingleton<IScheduleCommandInterpreter, QwenScheduleCommandInterpreter>();
         services.AddSingleton<IScheduleDescriptionWriter, QwenScheduleDescriptionWriter>();
-        services.AddSingleton<IFailureAnalysisWriter, QwenFailureAnalysisWriter>();
-        services.AddSingleton<FailureAnalysisService>();
+        services.AddSingleton<IScheduleDiagnosisInterpreter, QwenScheduleDiagnosisInterpreter>();
+        services.AddSingleton<IScheduleCommandHelpInterpreter, QwenScheduleCommandHelpInterpreter>();
+        services.AddSingleton<ScheduleDiagnosisService>();
         services.AddSingleton<AiScheduleGenerationService>();
         services.AddSingleton<AiScheduleCommandService>();
         services.AddSingleton<ScheduleDescriptionService>();

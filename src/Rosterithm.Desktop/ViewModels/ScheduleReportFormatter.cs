@@ -9,6 +9,26 @@ public sealed record CalculationReportReasonItem(string Text, IReadOnlyList<stri
 
 internal static class ScheduleReportFormatter
 {
+    public static bool ShouldOfferAiDiagnosis(
+        SolverReport report,
+        IReadOnlyList<VerificationFinding>? verificationFindings = null
+    )
+    {
+        if (report.Status == OptimizationStatus.Cancelled)
+        {
+            return false;
+        }
+
+        if (report.Status != OptimizationStatus.Optimal)
+        {
+            return true;
+        }
+
+        return report.HardViolationCount > 0
+            || report.SoftViolations.Count > 0
+            || (verificationFindings?.Count ?? 0) > 0;
+    }
+
     public static IReadOnlyList<CalculationReportReasonItem> FormatFailureReasons(
         SolverReport report,
         LocalizationService localization

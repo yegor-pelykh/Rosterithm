@@ -324,6 +324,11 @@
   <data name="AiTextCounterFormat" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="AiButtonInterpret" xml:space="preserve"><value>Check description</value></data>
   <data name="AiButtonBackToText" xml:space="preserve"><value>Back to text</value></data>
+  <data name="AiButtonEditText" xml:space="preserve"><value>Edit text</value></data>
+  <data name="AiCommandHelpFooterNote" xml:space="preserve"><value>AI command-fix suggestions are auxiliary and need your review. The application does not apply them automatically.</value></data>
+  <data name="AiCommandHelpHint" xml:space="preserve"><value>AI will explain why the command could not be applied and suggest how to fix the text or conditions.</value></data>
+  <data name="AiCommandHelpRunButton" xml:space="preserve"><value>Help fix</value></data>
+  <data name="AiCommandHelpTitle" xml:space="preserve"><value>Help fix the command</value></data>
   <data name="AiButtonConfirm" xml:space="preserve"><value>Confirm and calculate</value></data>
   <data name="AiButtonClose" xml:space="preserve"><value>Close</value></data>
   <data name="AiButtonCancelOperation" xml:space="preserve"><value>Cancel operation</value></data>
@@ -772,6 +777,19 @@ The active schedule will not change until approval. Continue?</value></data>
   <data name="AiCommandVisibilitySection" xml:space="preserve"><value>What the AI sees</value></data>
   <data name="AiConfirmBlockedHint" xml:space="preserve"><value>Fix the issues or remove unsupported requirements and check the description again.</value></data>
   <data name="AiDateUnknownPlaceholder" xml:space="preserve"><value>unknown date</value></data>
+  <data name="AiDiagnosisAnalyzing" xml:space="preserve"><value>AI is analyzing the calculation data…</value></data>
+  <data name="AiDiagnosisAssumptionBadge" xml:space="preserve"><value>AI assumption, please check</value></data>
+  <data name="AiDiagnosisCancelled" xml:space="preserve"><value>Analysis cancelled.</value></data>
+  <data name="AiDiagnosisCausesTitle" xml:space="preserve"><value>What likely causes the problem</value></data>
+  <data name="AiDiagnosisConfirmedBadge" xml:space="preserve"><value>Confirmed by calculation</value></data>
+  <data name="AiDiagnosisFooterNote" xml:space="preserve"><value>AI analysis is auxiliary. Items marked “Confirmed by calculation” were verified by a trial solver run; verify the rest yourself.</value></data>
+  <data name="AiDiagnosisHint" xml:space="preserve"><value>AI will receive the complete calculation snapshot, explain the cause and suggest fixes.</value></data>
+  <data name="AiDiagnosisModelLoadHint" xml:space="preserve"><value>The model will load when analysis starts.</value></data>
+  <data name="AiDiagnosisNoUsefulAnswer" xml:space="preserve"><value>AI could not produce a reliable analysis. Use the reasons above or change the conditions manually.</value></data>
+  <data name="AiDiagnosisRunAgainButton" xml:space="preserve"><value>Analyze again</value></data>
+  <data name="AiDiagnosisRunButton" xml:space="preserve"><value>Help to understand</value></data>
+  <data name="AiDiagnosisSuggestionsTitle" xml:space="preserve"><value>What you can do</value></data>
+  <data name="AiDiagnosisTitle" xml:space="preserve"><value>Analyze the result with AI</value></data>
   <data name="AiEmployeeLineFormat" xml:space="preserve"><value>{0} - {1}</value></data>
   <data name="AiHelpNotSetText" xml:space="preserve"><value>Month roster and employee availability, time limit and criterion weights. Set these in Month employees… and Calculation settings….</value></data>
   <data name="AiHelpNotSetTitle" xml:space="preserve"><value>Not set here</value></data>
@@ -1083,20 +1101,6 @@ Continue?</value></data>
   <data name="CalculationResultOpenPlanningSettings" xml:space="preserve"><value>Calculation settings…</value></data>
   <data name="CalculationResultOpenPeriodSettings" xml:space="preserve"><value>Month employees…</value></data>
   <data name="CalculationResultFixHint" xml:space="preserve"><value>Change the conditions in Calculation settings… and Month employees….</value></data>
-  <data name="FailureAnalysisTitle" xml:space="preserve"><value>AI failure analysis</value></data>
-  <data name="FailureAnalysisIntro" xml:space="preserve"><value>The local model explains the causes of the failure and suggests ways to fix it. It only advises and never changes data.</value></data>
-  <data name="FailureAnalysisButtonAnalyze" xml:space="preserve"><value>Analyze with AI</value></data>
-  <data name="FailureAnalysisButtonRepeat" xml:space="preserve"><value>Analyze again</value></data>
-  <data name="FailureAnalysisAnalyzing" xml:space="preserve"><value>The model is analyzing the calculation…</value></data>
-  <data name="FailureAnalysisCancelling" xml:space="preserve"><value>Cancelling…</value></data>
-  <data name="FailureAnalysisCancelled" xml:space="preserve"><value>Analysis cancelled.</value></data>
-  <data name="FailureAnalysisReady" xml:space="preserve"><value>Analysis is ready.</value></data>
-  <data name="FailureAnalysisFailedFormat" xml:space="preserve"><value>Could not get the model analysis: {0}. The solver report is still available.</value></data>
-  <data name="FailureAnalysisCausesTitle" xml:space="preserve"><value>Likely causes</value></data>
-  <data name="FailureAnalysisSuggestionsTitle" xml:space="preserve"><value>How to fix it</value></data>
-  <data name="FailureAnalysisRecommendedBadge" xml:space="preserve"><value>Recommended</value></data>
-  <data name="FailureAnalysisDisclaimer" xml:space="preserve"><value>This analysis is generated by the model from the calculation facts and may be inaccurate. Review suggestions before changing settings.</value></data>
-  <data name="FailureAnalysisOpenButton" xml:space="preserve"><value>Detailed analysis and tips…</value></data>
   <data name="AiCommandEditsWillApply" xml:space="preserve"><value>The schedule edits from the description will also be applied.</value></data>
   <data name="AiCommandScheduleUnchanged" xml:space="preserve"><value>Assignments did not change: the current conditions were already satisfied or the description did not change the calculation settings.</value></data>
   <data name="AiCommandDoneUnchangedTitle" xml:space="preserve"><value>Recalculated: assignments did not change</value></data>

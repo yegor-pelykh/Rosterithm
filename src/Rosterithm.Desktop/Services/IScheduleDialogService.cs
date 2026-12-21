@@ -77,9 +77,7 @@ public sealed record CalculationResultDialogContext(
     SolverReport Report,
     ScheduleOptimizationRequest Request,
     IReadOnlyList<VerificationFinding> VerificationFindings,
-    bool AllowSettingsNavigation = true,
-    string? UserText = null,
-    FailureAnalysisSourceKind SourceKind = FailureAnalysisSourceKind.ManualCalculation
+    bool AllowSettingsNavigation = true
 );
 
 public interface IScheduleDialogService

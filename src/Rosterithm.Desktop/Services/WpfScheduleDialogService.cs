@@ -129,14 +129,6 @@ public sealed class WpfScheduleDialogService : IScheduleDialogService
         var window = new CalculationResultWindow { DataContext = viewModel };
         AttachOwner(window, preferActiveWindow: true);
         viewModel.CloseRequested += (_, _) => CloseDialog(window);
-        window.Closing += (_, e) =>
-        {
-            if (viewModel.IsAnalyzing)
-            {
-                e.Cancel = true;
-                viewModel.RequestClose();
-            }
-        };
         try
         {
             window.ShowDialog();

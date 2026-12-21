@@ -9,6 +9,7 @@ using Rosterithm.Desktop.Localization;
 using Rosterithm.Desktop.Services;
 using Rosterithm.Domain.Employees;
 using Rosterithm.Domain.Planning;
+using Rosterithm.Domain.Scheduling;
 
 namespace Rosterithm.Desktop.ViewModels;
 
@@ -35,7 +36,6 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
     private readonly IInferenceEngine _engine;
     private readonly ISettingsDialogService _settingsDialog;
     private readonly IUserDialogService _dialogs;
-    private readonly IScheduleDialogService _scheduleDialogs;
     private readonly LocalizationService _localization;
 
     private CancellationTokenSource? _operationCts;
@@ -44,6 +44,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
     private bool _initialized;
     private bool _disposed;
     private int _precheckGeneration;
+    private IReadOnlyList<Employee> _activeEmployees = [];
     private IReadOnlyList<string> _activeEmployeeNames = [];
     private IReadOnlyList<string> _availablePositions = [];
 
@@ -102,11 +103,11 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         int defaultYear,
         int defaultMonth,
         AiScheduleGenerationService aiService,
+        ScheduleDiagnosisService diagnosisService,
         DocumentWorkspace workspace,
         IInferenceEngine engine,
         ISettingsDialogService settingsDialog,
         IUserDialogService dialogs,
-        IScheduleDialogService scheduleDialogs,
         LocalizationService localization
     )
     {
@@ -115,8 +116,8 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         _engine = engine;
         _settingsDialog = settingsDialog;
         _dialogs = dialogs;
-        _scheduleDialogs = scheduleDialogs;
         _localization = localization;
+        Diagnosis = new AiDiagnosisViewModel(diagnosisService, engine, settingsDialog, localization);
 
         Months = BuildMonths(localization.Culture);
         var firstYear = Math.Min(defaultYear, DateTime.Today.Year) - 2;
@@ -133,6 +134,8 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
     }
 
     public event EventHandler<AiGenerationOutcome?>? CloseRequested;
+
+    public AiDiagnosisViewModel Diagnosis { get; }
 
     public IReadOnlyList<PeriodMonthOption> Months { get; private set; }
 
@@ -178,6 +181,14 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
 
     public bool CanConfirm => Stage == AiGenerationStage.Review && _result?.CanConfirm == true;
 
+    public bool HasBlockingReview => IsReview && (HasClarifications || HasUnsupported);
+
+    public bool ShowBackSecondary => IsReview && !HasBlockingReview;
+
+    public bool ShowEditTextPrimary => IsReview && HasBlockingReview;
+
+    public bool ShowConfirmButton => IsReview && !HasBlockingReview;
+
     public bool CanCancel => IsBusy;
 
     public bool CanOpenSettings => !IsBusy;
@@ -187,11 +198,6 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
     public bool HasReport => !string.IsNullOrEmpty(ReportText);
 
     public bool HasReportDetails => !string.IsNullOrEmpty(ReportDetails);
-
-    public bool ShowFailureAnalysis =>
-        IsDone
-        && Outcome is { Report: { } report, Request: not null }
-        && report.Status is OptimizationStatus.Infeasible or OptimizationStatus.Unknown or OptimizationStatus.Error;
 
     public bool HasInterpretDisabledReason =>
         !CanInterpret && !IsBusy && !string.IsNullOrWhiteSpace(InterpretDisabledReason);
@@ -286,6 +292,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         _disposed = true;
         _engine.StatusChanged -= OnEngineStatusChanged;
         _localization.PropertyChanged -= OnLocalizationChanged;
+        Diagnosis.Dispose();
         try
         {
             _operationCts?.Cancel();
@@ -410,6 +417,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         _operationCts = cts;
         _closeRequested = false;
         Outcome = null;
+        Diagnosis.ClearContext();
         OperationMessage = _localization["AiStatusInterpreting"];
         SetStage(AiGenerationStage.Interpreting);
         try
@@ -423,6 +431,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
             ApplyResult(result);
             OperationMessage = _localization["AiStatusInterpretDone"];
             SetStage(AiGenerationStage.Review);
+            UpdateReviewDiagnosis();
         }
         catch (OperationCanceledException)
         {
@@ -446,6 +455,11 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
             if (ReferenceEquals(_operationCts, cts))
             {
                 _operationCts = null;
+            }
+
+            if (!_disposed)
+            {
+                RefreshModelStatus();
             }
 
             CompletePendingClose();
@@ -466,6 +480,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         _operationCts = cts;
         _closeRequested = false;
         Outcome = null;
+        Diagnosis.ClearContext();
         OperationMessage = _localization["AiStatusGenerating"];
         SetStage(AiGenerationStage.Generating);
         try
@@ -481,6 +496,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
             ReportDetails = ScheduleReportFormatter.FormatTechnicalDetails(outcome.Report, _localization);
             ReportStatus = outcome.Status;
             OperationMessage = _localization["AiStatusGenerationDone"];
+            Diagnosis.SetContext(outcome.Request, outcome.Report, outcome.VerificationFindings);
             SetStage(AiGenerationStage.Done);
         }
         catch (OperationCanceledException)
@@ -498,6 +514,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         {
             if (!_disposed)
             {
+                Diagnosis.ClearContext();
                 OperationMessage = string.Empty;
                 SetStage(AiGenerationStage.Review);
                 _dialogs.ShowError(AiFormatter.DescribeError(ex, _localization));
@@ -508,6 +525,11 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
             if (ReferenceEquals(_operationCts, cts))
             {
                 _operationCts = null;
+            }
+
+            if (!_disposed)
+            {
+                RefreshModelStatus();
             }
 
             CompletePendingClose();
@@ -584,6 +606,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
             return;
         }
 
+        Diagnosis.ClearContext();
         SetStage(AiGenerationStage.Input);
     }
 
@@ -597,28 +620,6 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
 
         CloseRequested?.Invoke(this, Outcome);
     }
-
-    [RelayCommand(CanExecute = nameof(CanOpenFailureAnalysis))]
-    private void OpenFailureAnalysis()
-    {
-        if (!CanOpenFailureAnalysis() || Outcome is not { Report: { } report, Request: { } request })
-        {
-            return;
-        }
-
-        _scheduleDialogs.ShowCalculationResult(
-            new CalculationResultDialogContext(
-                report,
-                request,
-                Outcome.VerificationFindings,
-                AllowSettingsNavigation: false,
-                UserText: Outcome.SourceText,
-                SourceKind: FailureAnalysisSourceKind.DescriptionGeneration
-            )
-        );
-    }
-
-    private bool CanOpenFailureAnalysis() => ShowFailureAnalysis;
 
     private bool CanChooseOption() => !IsBusy;
 
@@ -670,6 +671,74 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         RaiseStageState();
     }
 
+    private void UpdateReviewDiagnosis()
+    {
+        if (Stage != AiGenerationStage.Review)
+        {
+            return;
+        }
+
+        if (!HasBlockingReview)
+        {
+            Diagnosis.ClearContext();
+            return;
+        }
+
+        var plan = _result?.Plan;
+        var year = plan?.Year ?? SelectedYear;
+        var month = plan?.Month ?? SelectedMonth.Month;
+        var periodStart = ScheduleValidator.GetPeriodStart(year, month);
+        var periodEnd = ScheduleValidator.GetPeriodEndExclusive(year, month).AddDays(-1);
+        var roster = _activeEmployees
+            .Select(
+                (employee, index) =>
+                    new VersionEmployee(
+                        employee.Id,
+                        employee.LastName,
+                        employee.FirstName,
+                        employee.Position,
+                        periodStart,
+                        periodEnd,
+                        index
+                    )
+            )
+            .ToArray();
+        var fixedAbsences = new Dictionary<(Guid, DateOnly), ScheduleAssignment>();
+        if (plan is not null)
+        {
+            foreach (var absence in plan.Absences)
+            {
+                var from = absence.From < periodStart ? periodStart : absence.From;
+                var to = absence.To > periodEnd ? periodEnd : absence.To;
+                for (var date = from; date <= to; date = date.AddDays(1))
+                {
+                    fixedAbsences[(absence.EmployeeId, date)] = ScheduleAssignment.NonWorking(absence.Status);
+                }
+            }
+        }
+
+        var request = new ScheduleOptimizationRequest(
+            year,
+            month,
+            plan?.Config ?? PlanningConfig.CreateDefault(),
+            roster,
+            fixedAbsences,
+            null,
+            null,
+            ScheduleContext.Empty
+        );
+        Diagnosis.SetCommandHelpContext(
+            new CommandHelpContext(
+                (SourceText ?? string.Empty).Trim(),
+                SummaryText,
+                Clarifications.Select(item => item.Message).ToArray(),
+                Unsupported.ToArray(),
+                request,
+                ScheduleDescriptionService.NormalizeLanguage(_localization.Culture.TwoLetterISOLanguageName)
+            )
+        );
+    }
+
     private AiFormatContext CreateFormatContext(AiInterpretedPlan? plan)
     {
         var year = plan?.Year ?? SelectedYear;
@@ -689,6 +758,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         ReportText = string.Empty;
         ReportDetails = string.Empty;
         ReportStatus = null;
+        Diagnosis.ClearContext();
         Unsupported.Clear();
         Clarifications.Clear();
         HasUnsupported = false;
@@ -746,6 +816,7 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
                 .OrderBy(employee => employee.LastName, StringComparer.CurrentCultureIgnoreCase)
                 .ThenBy(employee => employee.FirstName, StringComparer.CurrentCultureIgnoreCase)
                 .ToArray();
+            _activeEmployees = active;
             _activeEmployeeNames = active.Select(employee => employee.DisplayName).ToArray();
             _availablePositions = active
                 .Select(employee => employee.Position)
@@ -909,6 +980,11 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
                         SetStage(stage);
                     }
 
+                    if (stage == AiGenerationStage.Review)
+                    {
+                        UpdateReviewDiagnosis();
+                    }
+
                     if (Outcome is not null && _result.Plan is not null)
                     {
                         ReportText = BuildReportText(Outcome, _result.Plan);
@@ -954,11 +1030,14 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         OnPropertyChanged(nameof(IsBusy));
         OnPropertyChanged(nameof(CanInterpret));
         OnPropertyChanged(nameof(CanConfirm));
+        OnPropertyChanged(nameof(HasBlockingReview));
+        OnPropertyChanged(nameof(ShowBackSecondary));
+        OnPropertyChanged(nameof(ShowEditTextPrimary));
+        OnPropertyChanged(nameof(ShowConfirmButton));
         OnPropertyChanged(nameof(CanCancel));
         OnPropertyChanged(nameof(CanOpenSettings));
         OnPropertyChanged(nameof(CanSelectPeriod));
         OnPropertyChanged(nameof(HasReport));
-        OnPropertyChanged(nameof(ShowFailureAnalysis));
         OnPropertyChanged(nameof(HasInterpretDisabledReason));
         OnPropertyChanged(nameof(InterpretDisabledReason));
         OnPropertyChanged(nameof(HasConfirmBlockedReason));
@@ -971,7 +1050,6 @@ public sealed partial class AiGenerationViewModel : ObservableObject, IDisposabl
         ChooseOptionCommand.NotifyCanExecuteChanged();
         BackToTextCommand.NotifyCanExecuteChanged();
         CloseCommand.NotifyCanExecuteChanged();
-        OpenFailureAnalysisCommand.NotifyCanExecuteChanged();
     }
 
     private void NotifyInterpretState()

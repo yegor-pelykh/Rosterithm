@@ -15,15 +15,4 @@ public static class AiOutputGrammar
             """
         + "\n"
         + AiGrammarFragments.Common;
-
-    public const string FailureAnalysis = """
-        root ::= "{" ws "\"summary\":" ws string ws "," ws "\"causes\":" ws causes ws "," ws "\"suggestions\":" ws suggestions ws "}"
-        causes ::= "[" ws (cause (ws "," ws cause)*)? ws "]"
-        cause ::= "{" ws "\"title\":" ws string ws "," ws "\"explanation\":" ws string ws "," ws "\"evidence\":" ws string ws "}"
-        suggestions ::= "[" ws (suggestion (ws "," ws suggestion)*)? ws "]"
-        suggestion ::= "{" ws "\"title\":" ws string ws "," ws "\"explanation\":" ws string ws "," ws "\"effect\":" ws string ws "," ws "\"recommended\":" ws boolean ws "}"
-        boolean ::= "true" | "false"
-        string ::= "\"" ([^"\\\x7F\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4}))* "\""
-        ws ::= [ \t\n\r]*
-        """;
 }

@@ -1,0 +1,152 @@
+﻿<UserControl x:Class="Rosterithm.Desktop.Views.AiDiagnosisPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization">
+    <Border Margin="{StaticResource CardSpacing}"
+            Style="{StaticResource CardBorderStyle}"
+            Visibility="{Binding HasHelp, Converter={StaticResource BoolToVis}}">
+        <StackPanel Margin="{StaticResource CardPadding}">
+            <TextBlock Style="{StaticResource SectionTitleStyle}"
+                       Text="{Binding PanelTitle}"
+                       TextWrapping="Wrap" />
+            <TextBlock Margin="0,6,0,0"
+                       Style="{StaticResource HintTextStyle}"
+                       Text="{Binding PanelHint}"
+                       TextWrapping="Wrap" />
+
+            <Button Margin="0,14,0,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding RunAnalysisCommand}"
+                    Content="{Binding RunButtonText}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Visibility="{Binding ShowCompactCommandTrigger, Converter={StaticResource BoolToVis}}" />
+
+            <StackPanel Margin="0,12,0,0" Visibility="{Binding ShowModelProblem, Converter={StaticResource BoolToVis}}">
+                <TextBlock Foreground="{DynamicResource ErrorBrush}"
+                           Text="{Binding ModelHintText}"
+                           TextWrapping="Wrap" />
+                <Button Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Command="{Binding OpenModelSettingsCommand}"
+                        Content="{loc:Loc AiButtonOpenSettings}"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+            </StackPanel>
+
+            <TextBlock Margin="0,10,0,0"
+                       Style="{StaticResource HintTextStyle}"
+                       Text="{Binding ModelHintText}"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding ShowModelLoadHint, Converter={StaticResource BoolToVis}}" />
+
+            <Button Margin="0,14,0,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding RunAnalysisCommand}"
+                    Content="{Binding RunButtonText}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Visibility="{Binding ShowPrimaryRunButton, Converter={StaticResource BoolToVis}}" />
+
+            <Border Margin="0,14,0,0"
+                    Padding="12"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="6"
+                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold"
+                               Text="{Binding OperationMessage}"
+                               TextWrapping="Wrap" />
+                    <ProgressBar Height="6"
+                                 Margin="0,8,0,0"
+                                 IsIndeterminate="True" />
+                    <Button Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            Command="{Binding CancelAnalysisCommand}"
+                            Content="{loc:Loc ButtonCancel}"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Margin="0,12,0,0"
+                       Foreground="{DynamicResource ErrorBrush}"
+                       Text="{Binding FailureText}"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding HasFailure, Converter={StaticResource BoolToVis}}" />
+
+            <StackPanel Margin="0,14,0,0" Visibility="{Binding HasResult, Converter={StaticResource BoolToVis}}">
+                <StackPanel Visibility="{Binding HasCauses, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiDiagnosisCausesTitle}" />
+                    <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Causes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,8"
+                                        Padding="12"
+                                        Background="{DynamicResource PanelBrush}"
+                                        CornerRadius="6">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold"
+                                                   Text="{Binding Title}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Margin="0,4,0,0"
+                                                   LineHeight="19"
+                                                   Text="{Binding Explanation}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Margin="0,6,0,0" Visibility="{Binding HasSuggestions, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{loc:Loc AiDiagnosisSuggestionsTitle}" />
+                    <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Suggestions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,8"
+                                        Padding="12"
+                                        Background="{DynamicResource PanelBrush}"
+                                        CornerRadius="6">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold"
+                                                   Text="{Binding Title}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Margin="0,4,0,0"
+                                                   LineHeight="19"
+                                                   Text="{Binding Description}"
+                                                   TextWrapping="Wrap" />
+                                        <Border Margin="0,8,0,0"
+                                                Padding="8,3"
+                                                HorizontalAlignment="Left"
+                                                BorderBrush="{DynamicResource SavedBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="10"
+                                                Visibility="{Binding ConfirmedByCalculation, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock FontSize="{StaticResource FontSizeCaption}"
+                                                       Foreground="{DynamicResource SavedBrush}"
+                                                       Text="{Binding BadgeText}" />
+                                        </Border>
+                                        <Border Margin="0,8,0,0"
+                                                Padding="8,3"
+                                                HorizontalAlignment="Left"
+                                                BorderBrush="{DynamicResource UnsavedBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="10"
+                                                Visibility="{Binding IsAssumption, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock FontSize="{StaticResource FontSizeCaption}"
+                                                       Foreground="{DynamicResource UnsavedBrush}"
+                                                       Text="{Binding BadgeText}" />
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <TextBlock Margin="0,12,0,0"
+                           Style="{StaticResource HintTextStyle}"
+                           Text="{Binding PanelFooterNote}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

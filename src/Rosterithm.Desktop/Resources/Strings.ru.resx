@@ -324,6 +324,11 @@
   <data name="AiTextCounterFormat" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="AiButtonInterpret" xml:space="preserve"><value>Проверить описание</value></data>
   <data name="AiButtonBackToText" xml:space="preserve"><value>К тексту</value></data>
+  <data name="AiButtonEditText" xml:space="preserve"><value>Исправить текст</value></data>
+  <data name="AiCommandHelpFooterNote" xml:space="preserve"><value>Предложения ИИ по исправлению команды носят вспомогательный характер и требуют вашей проверки. Приложение не применяет их автоматически.</value></data>
+  <data name="AiCommandHelpHint" xml:space="preserve"><value>ИИ объяснит, почему команда не применилась, и предложит, как исправить текст или условия.</value></data>
+  <data name="AiCommandHelpRunButton" xml:space="preserve"><value>Помочь исправить</value></data>
+  <data name="AiCommandHelpTitle" xml:space="preserve"><value>Помочь исправить команду</value></data>
   <data name="AiButtonConfirm" xml:space="preserve"><value>Подтвердить и рассчитать</value></data>
   <data name="AiButtonClose" xml:space="preserve"><value>Закрыть</value></data>
   <data name="AiButtonCancelOperation" xml:space="preserve"><value>Отменить операцию</value></data>
@@ -772,6 +777,19 @@
   <data name="AiCommandVisibilitySection" xml:space="preserve"><value>Что видит ИИ</value></data>
   <data name="AiConfirmBlockedHint" xml:space="preserve"><value>Исправьте замечания или уберите неподдерживаемые требования и проверьте описание снова.</value></data>
   <data name="AiDateUnknownPlaceholder" xml:space="preserve"><value>неизвестная дата</value></data>
+  <data name="AiDiagnosisAnalyzing" xml:space="preserve"><value>ИИ анализирует данные расчёта…</value></data>
+  <data name="AiDiagnosisAssumptionBadge" xml:space="preserve"><value>Предположение ИИ, проверьте</value></data>
+  <data name="AiDiagnosisCancelled" xml:space="preserve"><value>Анализ отменён.</value></data>
+  <data name="AiDiagnosisCausesTitle" xml:space="preserve"><value>Что, вероятно, мешает</value></data>
+  <data name="AiDiagnosisConfirmedBadge" xml:space="preserve"><value>Подтверждено расчётом</value></data>
+  <data name="AiDiagnosisFooterNote" xml:space="preserve"><value>Анализ ИИ - вспомогательный. Пункты с отметкой «Подтверждено расчётом» проверены пробным запуском решателя, остальные требуют вашей проверки.</value></data>
+  <data name="AiDiagnosisHint" xml:space="preserve"><value>ИИ получит полный снимок данных расчёта, объяснит причину и предложит варианты исправления.</value></data>
+  <data name="AiDiagnosisModelLoadHint" xml:space="preserve"><value>Модель загрузится при запуске анализа.</value></data>
+  <data name="AiDiagnosisNoUsefulAnswer" xml:space="preserve"><value>ИИ не смог дать надёжный анализ. Используйте причины выше или измените условия вручную.</value></data>
+  <data name="AiDiagnosisRunAgainButton" xml:space="preserve"><value>Повторить анализ</value></data>
+  <data name="AiDiagnosisRunButton" xml:space="preserve"><value>Помочь разобраться</value></data>
+  <data name="AiDiagnosisSuggestionsTitle" xml:space="preserve"><value>Что можно сделать</value></data>
+  <data name="AiDiagnosisTitle" xml:space="preserve"><value>Разобрать результат с помощью ИИ</value></data>
   <data name="AiEmployeeLineFormat" xml:space="preserve"><value>{0} - {1}</value></data>
   <data name="AiHelpNotSetText" xml:space="preserve"><value>Состав месяца и доступность сотрудников, лимит времени и веса критериев. Это задаётся в «Сотрудники месяца…» и «Условия расчёта…».</value></data>
   <data name="AiHelpNotSetTitle" xml:space="preserve"><value>Здесь не задаётся</value></data>
@@ -1083,20 +1101,6 @@
   <data name="CalculationResultOpenPlanningSettings" xml:space="preserve"><value>Условия расчёта…</value></data>
   <data name="CalculationResultOpenPeriodSettings" xml:space="preserve"><value>Сотрудники месяца…</value></data>
   <data name="CalculationResultFixHint" xml:space="preserve"><value>Изменить условия можно в разделах «Условия расчёта…» и «Сотрудники месяца…».</value></data>
-  <data name="FailureAnalysisTitle" xml:space="preserve"><value>Разбор с помощью ИИ</value></data>
-  <data name="FailureAnalysisIntro" xml:space="preserve"><value>Локальная модель разберёт причины неудачи и предложит варианты исправления. Она только советует и не меняет данные.</value></data>
-  <data name="FailureAnalysisButtonAnalyze" xml:space="preserve"><value>Разобрать с помощью ИИ</value></data>
-  <data name="FailureAnalysisButtonRepeat" xml:space="preserve"><value>Повторить разбор</value></data>
-  <data name="FailureAnalysisAnalyzing" xml:space="preserve"><value>Модель анализирует расчёт…</value></data>
-  <data name="FailureAnalysisCancelling" xml:space="preserve"><value>Отмена…</value></data>
-  <data name="FailureAnalysisCancelled" xml:space="preserve"><value>Анализ отменён.</value></data>
-  <data name="FailureAnalysisReady" xml:space="preserve"><value>Разбор готов.</value></data>
-  <data name="FailureAnalysisFailedFormat" xml:space="preserve"><value>Не удалось получить разбор от модели: {0}. Отчёт решателя остаётся доступным.</value></data>
-  <data name="FailureAnalysisCausesTitle" xml:space="preserve"><value>Вероятные причины</value></data>
-  <data name="FailureAnalysisSuggestionsTitle" xml:space="preserve"><value>Как исправить</value></data>
-  <data name="FailureAnalysisRecommendedBadge" xml:space="preserve"><value>Рекомендуется</value></data>
-  <data name="FailureAnalysisDisclaimer" xml:space="preserve"><value>Разбор построен моделью по фактическим данным расчёта и может быть неточным. Проверяйте рекомендации перед изменением условий.</value></data>
-  <data name="FailureAnalysisOpenButton" xml:space="preserve"><value>Подробный разбор и советы…</value></data>
   <data name="AiCommandEditsWillApply" xml:space="preserve"><value>Правки расписания из описания также будут применены.</value></data>
   <data name="AiCommandScheduleUnchanged" xml:space="preserve"><value>Назначения не изменились: текущие условия уже выполнялись или описание не изменило условия расчёта.</value></data>
   <data name="AiCommandDoneUnchangedTitle" xml:space="preserve"><value>Расчёт выполнен, назначения не изменились</value></data>
