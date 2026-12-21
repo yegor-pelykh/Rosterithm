@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
         xmlns:services="clr-namespace:Rosterithm.Desktop.Services"
+        xmlns:views="clr-namespace:Rosterithm.Desktop.Views"
         Title="{Binding WindowTitle}"
         Width="1320"
         Height="840"
@@ -452,10 +453,18 @@
                                 <TextBlock Style="{StaticResource SectionTitleStyle}" Text="{loc:Loc NewGraphSectionTitle}" />
                                 <Button Margin="0,8,0,0"
                                         Command="{Binding Schedule.GenerateFromTextCommand}"
-                                        Content="{loc:Loc ButtonAiGenerate}"
                                         Style="{StaticResource SecondaryButtonStyle}"
                                         ToolTip="{loc:Loc NewGraphAiTooltip}"
-                                        ToolTipService.ShowOnDisabled="True" />
+                                        ToolTipService.ShowOnDisabled="True">
+                                    <StackPanel Orientation="Horizontal">
+                                        <views:AiIcon Width="16"
+                                                      Height="16"
+                                                      Margin="0,0,8,0"
+                                                      VerticalAlignment="Center"
+                                                      Glyph="CreateFromDescription" />
+                                        <TextBlock VerticalAlignment="Center" Text="{loc:Loc ButtonAiGenerate}" />
+                                    </StackPanel>
+                                </Button>
                                 <Button Margin="0,8,0,0"
                                         Command="{Binding Schedule.CreatePeriodCommand}"
                                         Content="{loc:Loc ButtonCreateEmptyMonth}"
@@ -490,10 +499,19 @@
                                     Margin="{StaticResource FieldSpacing}"
                                     HorizontalAlignment="Center"
                                     Command="{Binding Schedule.GenerateFromTextCommand}"
-                                    Content="{loc:Loc ButtonAiGenerate}"
                                     Style="{StaticResource PrimaryButtonStyle}"
                                     ToolTip="{loc:Loc NewGraphAiTooltip}"
-                                    ToolTipService.ShowOnDisabled="True" />
+                                    ToolTipService.ShowOnDisabled="True">
+                                <StackPanel Orientation="Horizontal">
+                                    <views:AiIcon Width="16"
+                                                  Height="16"
+                                                  Margin="0,0,8,0"
+                                                  VerticalAlignment="Center"
+                                                  Glyph="CreateFromDescription"
+                                                  SparkleBrush="{DynamicResource OnAccentTextBrush}" />
+                                    <TextBlock VerticalAlignment="Center" Text="{loc:Loc ButtonAiGenerate}" />
+                                </StackPanel>
+                            </Button>
                             <Button MinWidth="260"
                                     Margin="{StaticResource FieldSpacing}"
                                     HorizontalAlignment="Center"
@@ -914,18 +932,9 @@
                                                                 Style="{StaticResource IconToolbarButtonStyle}"
                                                                 ToolTip="{loc:Loc ButtonEditText}"
                                                                 Visibility="{Binding Schedule.ShowEditTextButton, Converter={StaticResource BoolToVis}}">
-                                                            <Viewbox Width="18" Height="18">
-                                                                <Path Width="16"
-                                                                      Height="16"
-                                                                      Data="M 11.5,2 L 14,4.5 L 5,13.5 L 1.5,14.5 L 2.5,11 Z M 10.2,3.3 L 12.7,5.8"
-                                                                      Fill="Transparent"
-                                                                      Stretch="Uniform"
-                                                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                                                      StrokeEndLineCap="Round"
-                                                                      StrokeLineJoin="Round"
-                                                                      StrokeStartLineCap="Round"
-                                                                      StrokeThickness="1.5" />
-                                                            </Viewbox>
+                                                            <views:AiIcon Width="18"
+                                                                          Height="18"
+                                                                          Glyph="EditFromDescription" />
                                                         </Button>
                                                         <Button AutomationProperties.Name="{loc:Loc ButtonNewEdition}"
                                                                 Command="{Binding Schedule.CreateNewEditionCommand}"

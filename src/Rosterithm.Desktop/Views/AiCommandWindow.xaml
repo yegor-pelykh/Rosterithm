@@ -272,8 +272,16 @@
                         <Button Margin="0,8,0,0"
                                 HorizontalAlignment="Left"
                                 Command="{Binding OpenModelSettingsCommand}"
-                                Content="{loc:Loc AiButtonOpenSettings}"
-                                Style="{StaticResource SecondaryButtonStyle}" />
+                                Style="{StaticResource SecondaryButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <views:AiIcon Width="16"
+                                              Height="16"
+                                              Margin="0,0,8,0"
+                                              VerticalAlignment="Center"
+                                              Glyph="ModelSettings" />
+                                <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiButtonOpenSettings}" />
+                            </StackPanel>
+                        </Button>
 
                         <StackPanel Margin="0,14,0,0" Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}">
                             <Border Height="1"
@@ -354,10 +362,19 @@
             <Button MinWidth="170"
                     Margin="{StaticResource ButtonGap}"
                     Command="{Binding InterpretCommand}"
-                    Content="{loc:Loc AiButtonInterpret}"
                     IsDefault="True"
                     Style="{StaticResource PrimaryButtonStyle}"
-                    Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}" />
+                    Visibility="{Binding IsInput, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <views:AiIcon Width="16"
+                                  Height="16"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Glyph="Interpret"
+                                  SparkleBrush="{DynamicResource OnAccentTextBrush}" />
+                    <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiButtonInterpret}" />
+                </StackPanel>
+            </Button>
 
             <Button MinWidth="110"
                     Command="{Binding BackToTextCommand}"
@@ -371,25 +388,52 @@
                     Visibility="{Binding ShowEditTextPrimary, Converter={StaticResource BoolToVis}}" />
             <Button Margin="{StaticResource ButtonGap}"
                     Command="{Binding ApplyAssignmentsCommand}"
-                    Content="{loc:Loc AiCommandApplyAssignments}"
                     Style="{StaticResource PrimaryButtonStyle}"
                     ToolTip="{Binding ApplyBlockedReason}"
                     ToolTipService.ShowOnDisabled="True"
-                    Visibility="{Binding ShowApplyAssignments, Converter={StaticResource BoolToVis}}" />
+                    Visibility="{Binding ShowApplyAssignments, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <views:AiIcon Width="16"
+                                  Height="16"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Glyph="ApplyChanges"
+                                  SparkleBrush="{DynamicResource OnAccentTextBrush}" />
+                    <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiCommandApplyAssignments}" />
+                </StackPanel>
+            </Button>
             <Button Margin="{StaticResource ButtonGap}"
                     Command="{Binding ApplyRulesCommand}"
-                    Content="{loc:Loc AiCommandApplyRules}"
                     Style="{StaticResource PrimaryButtonStyle}"
                     ToolTip="{Binding ApplyBlockedReason}"
                     ToolTipService.ShowOnDisabled="True"
-                    Visibility="{Binding ShowApplyRules, Converter={StaticResource BoolToVis}}" />
+                    Visibility="{Binding ShowApplyRules, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <views:AiIcon Width="16"
+                                  Height="16"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Glyph="RecalculateConditions"
+                                  SparkleBrush="{DynamicResource OnAccentTextBrush}" />
+                    <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiCommandApplyRules}" />
+                </StackPanel>
+            </Button>
             <Button Margin="{StaticResource ButtonGap}"
                     Command="{Binding ApplyRegenerationCommand}"
-                    Content="{loc:Loc AiCommandApplyRegeneration}"
                     Style="{StaticResource PrimaryButtonStyle}"
                     ToolTip="{Binding ApplyBlockedReason}"
                     ToolTipService.ShowOnDisabled="True"
-                    Visibility="{Binding ShowRegenerationCommand, Converter={StaticResource BoolToVis}}" />
+                    Visibility="{Binding ShowRegenerationCommand, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <views:AiIcon Width="16"
+                                  Height="16"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Glyph="RecalculateArea"
+                                  SparkleBrush="{DynamicResource OnAccentTextBrush}" />
+                    <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiCommandApplyRegeneration}" />
+                </StackPanel>
+            </Button>
 
             <Button MinWidth="150"
                     Command="{Binding CancelOperationCommand}"

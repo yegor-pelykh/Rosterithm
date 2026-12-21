@@ -38,6 +38,7 @@ public static class AppColors
     public const string LightAccent = "#2E5AEA";
     public const string LightAccentHover = "#2549C7";
     public const string LightAccentPressed = "#1D3AA3";
+    public const string LightAi = "#6A46E5";
     public const string LightSecondaryHover = "#EEF2F9";
     public const string LightSecondaryPressed = "#E1E8F3";
     public const string LightSaved = "#1D8A55";
@@ -64,6 +65,7 @@ public static class AppColors
     public const string DarkAccent = "#5B8CFF";
     public const string DarkAccentHover = "#76A0FF";
     public const string DarkAccentPressed = "#4A79E6";
+    public const string DarkAi = "#B6A3FF";
     public const string DarkSecondaryHover = "#222C3F";
     public const string DarkSecondaryPressed = "#2B374D";
     public const string DarkSaved = "#3DD68C";

@@ -1,7 +1,8 @@
 ﻿<UserControl x:Class="Rosterithm.Desktop.Views.AiDiagnosisPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization">
+             xmlns:loc="clr-namespace:Rosterithm.Desktop.Localization"
+             xmlns:views="clr-namespace:Rosterithm.Desktop.Views">
     <Border Margin="{StaticResource CardSpacing}"
             Style="{StaticResource CardBorderStyle}"
             Visibility="{Binding HasHelp, Converter={StaticResource BoolToVis}}">
@@ -17,9 +18,17 @@
             <Button Margin="0,14,0,0"
                     HorizontalAlignment="Left"
                     Command="{Binding RunAnalysisCommand}"
-                    Content="{Binding RunButtonText}"
                     Style="{StaticResource SecondaryButtonStyle}"
-                    Visibility="{Binding ShowCompactCommandTrigger, Converter={StaticResource BoolToVis}}" />
+                    Visibility="{Binding ShowCompactCommandTrigger, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <views:AiIcon Width="16"
+                                  Height="16"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Glyph="Diagnosis" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding RunButtonText}" />
+                </StackPanel>
+            </Button>
 
             <StackPanel Margin="0,12,0,0" Visibility="{Binding ShowModelProblem, Converter={StaticResource BoolToVis}}">
                 <TextBlock Foreground="{DynamicResource ErrorBrush}"
@@ -28,8 +37,16 @@
                 <Button Margin="0,10,0,0"
                         HorizontalAlignment="Left"
                         Command="{Binding OpenModelSettingsCommand}"
-                        Content="{loc:Loc AiButtonOpenSettings}"
-                        Style="{StaticResource SecondaryButtonStyle}" />
+                        Style="{StaticResource SecondaryButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <views:AiIcon Width="16"
+                                      Height="16"
+                                      Margin="0,0,8,0"
+                                      VerticalAlignment="Center"
+                                      Glyph="ModelSettings" />
+                        <TextBlock VerticalAlignment="Center" Text="{loc:Loc AiButtonOpenSettings}" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
 
             <TextBlock Margin="0,10,0,0"
@@ -41,9 +58,17 @@
             <Button Margin="0,14,0,0"
                     HorizontalAlignment="Left"
                     Command="{Binding RunAnalysisCommand}"
-                    Content="{Binding RunButtonText}"
                     Style="{StaticResource SecondaryButtonStyle}"
-                    Visibility="{Binding ShowPrimaryRunButton, Converter={StaticResource BoolToVis}}" />
+                    Visibility="{Binding ShowPrimaryRunButton, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <views:AiIcon Width="16"
+                                  Height="16"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Glyph="Diagnosis" />
+                    <TextBlock VerticalAlignment="Center" Text="{Binding RunButtonText}" />
+                </StackPanel>
+            </Button>
 
             <Border Margin="0,14,0,0"
                     Padding="12"
