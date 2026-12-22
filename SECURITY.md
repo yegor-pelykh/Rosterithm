@@ -4,9 +4,10 @@
 
 | Version | Supported |
 |---|---|
-| 1.0.x | Yes |
+| 1.1.x | Yes |
+| 1.0.x | No |
 
-Version `1.0.x` is the first public release line; there are no earlier public versions.
+Version `1.1.x` is the current supported release line; `1.0.x` is no longer supported.
 
 ## Reporting a vulnerability
 

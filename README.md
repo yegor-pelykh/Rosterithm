@@ -64,14 +64,14 @@ The screenshots use compact per-user appearance settings so more of the month fi
 
 ## Quick start
 
-Rosterithm is at version `1.0.0` in the source tree. The release workflow regenerates `CHANGELOG.md` and release notes from Conventional Commits, then builds `Rosterithm-<version>-x64.msi`, `Rosterithm-<version>-win-x64.zip` and `SHA256SUMS.txt` when a version tag is pushed or the workflow is started manually with a version. Check the [Releases page](https://github.com/yegor-pelykh/Rosterithm/releases) for a published build; if none is available yet, use [Build from source](#build-from-source).
+Rosterithm is at version `1.1.0` in the source tree. The release workflow regenerates `CHANGELOG.md` and release notes from Conventional Commits, then builds `Rosterithm-<version>-x64.msi`, `Rosterithm-<version>-win-x64.zip` and `SHA256SUMS.txt` when a version tag is pushed or the workflow is started manually with a version. Check the [Releases page](https://github.com/yegor-pelykh/Rosterithm/releases) for a published build; if none is available yet, use [Build from source](#build-from-source).
 
 ### Use a prebuilt package (when available)
 
 1. Install the .NET 10 Desktop Runtime (Windows x64) if it is not already present. The MSI checks for 64-bit Windows and the Windows Desktop Runtime folder and reports a missing runtime; the portable ZIP also needs the runtime.
 2. Download the MSI or ZIP and `SHA256SUMS.txt` from the Releases page, and verify the checksum before running an unsigned binary:
    ```powershell
-   Get-FileHash .\Rosterithm-1.0.0-x64.msi -Algorithm SHA256
+   Get-FileHash .\Rosterithm-1.1.0-x64.msi -Algorithm SHA256
    ```
    The MSI is not code-signed, so Windows SmartScreen may show a warning.
 3. Run the MSI to install per user into `%LOCALAPPDATA%\Programs\Rosterithm` with a Start menu shortcut and an entry in "Installed apps". Administrator rights are not required, and uninstalling keeps your data in `%LOCALAPPDATA%\Rosterithm`. The portable ZIP can be extracted and started with `Rosterithm.Desktop.exe`.
@@ -104,7 +104,7 @@ Publish the portable folder and build the installer:
 
 ```powershell
 .\scripts\publish-win-x64.ps1
-.\scripts\build-installer.ps1 -Version 1.0.0
+.\scripts\build-installer.ps1 -Version 1.1.0
 ```
 
 The version passed to `build-installer.ps1` must match `Directory.Build.props`; outputs go under `artifacts/`. The framework-dependent `win-x64` publish output is about 175 MB across 81 files, and the MSI wraps that folder. Neither package includes the model or CUDA, both are unsigned, and PDB symbol files remain in the publish output. Legacy development snapshots can be converted with the separate `tools/Rosterithm.DocumentConverter` utility, which is not part of the solution.

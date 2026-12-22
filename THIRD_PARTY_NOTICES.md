@@ -12,7 +12,7 @@ Copyright (c) 2026 Yegor Pelykh <yegor.dev@gmail.com>
 
 ## NuGet packages
 
-The following packages are restored from NuGet and, directly or transitively, used by the published application. Versions match the resolved package graph for Rosterithm 1.0.0.
+The following packages are restored from NuGet and, directly or transitively, used by the published application. Versions match the resolved package graph for Rosterithm 1.1.0.
 
 | Package | Version | License |
 |---|---|---|

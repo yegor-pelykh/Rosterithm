@@ -1,6 +1,6 @@
 # Limitations and edge cases
 
-This page collects the detailed limitations summarized in the main [README](../README.md). They describe the current `1.0.0` source tree.
+This page collects the detailed limitations summarized in the main [README](../README.md). They describe the current `1.1.0` source tree.
 
 ## Scheduling model
 
